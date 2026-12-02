@@ -9,7 +9,7 @@
 
 ## 야구 메커니즘
 
-코드와 함께 바뀌므로 ICE-BOARD 레포에 둠.
+- [투구](./board/pitching): 공 놓는 곳 (투구 폼), 구종 13가지의 궤적·구속·휨, 구종 고르기, 제구와 구속 (타이밍 막대)
+- [타격](./board/batting): 당겨치기·밀어치기·번트, 맞힘과 세기, 타구 속도·발사각·방향, 결과 (병살·희생플라이 포함), 번트, 날아가는 공과 손맛, 균형 (시뮬레이션)
 
-- [투구](https://github.com/ParkJeongKyun/ICE-BOARD/blob/main/docs/baseball/pitching.md): 공 놓는 곳, 구종 13가지의 궤적·구속·휨, 제구와 구속
-- [타격](https://github.com/ParkJeongKyun/ICE-BOARD/blob/main/docs/baseball/batting.md): 당겨치기·밀어치기·번트, 타구 속도·발사각·방향, 손맛, 균형
+그림은 개발 서버에서 게임의 그리기 함수 (ICE-BOARD `src/ui/baseball3d.ts`)로 직접 그려 `docs/ko/board/img/`에 둠.

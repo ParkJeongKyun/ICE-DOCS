@@ -10,7 +10,7 @@ ICE 사용법, 릴리즈 노트, ICE BOARD 소개, 메모. https://docs.ice-fore
 [VitePress](https://vitepress.dev)로 만든 정적 사이트. 언어가 항상 주소 앞에 옴 (ICE와 같음): 한국어 `docs/ko/` → `/ko/`, 영어 `docs/en/` → `/en/`. 첫 주소 `/`는 브라우저 언어로 넘김 (`docs/index.md`).
 
 - `guide.md`, `release.md`: 사용법, 이전 릴리즈 노트 (GitHub 위키에서 옮겨 옴, 최신 릴리즈 노트는 ICE의 GitHub Releases)
-- `board.md`: ICE BOARD 소개 (야구 메커니즘 문서는 코드와 함께 ICE-BOARD 레포에)
+- `board.md`, `board/`: ICE BOARD 소개, 야구 투구·타격 메커니즘 (한국어만, 그림은 `board/img/`). 게임 규칙을 바꾸면 여기 수치·그림도 함께 맞춤
 - `ko/notes/`: 메모 (한국어만, 사이트에 그대로 공개됨). 새 파일을 만들면 왼쪽 목록에 저절로 들어감 (파일 이름 순, 제목은 첫 `# ` 줄)
 - `public/images/`: 그림 (`ko/`, `en/`)
 - 설정: `docs/.vitepress/config.mts` (메뉴, 검색, 제목 → 주소 조각은 GitHub와 같게)

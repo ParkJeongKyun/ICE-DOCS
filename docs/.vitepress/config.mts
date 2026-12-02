@@ -59,6 +59,16 @@ export default defineConfig({
         ],
         sidebar: {
           '/ko/notes/': [{ text: '메모', link: '/ko/notes/', items: notes() }],
+          '/ko/board': [
+            {
+              text: 'ICE BOARD',
+              link: '/ko/board',
+              items: [
+                { text: '야구 투구', link: '/ko/board/pitching' },
+                { text: '야구 타격', link: '/ko/board/batting' },
+              ],
+            },
+          ],
         },
         outline: { level: [2, 3], label: '목차' },
         docFooter: { prev: '이전', next: '다음' },
