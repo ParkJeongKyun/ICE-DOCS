@@ -4,8 +4,8 @@ description: "ICE: a hex viewer and digital forensics tool that runs in your bro
 
 # ICE
 
-A free, web-based hex viewer and digital forensics tool. Open a file in your browser and ICE detects its type and shows the analysis right away.
-**Your files are never uploaded. They are analyzed only inside your browser.**
+A free, web-based hex viewer and digital forensics tool. Open a file in your browser and ICE detects its type and shows the analysis.
+Your files are never uploaded. They are analyzed only inside your browser.
 
 | | |
 | --- | --- |
@@ -16,7 +16,7 @@ A free, web-based hex viewer and digital forensics tool. Open a file in your bro
 
 ## Features
 
-- **Hex viewer**: smoothly browse files of any size, select bytes, jump to offsets, search hex or text, and inspect values as integers, floats, times and more
+- **Hex viewer**: browse files of any size, select bytes, jump to offsets, search hex or text, and inspect values as integers, floats, times and more
 - **True file type detection**: checks the file signature (magic bytes), not the extension, to show the real format and catch faked extensions
 - **Image metadata**: EXIF tags with their exact offsets, GPS location on a map, thumbnails and PNG text chunks (including AI image prompts)
 - **Windows executables (PE)**: headers, sections, imports/exports, digital signatures, version info, entropy and import hash
@@ -27,7 +27,7 @@ A free, web-based hex viewer and digital forensics tool. Open a file in your bro
 ## Quick start
 
 1. Drag and drop a file onto https://www.ice-forensic.com, or click **Open**
-2. ICE detects the file type and shows the results right away
+2. ICE detects the file type and shows the results
 3. Use search, the data inspector and offset jumps to dig into the bytes
 
 See the [guide](./guide) for details.
@@ -35,5 +35,5 @@ See the [guide](./guide) for details.
 ## Privacy
 
 All analysis runs in your browser (WebAssembly) and files are never uploaded.
-To show a photo's location on a map, only the coordinates are sent to OpenStreetMap, which you can turn off in Settings.
+To show a photo's location on a map, only the coordinates are sent to OpenStreetMap. You can turn this off in Settings.
 See the [Privacy Policy](https://www.ice-forensic.com/en/privacy).

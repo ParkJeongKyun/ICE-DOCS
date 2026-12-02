@@ -141,6 +141,9 @@ const enSidebar = [
 
 const GITHUB = 'https://github.com/ParkJeongKyun';
 const SITE = 'https://docs.ice-forensic.com';
+// 하단 저작권 표시: ICE · ICE BOARD와 같은 꼴, 처음 공개한 해 (2026)부터 빌드한 해까지 (같으면 한 해만)
+const YEAR = new Date().getFullYear();
+const COPYRIGHT = `© ${YEAR > 2026 ? `2026-${YEAR}` : 2026} Park Jeong Kyun`;
 const DOCS = new URL('../', import.meta.url);
 
 /** 문서 파일 → 주소 ('ko/guide.md' → '/ko/guide', 'ko/index.md' → '/ko/') */
@@ -265,7 +268,7 @@ export default defineConfig({
         footer: {
           message:
             '<a href="https://www.ice-forensic.com/ko/privacy">개인정보 처리방침</a>',
-          copyright: 'ⓒ 2022-2026 Park Jeong-Kyun',
+          copyright: COPYRIGHT,
         },
       },
     },
@@ -292,7 +295,7 @@ export default defineConfig({
         footer: {
           message:
             '<a href="https://www.ice-forensic.com/en/privacy">Privacy Policy</a>',
-          copyright: 'ⓒ 2022-2026 Park Jeong-Kyun',
+          copyright: COPYRIGHT,
         },
       },
     },

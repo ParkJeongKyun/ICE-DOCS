@@ -4,7 +4,7 @@ description: "Clipboard history for the Mac menu bar, like Windows' Win+V: insta
 
 # Clipboard Manager
 
-Coming from Windows and missing `Win + V`? This is a free, open-source clipboard history for the Mac menu bar.
+A free, open-source clipboard history for the Mac menu bar, like `Win + V` on Windows.
 Press `⌃⌘V`, pick something you copied earlier with the keyboard, and it is pasted straight into the app you were using.
 
 | | |
@@ -17,10 +17,10 @@ Press `⌃⌘V`, pick something you copied earlier with the keyboard, and it is 
 
 ## Why this one?
 
-- **Works like Windows' clipboard history**: a small picker at your pointer, recent text and images, pinned items first, `↩` to paste. No new habits to learn.
-- **Keyboard first, never steals focus**: the picker doesn't activate the app, so pasting lands exactly where you were typing.
-- **Private by design**: no account, no analytics, no cloud. History is encrypted on your Mac, password managers are ignored, and screenshots aren't kept on disk unless you pin them.
-- **Small and native**: Swift/SwiftUI, a few MB, no Electron. English and Korean (한국어), with proper Korean IME and non-QWERTY keyboard layout support.
+- **Works like Windows' clipboard history**: a small picker at your pointer, recent text and images, pinned items first, `↩` to paste.
+- **Keyboard first, keeps focus**: the picker doesn't activate the app, so the paste goes where you were typing.
+- **Private**: no account, no analytics, no cloud. History is encrypted on your Mac, password managers are ignored, and screenshots aren't kept on disk unless you pin them.
+- **Small and native**: Swift/SwiftUI, a few MB, no Electron. English and Korean (한국어), with support for the Korean IME and non-QWERTY keyboard layouts.
 
 ## Features
 
@@ -55,19 +55,19 @@ Without it, items are still copied to the clipboard.
 
 ## Install
 
-**One-line install (recommended)** — installs the latest release into `Applications` and launches it, with no Gatekeeper warning. Run it again to update.
+**One-line install (recommended)**: installs the latest release into `Applications` and launches it, with no Gatekeeper warning. Run it again to update.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ParkJeongKyun/clipboard-manager/main/install.sh | bash
 ```
 
-**DMG** — download `ClipboardManager.dmg` from [Releases](https://github.com/ParkJeongKyun/clipboard-manager/releases/latest), open it and double-click the app:
+**DMG**: download `ClipboardManager.dmg` from [Releases](https://github.com/ParkJeongKyun/clipboard-manager/releases/latest), open it and double-click the app:
 it installs itself into `Applications`, ejects the DMG and relaunches (dragging it into `Applications` works too).
 The app is not notarized, so the first launch is blocked once: click **Done**, then open
 **System Settings → Privacy & Security** and click **Open Anyway**.
 Run from Downloads it also installs itself into `Applications`.
 Auto-paste needs Accessibility permission. Because the app is ad-hoc signed, macOS treats each new build as a different app,
-so after an update the app removes its old Accessibility entry and asks again: just turn it back on.
+so after an update the app removes its old Accessibility entry and asks again. Turn it back on.
 
 Requires macOS 15+ (Apple Silicon and Intel). On first launch the Settings window opens; the shortcut is `⌃⌘V`.
 
@@ -90,7 +90,7 @@ A clipboard manager sees everything you copy, so here is exactly what this app d
 |---|---|
 | Clipboard (text and images) | Polls the pasteboard change counter and records new text or images. No special permission is needed for this on macOS. |
 | Accessibility permission | Only to send `⌘V` for auto-paste, and (if "Open At: Text Cursor" is selected) to read the *position* of the text cursor. It never reads text from other apps. |
-| Global shortcut `⌃⌘V` | Registered with `RegisterEventHotKey`, which only reports that one shortcut. The app has **no keyboard monitoring**: no event taps, no global key monitors. |
+| Global shortcut `⌃⌘V` | Registered with `RegisterEventHotKey`, which only reports that one shortcut. The app does no keyboard monitoring: no event taps, no global key monitors. |
 | Network | Only `api.github.com` / `github.com` to check for and download updates. Can be turned off in Settings. No analytics or telemetry. |
 
 **What it stores**

@@ -22,44 +22,54 @@ const SAVE_DEBOUNCE_MS = 2000;
 
 const TEXT = {
   ko: {
-    invalidData: '잘못되었거나 손상된 노트 링크입니다.',
-    contentTooLong: '용량 초과: 내용이 너무 길어 공유할 수 없습니다.',
-    shareSuccess: '공유 완료',
-    shareText: '짧고 간편하게 노트를 공유해 보세요. (중요 정보는 적지 마세요)',
-    copied: '링크가 복사되었습니다.',
-    copyFailed: '링크 복사 실패',
-    editMode: '편집 모드',
-    readMode: '읽기 모드',
+    invalidData: '링크가 잘못됐거나 깨져서 메모를 열 수 없어요.',
+    contentTooLong: '메모가 너무 길어서 링크로 보낼 수 없어요.',
+    shareSuccess: '보냈어요.',
+    shareText: '링크노트 메모예요.',
+    copied: '링크를 복사했어요.',
+    copyFailed: '링크를 복사하지 못했어요.',
+    edit: '편집',
+    read: '읽기',
+    modeLabel: '보기 방식',
     share: '공유',
-    placeholder: '여기에 내용을 입력하세요...',
-    tooLongError:
-      '용량 초과: 텍스트가 너무 깁니다. (이미지 등 대용량 데이터는 붙여넣을 수 없습니다)',
-    saveFailed: '저장 실패 (URL 길이 제한 초과)',
+    copy: '링크 복사',
+    placeholder:
+      '여기에 쓰면 돼요. # 제목, - 목록, ``` 코드처럼 마크다운으로 써도 돼요.',
+    tooLongError: '더 쓰면 주소가 너무 길어져요. 그림은 붙여 넣을 수 없어요.',
+    saveFailed: '저장하지 못했어요. 주소가 너무 길어요.',
     saving: '저장 중',
-    fullscreen: '전체화면',
-    exitFullscreen: '전체화면 종료',
+    saved: '저장됨',
+    empty: '새 메모',
+    fullscreen: '전체 화면',
+    exitFullscreen: '전체 화면 끝내기',
     editorLabel: '마크다운 메모 편집기',
-    loading: '노트를 불러오는 중...',
+    loading: '메모를 여는 중…',
+    length: '주소 길이',
   },
   en: {
-    invalidData: 'Invalid or corrupted note link.',
-    contentTooLong: 'Content is too large to share!',
-    shareSuccess: 'Shared successfully',
-    shareText:
-      'Check out this quick note. (Do not store sensitive information)',
-    copied: 'Link copied!',
-    copyFailed: 'Failed to copy link',
-    editMode: 'Edit',
-    readMode: 'Read-only',
+    invalidData: 'This link is broken, so the note could not be opened.',
+    contentTooLong: 'The note is too long to send as a link.',
+    shareSuccess: 'Shared.',
+    shareText: 'A LinkNote note.',
+    copied: 'Link copied.',
+    copyFailed: 'Could not copy the link.',
+    edit: 'Edit',
+    read: 'Read',
+    modeLabel: 'Mode',
     share: 'Share',
-    placeholder: 'Start typing here...',
-    tooLongError: 'Content too long. (Images or large data cannot be pasted)',
-    saveFailed: 'Save failed (URL length limit exceeded)',
+    copy: 'Copy link',
+    placeholder:
+      'Start typing. Markdown works too: # heading, - list, ``` code.',
+    tooLongError: 'The URL would get too long. Images cannot be pasted.',
+    saveFailed: 'Could not save: the URL is too long.',
     saving: 'Saving',
-    fullscreen: 'Fullscreen',
-    exitFullscreen: 'Exit Fullscreen',
+    saved: 'Saved',
+    empty: 'New note',
+    fullscreen: 'Full screen',
+    exitFullscreen: 'Exit full screen',
     editorLabel: 'Markdown note editor',
-    loading: 'Loading note...',
+    loading: 'Opening the note…',
+    length: 'URL length',
   },
 };
 
@@ -75,6 +85,9 @@ const fullscreen = ref(false);
 const lastModified = ref('');
 const urlLength = ref(0);
 const toast = ref<string | null>(null);
+// 휴대폰처럼 공유 창이 있는 기기면 공유 창, 아니면 링크 복사 (데스크톱 Chrome에도 공유 창이 있지만 복사가 더 흔하게 쓰임)
+const nativeShare = ref(false);
+const nearLimit = () => urlLength.value > MAX_URL_LENGTH * 0.9;
 const area = ref<HTMLElement | null>(null);
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
@@ -92,7 +105,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const formatTime = (iso: string) => {
   if (!iso) return '';
   const d = new Date(iso);
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
 
 /** 메모를 주소에 담음 (바뀌었을 때만) */
@@ -129,7 +142,7 @@ const share = () => {
       .writeText(url)
       .then(() => showToast(t().copied))
       .catch(() => showToast(t().copyFailed));
-  if (navigator.share)
+  if (nativeShare.value)
     navigator
       .share({ title: 'ICE LinkNote', text: t().shareText, url })
       .then(() => showToast(t().shareSuccess))
@@ -167,6 +180,8 @@ const beforeUnload = (e: BeforeUnloadEvent) => {
 };
 
 onMounted(async () => {
+  // 편집기를 불러오는 동안에도 읽기·편집 표시가 맞도록 주소만 보고 먼저 정함
+  readOnly.value = new URLSearchParams(location.search).has('data');
   const [
     { Editor, EditorContent: Content },
     { default: StarterKit },
@@ -209,6 +224,8 @@ onMounted(async () => {
   });
   editor.value = e;
 
+  nativeShare.value =
+    !!navigator.share && matchMedia('(pointer: coarse)').matches;
   urlLength.value = location.href.length;
   const data = new URLSearchParams(location.search).get('data');
   if (data) {
@@ -265,91 +282,71 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="linknote" :class="{ full: fullscreen }">
-    <div class="bar top">
-      <span class="status">
-        <span v-if="lastModified">{{ formatTime(lastModified) }}</span>
-        <span v-if="saving && !readOnly" class="saving" :aria-label="t().saving"
-          >{{ t().saving }}…</span
+    <div class="bar">
+      <div class="seg" role="group" :aria-label="t().modeLabel">
+        <button
+          type="button"
+          :class="{ on: readOnly }"
+          :aria-pressed="readOnly"
+          @click="readOnly || toggleMode()"
         >
-      </span>
-      <span class="actions">
+          {{ t().read }}
+        </button>
         <button
           type="button"
           :class="{ on: !readOnly }"
-          :title="readOnly ? t().editMode : t().readMode"
-          @click="toggleMode"
+          :aria-pressed="!readOnly"
+          @click="readOnly && toggleMode()"
         >
-          <svg
-            v-if="readOnly"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M9 5H7C5.9 5 5 5.9 5 7V19C5 20.1 5.9 21 7 21H9" />
-            <path d="M15 5H17C18.1 5 19 5.9 19 7V9" />
-            <path
-              d="M14.9 20.33L12.72 20.77L13.15 18.59C13.19 18.39 13.29 18.21 13.43 18.07L17.5 14L19.5 12L21.49 13.99L19.49 15.99L15.41 20.06C15.27 20.2 15.1 20.3 14.9 20.33Z"
-            />
-            <path d="M9 5C9 3.9 9.9 3 11 3H13C14.1 3 15 3.9 15 5V7H9V5Z" />
-          </svg>
-          <svg
+          {{ t().edit }}
+        </button>
+      </div>
+      <span class="spacer" />
+      <button type="button" class="primary" @click="share">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+          <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+        </svg>
+        {{ nativeShare ? t().share : t().copy }}
+      </button>
+      <button
+        type="button"
+        class="icon"
+        :title="fullscreen ? t().exitFullscreen : t().fullscreen"
+        :aria-label="fullscreen ? t().exitFullscreen : t().fullscreen"
+        @click="fullscreen = !fullscreen"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            v-if="fullscreen"
+            d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"
+          />
+          <path
             v-else
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              d="M23 10h-.1c-.46-2.28-2.48-4-4.9-4-1.33 0-2.53.52-3.43 1.36C13.78 7.13 12.91 7 12 7s-1.78.12-2.57.36C8.53 6.52 7.33 6 6 6c-2.42 0-4.44 1.72-4.9 4H1c-.55 0-1 .45-1 1s.45 1 1 1h.1c.46 2.28 2.48 4 4.9 4 2.76 0 5-2.24 5-5 0-.66-.13-1.29-.36-1.87.43-.08.88-.13 1.36-.13s.94.04 1.36.13c-.23.58-.36 1.21-.36 1.87 0 2.76 2.24 5 5 5 2.42 0 4.44-1.72 4.9-4h.1c.55 0 1-.45 1-1s-.45-1-1-1zM6 14c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3zm12 0c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3z"
-            />
-          </svg>
-          <span class="label">{{
-            readOnly ? t().editMode : t().readMode
-          }}</span>
-        </button>
-        <button type="button" :title="t().share" @click="share">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              fill-rule="evenodd"
-              d="M13.8 5.33C13.8 3.49 15.3 2 17.15 2C19 2 20.5 3.49 20.5 5.33C20.5 7.17 19 8.67 17.15 8.67C16.22 8.67 15.37 8.29 14.77 7.67L10.13 10.83C10.17 11.04 10.2 11.26 10.2 11.49C10.2 11.93 10.11 12.36 9.95 12.75L15.03 16.09C15.61 15.62 16.35 15.33 17.15 15.33C19 15.33 20.5 16.83 20.5 18.67C20.5 20.51 19 22 17.15 22C15.3 22 13.8 20.51 13.8 18.67C13.8 18.18 13.91 17.73 14.09 17.31L9.05 14C8.46 14.51 7.69 14.82 6.85 14.82C5 14.82 3.5 13.33 3.5 11.49C3.5 9.65 5 8.15 6.85 8.15C7.91 8.15 8.86 8.65 9.47 9.42L13.96 6.36C13.86 6.03 13.8 5.69 13.8 5.33Z"
-            />
-          </svg>
-          <span class="label">{{ t().share }}</span>
-        </button>
-        <button
-          type="button"
-          :title="fullscreen ? t().exitFullscreen : t().fullscreen"
-          @click="fullscreen = !fullscreen"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              v-if="fullscreen"
-              d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"
-            />
-            <path
-              v-else
-              d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"
-            />
-          </svg>
-          <span class="label">{{
-            fullscreen ? t().exitFullscreen : t().fullscreen
-          }}</span>
-        </button>
-      </span>
+            d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"
+          />
+        </svg>
+      </button>
     </div>
 
-    <div ref="area" class="paper" :class="{ readonly: readOnly }">
+    <!-- 메모 글은 문서 본문과 같은 모양 (vp-doc) -->
+    <div ref="area" class="paper vp-doc" :class="{ readonly: readOnly }">
       <component
         :is="EditorContent"
         v-if="editor && EditorContent"
@@ -358,12 +355,22 @@ onBeforeUnmount(() => {
       <p v-else class="loading">{{ t().loading }}</p>
     </div>
 
-    <div class="bar bottom" :class="{ warn: urlLength > MAX_URL_LENGTH * 0.9 }">
-      <span>{{
-        urlLength
-          ? `${urlLength.toLocaleString()} / ${MAX_URL_LENGTH.toLocaleString()} bytes`
-          : ''
-      }}</span>
+    <div class="status" :class="{ warn: nearLimit() }">
+      <span v-if="saving && !readOnly" class="saving">{{ t().saving }}…</span>
+      <span v-else-if="lastModified"
+        >{{ t().saved }} · {{ formatTime(lastModified) }}</span
+      >
+      <span v-else>{{ t().empty }}</span>
+      <span class="spacer" />
+      <span class="meter" :title="t().length">
+        <span class="gauge"
+          ><i
+            :style="{
+              width: `${Math.min(100, (urlLength / MAX_URL_LENGTH) * 100)}%`,
+            }"
+        /></span>
+        {{ urlLength.toLocaleString() }} / {{ MAX_URL_LENGTH.toLocaleString() }}
+      </span>
     </div>
 
     <div
@@ -385,6 +392,7 @@ onBeforeUnmount(() => {
   border-radius: 12px;
   background: var(--vp-c-bg);
   min-height: 60vh;
+  overflow: hidden;
 }
 .linknote.full {
   position: fixed;
@@ -393,36 +401,144 @@ onBeforeUnmount(() => {
   border: none;
   border-radius: 0;
 }
-.bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 10px;
-  font-size: 12px;
-  color: var(--vp-c-text-2);
-  user-select: none;
-}
-.top {
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-.bottom {
-  border-top: 1px solid var(--vp-c-divider);
-  justify-content: flex-start;
-  min-height: 32px;
-  opacity: 0.7;
-}
-.bottom.warn {
-  color: var(--vp-c-danger-1);
-  opacity: 1;
-}
+.bar,
 .status {
   display: flex;
-  gap: 6px;
   align-items: center;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--vp-c-bg-soft);
+  user-select: none;
+}
+.bar {
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+.spacer {
+  flex: 1;
+}
+/* 읽기 | 편집: 지금 어느 쪽인지 바로 보이게 */
+.seg {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+}
+.seg button {
+  padding: 3px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+.seg button:hover {
+  color: var(--vp-c-text-1);
+}
+.seg button.on {
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-brand-1);
+}
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-button-brand-text);
+  background: var(--vp-button-brand-bg);
+  transition: background-color 0.15s;
+}
+.primary:hover {
+  background: var(--vp-button-brand-hover-bg);
+}
+.primary svg,
+.icon svg {
+  width: 15px;
+  height: 15px;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--vp-c-text-2);
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+.icon:hover {
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-default-soft);
+}
+.paper {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 28px 40px;
+}
+.full .paper {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.loading {
+  color: var(--vp-c-text-3);
+}
+.paper :deep(.ProseMirror) {
+  outline: none;
+  min-height: 40vh;
+  word-break: break-word;
+}
+/* 문서의 제목 간격·구분선은 메모에는 너무 커서 줄임 */
+.paper :deep(.ProseMirror h1) {
+  margin: 24px 0 12px;
+  font-size: 28px;
+}
+.paper :deep(.ProseMirror h2) {
+  margin: 24px 0 12px;
+  padding-top: 0;
+  border-top: none;
+}
+.paper :deep(.ProseMirror h3) {
+  margin: 20px 0 8px;
+}
+.paper :deep(.ProseMirror > :first-child) {
+  margin-top: 16px;
+}
+.paper :deep(.ProseMirror pre) {
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: var(--vp-code-block-bg);
+  overflow-x: auto;
+}
+.paper :deep(.ProseMirror pre code) {
+  padding: 0;
+  background: none;
+  color: var(--vp-code-block-color);
+}
+.paper :deep(.ProseMirror p.is-editor-empty:first-child::before) {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--vp-c-text-3);
+  pointer-events: none;
+  height: 0;
+}
+/* 목록 안 문단은 문서 문단 간격 없이 (편집기가 목록 글을 <p>로 감쌈) */
+.paper :deep(.ProseMirror li > p) {
+  margin: 0;
+}
+/* 아래 상태 줄: 저장 상태와 주소 길이 (한도의 90%를 넘으면 빨갛게) */
+.status {
+  border-top: 1px solid var(--vp-c-divider);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-text-2);
 }
 .saving {
   color: var(--vp-c-brand-1);
@@ -433,124 +549,47 @@ onBeforeUnmount(() => {
     opacity: 0.3;
   }
 }
-.actions {
-  display: flex;
-  gap: 4px;
-  flex-shrink: 0;
-}
-.actions button {
-  display: flex;
+.meter {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--vp-c-text-1);
-  transition: background-color 0.15s;
+  gap: 8px;
+  white-space: nowrap;
 }
-.actions button svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  color: var(--vp-c-brand-1);
-}
-.actions button:hover,
-.actions button.on {
+.gauge {
+  width: 64px;
+  height: 4px;
+  border-radius: 2px;
   background: var(--vp-c-default-soft);
-  color: var(--vp-c-brand-1);
+  overflow: hidden;
+}
+.gauge i {
+  display: block;
+  height: 100%;
+  background: var(--vp-c-brand-1);
+  transition: width 0.3s;
+}
+.warn .meter {
+  color: var(--vp-c-danger-1);
+}
+.warn .gauge i {
+  background: var(--vp-c-danger-1);
 }
 @media (max-width: 640px) {
-  .actions .label {
-    display: none;
+  .paper {
+    padding: 4px 16px 32px;
   }
-}
-.paper {
-  flex: 1;
-  overflow-y: auto;
-  padding: 24px 24px 48px;
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-.loading {
-  color: var(--vp-c-text-3);
-}
-.paper :deep(.ProseMirror) {
-  outline: none;
-  min-height: 40vh;
-  font-size: 1.05rem;
-  line-height: 1.7;
-  word-break: break-word;
-}
-.paper :deep(.ProseMirror h1),
-.paper :deep(.ProseMirror h2),
-.paper :deep(.ProseMirror h3) {
-  color: var(--vp-c-brand-1);
-  font-weight: 700;
-  margin: 1.2em 0 0.5em;
-  line-height: 1.3;
-}
-.paper :deep(.ProseMirror h1) {
-  font-size: 1.8rem;
-}
-.paper :deep(.ProseMirror h2) {
-  font-size: 1.45rem;
-}
-.paper :deep(.ProseMirror h3) {
-  font-size: 1.2rem;
-}
-.paper :deep(.ProseMirror p) {
-  margin: 0.4em 0;
-}
-.paper :deep(.ProseMirror ul),
-.paper :deep(.ProseMirror ol) {
-  padding-left: 1.5rem;
-  list-style: revert;
-}
-.paper :deep(.ProseMirror code) {
-  background: var(--vp-c-default-soft);
-  border-radius: 4px;
-  padding: 2px 5px;
-  font-size: 0.88em;
-  font-family: var(--vp-font-family-mono);
-}
-.paper :deep(.ProseMirror pre) {
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  padding: 16px;
-  overflow-x: auto;
-}
-.paper :deep(.ProseMirror pre code) {
-  background: none;
-  padding: 0;
-}
-.paper :deep(.ProseMirror blockquote) {
-  border-left: 3px solid var(--vp-c-brand-1);
-  padding-left: 1rem;
-  color: var(--vp-c-text-2);
-}
-.paper :deep(.ProseMirror p.is-editor-empty:first-child::before) {
-  content: attr(data-placeholder);
-  float: left;
-  color: var(--vp-c-text-3);
-  pointer-events: none;
-  height: 0;
 }
 .toast {
   position: fixed;
   left: 50%;
   bottom: 40px;
   transform: translateX(-50%) translateY(20px);
-  padding: 12px 24px;
+  padding: 10px 20px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 30px;
+  border-radius: 8px;
   background: var(--vp-c-bg-elv);
-  color: var(--vp-c-brand-1);
-  font-size: 0.85rem;
-  font-weight: 500;
+  color: var(--vp-c-text-1);
+  font-size: 14px;
   box-shadow: var(--vp-shadow-3);
   opacity: 0;
   pointer-events: none;
@@ -560,5 +599,10 @@ onBeforeUnmount(() => {
 .toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .saving {
+    animation: none;
+  }
 }
 </style>

@@ -1,5 +1,5 @@
 ---
-description: "ICE 개인정보·보안 요약: 파일은 업로드되지 않음, 밖으로 나가는 것 (Google Analytics, 내 IP 보기, OpenStreetMap 좌표, AI 에이전트), 브라우저에 저장하는 것"
+description: "ICE 개인정보·보안 요약: 파일 업로드 없음, 밖으로 나가는 것 (Google Analytics, 내 IP 보기, OpenStreetMap 좌표, AI 에이전트), 브라우저에 저장하는 것"
 ---
 
 # 개인정보·보안

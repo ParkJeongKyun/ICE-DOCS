@@ -4,87 +4,87 @@ description: "Earlier ICE release notes (v2022.06.23 to v2026.03.18). Latest not
 
 # Release Notes
 
-> **Release notes for v2026.03.29 and later are on [GitHub Releases](https://github.com/ParkJeongKyun/ICE/releases).**
+> Release notes for v2026.03.29 and later are on [GitHub Releases](https://github.com/ParkJeongKyun/ICE/releases).
 > This page keeps the earlier history (v2022.06.23 to v2026.03.18).
 
 ## Upcoming Features
 
-Here are the features currently in preparation to provide a better analysis environment.
+Features in preparation.
 
-We will update them as quickly and stably as possible :)
+I will ship them as quickly and reliably as I can.
 
 - **Analysis Session Management**
-  - Save/Export/Import analysis results
+  - Save, export and import analysis results
 - **Custom User Settings**
-  - Detailed workspace configuration for individual users
-- **Advanced Search Capabilities**
-  - Improved search logic for faster and more precise data exploration
-- **Expanded Analysis Formats**
-  - Support for more file types such as ELF and APK, following images and executables (PE)
+  - Detailed workspace settings per user
+- **Search Improvements**
+  - Faster, more precise search logic
+- **More Analysis Formats**
+  - More file types such as ELF and APK, after images and executables (PE)
 - **Data Editor**
-  - Direct editing and modification of Hex data and metadata
+  - Edit hex data and metadata directly
 - **Authentication & Extension Tools**
-  - Implementation of a user authentication system and additional tools for in-depth analysis
+  - User authentication and additional tools for in-depth analysis
 
 ## Release Notes
 
-Here is the update history of how we got to where we are today.
+The update history so far.
 
 ## 2026
 
 ### v2026.03.18
 
-- **Published interview with Forensic Focus**
-  - I was deeply honored to have this wonderful interview opportunity :)
-- **Added Data Converter (Beta)**: Supports Base64, Hex
+- Published interview with Forensic Focus
+  - I was grateful to be interviewed.
+- Added Data Converter (Beta): Base64, Hex
 
 ### v2026.03.03
 
-- **Added GitHub Sponsors**
-  - Your support will be greatly appreciated and used for coffee and site operations!
+- Added GitHub Sponsors
+  - Sponsorships go toward coffee and running the site. Thank you.
 - Updated Privacy Policy
 
 ### v2026.03.01
 
-- **Go WASM improvements** and UI/UX updates
+- Go WASM improvements and UI/UX updates
 - Updated Privacy Policy
 
 ### v2026.02.15
 
-- **Added PNG IHDR and Text chunk parsing** functionality
+- Added PNG IHDR and text chunk parsing
 - Increased thumbnail resolution
 - Updated Privacy Policy
 
 ### v2026.02.13
 
-- **Added drag-and-drop file** support
-- **Added Hash calculation** feature
-- Speed and UI/UX improvements (Refactored Go and frontend code)
+- Added drag-and-drop file support
+- Added hash calculation
+- Speed and UI/UX improvements (refactored Go and frontend code)
 - Bug fixes
 
 ### v2026.02.01
 
-- **Migrated to Next.js**
+- Migrated to Next.js
 - UI/UX improvements and bug fixes
 
 ### v2026.01.23
 
-- **Changed Go EXIF library** and improved analysis features
+- Changed Go EXIF library and improved analysis
 - Added English language support
 - UI/UX improvements
 
 ### v2026.01.12
 
-- **Changed Map API** (KakaoMap → Leaflet/OpenStreetMap)
-  - Supported worldwide location info
-- Improved search and offset jump functionality
+- Changed map API (KakaoMap → Leaflet/OpenStreetMap)
+  - Location info worldwide
+- Improved search and offset jump
 - UI/UX improvements
 
 ### v2026.01.04
 
-- **Added Data Inspector** feature
+- Added Data Inspector
 - UI/UX improvements
-- **Added Notification** feature
+- Added notifications
 
 ## 2025
 
@@ -96,10 +96,10 @@ Here is the update history of how we got to where we are today.
 
 ### v2025.11.20
 
-- **Optimized Hex Viewer for large files** (Removed file size limits)
+- Optimized Hex Viewer for large files (removed file size limit)
 - Improved file loading speed and added encoding options
 - Internal library updates and optimizations
-- **Added LinkNote** page
+- Added LinkNote page
 - UI/UX improvements
 
 ### v2025.06.30
@@ -108,15 +108,15 @@ Here is the update history of how we got to where we are today.
 
 ### v2025.06.22
 
-- Switched from virtualized list to **Canvas-based rendering** (Massive improvement in rendering speed)
-- Optimized UI/UX for mobile environments
+- Switched from virtualized list to canvas-based rendering (much faster rendering)
+- Optimized UI/UX for mobile
 
 ### v2025.06.15
 
 - Fixed Hex Viewer selection area bug
 - Optimized WebAssembly performance
-- Applied 1GB read limit for files exceeding 1GB
-- Added copy functionality and text encoding options to Hex Viewer
+- Applied a 1GB read limit for files over 1GB
+- Added copy and text encoding options to Hex Viewer
 
 ## 2024
 
@@ -131,55 +131,55 @@ Here is the update history of how we got to where we are today.
 
 ### v2024.06.05
 
-- **Added Home (Main) screen**
-- Updated Markdown documentation content
+- Added Home (Main) screen
+- Updated Markdown documentation
 
 ### v2024.06.02
 
 - Added Hex Viewer search types (ASCII/Hex)
-- Displayed selected cell information at the bottom left
-- **Added About page**
+- Show selected cell info at the bottom left
+- Added About page
 
 ### v2024.05.29
 
 - Improved Hex Viewer design
-- Added offset search and cell selection functionality
+- Added offset search and cell selection
 
 ### v2024.05.27
 
-- Added layout adjustment functionality and improved Markdown viewer
+- Added layout adjustment and improved Markdown viewer
 
 ### v2024.05.24
 
-- 3rd Site Design Renewal (Changed entire design to Web App style)
-- **First release of the Hex Viewer feature**
+- Third site redesign (whole design changed to a web app style)
+- First release of the Hex Viewer
 
 ## 2023
 
 ### v2023.07.10
 
 - Integrated Google Analytics
-- 2nd Site Design Renewal
-- **Changed WebAssembly Language (C++ → Go)**
+- Second site redesign
+- Changed WebAssembly language (C++ → Go)
 - Removed EXIF modification feature to prevent bugs
 
 ### v2023.02.27
 
-- **Introduced TypeScript** and completely upgraded frontend resources
+- Introduced TypeScript and upgraded all frontend resources
 
 ### v2023.01.30
 
-- 1st Site Design Renewal
+- First site redesign
 
 ## 2022
 
 ### v2022.12.24
 
-- Replaced Backend API server with WebAssembly (C++ based), transitioning to a **Serverless architecture**
+- Replaced the backend API server with WebAssembly (C++), moving to a serverless architecture
 
 ### v2022.11.15
 
-- Shut down Backend API servers (Python, Nginx, GCP)
+- Shut down backend API servers (Python, Nginx, GCP)
 
 ### v2022.08.01
 
@@ -192,7 +192,7 @@ Here is the update history of how we got to where we are today.
 
 ### v2022.06.23 - Site First Release
 
-- **First deployment of ice-forensic.com**
+- First deployment of ice-forensic.com
 
-> This is my 3rd personal web project, which I conceptualized and released right after being discharged from the military.
-> Check out the detailed story [here](https://www.forensicfocus.com/interviews/jeongkyun-park-information-security-student-and-independent-developer-korea-cyber-university/) :)
+> My third personal web project. I planned and released it right after finishing military service.
+> The full story is in the [Forensic Focus interview](https://www.forensicfocus.com/interviews/jeongkyun-park-information-security-student-and-independent-developer-korea-cyber-university/).

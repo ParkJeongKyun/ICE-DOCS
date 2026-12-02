@@ -4,8 +4,8 @@ description: "How to use ICE: opening files, hex viewer, EXIF and maps, PNG text
 
 # How to Use
 
-ICE is a hex viewer and file analysis tool that runs right in your browser with nothing to install.
-Your files are **never uploaded. They are analyzed only inside your browser.**
+ICE is a hex viewer and file analysis tool that runs in your browser with nothing to install.
+Your files are never uploaded. They are analyzed only inside your browser.
 
 - Website: https://www.ice-forensic.com
 - Screenshots in this guide are from v2026.11.18 (the disk image explorer and Settings from v2026.12.01).
@@ -46,35 +46,35 @@ Your files are **never uploaded. They are analyzed only inside your browser.**
 | Left **Info** | File info, thumbnail, map, EXIF, PE and other analysis results |
 | Center **Hex Viewer** | File contents (offset, hex bytes, decoded text) |
 | Right **Tools** | Search, Calculate Hash, Data Converter, Data Inspector |
-| Bottom **Status Bar** | Selection length, offset, range, encoding |
+| Bottom status bar | Selection length, offset, range, encoding |
 
 What to check in **File Info**
 
-- **MIME Type**: the real format detected from the **file content (signature)**, not from the extension.
+- **MIME Type**: the real format detected from the file content (signature), not from the extension.
 - **Appropriate Extension**: the extension that matches the content. If it differs from the file name, the extension may have been faked.
 - **Used Analysis Engines**: which analysis engines were used for this file.
 - **Analysis**: what the analysis found (Done, Nothing found, Not an analyzed type, Turned off in settings, and so on). A notice appears only when a slow analysis finds something.
 
 ## 3. Hex Viewer
 
-- **Click** a byte to select it, or **drag** to select a range.
-- **Right-click** to copy the offset, a hex string or ASCII text.
-- Type a position in the **offset box** at the top right and press Enter to jump there. Click the `0x` on its left to switch between hexadecimal, decimal, octal and binary.
-- Even multi-GB files scroll smoothly because only the visible rows are drawn.
+- Click a byte to select it, or drag to select a range.
+- Right-click to copy the offset, a hex string or ASCII text.
+- Type a position in the offset box at the top right and press Enter to jump there. Click the `0x` on its left to switch between hexadecimal, decimal, octal and binary.
+- Only the visible rows are drawn, so even multi-GB files scroll without lag.
 
 ## 4. Image Analysis (EXIF, Map)
 
 When you open a photo, you see its thumbnail, a map of where it was taken and its EXIF data (see [Screen Layout](#2-screen-layout)).
 
 - **Map**: if the photo has GPS coordinates, ICE shows the location and address.
-  - **Only the coordinates** are sent to OpenStreetMap to draw the map and look up the address. You can turn this off in [Settings](#11-settings).
+  - Only the coordinates are sent to OpenStreetMap to draw the map and look up the address. You can turn this off in [Settings](#11-settings).
   - ICE also tells you when the location was deliberately wiped (0, 0).
 - **Exif Info / IFD Info**: byte order, EXIF start and end offsets, and the IFD structure.
 
 <img src="/images/en/exif-tags.png" alt="EXIF tags" width="500">
 
 - **Exif Tags**: every tag, such as make, model, date taken, exposure and GPS.
-  - `>` next to a tag name: jumps the hex viewer to **where that tag entry is in the file**.
+  - `>` next to a tag name: jumps the hex viewer to where that tag entry is in the file.
   - `>` or `»` to the right of a value: jumps to where the value is actually stored (`»` means the value is stored separately elsewhere).
 - Items with `>` next to the name (such as Exif Start Offset) also jump to that position.
 
@@ -103,8 +103,8 @@ ICE analyzes the structure of Windows executables (EXE, DLL, SYS).
 
 ![Disk image explorer](/images/en/disk.png)
 
-Browse the partitions, folders and files inside a disk image, much like FTK Imager, and analyze any file in it right away.
-The image is never uploaded; **only the parts you open are read, inside your browser**, so even images of tens of GB open quickly.
+Browse the partitions, folders and files inside a disk image, much like FTK Imager, and analyze any file in it.
+The image is never uploaded. Only the parts you open are read, inside your browser, so even images of tens of GB open quickly.
 
 | Item | Supported |
 | --- | --- |
@@ -125,7 +125,7 @@ The image is never uploaded; **only the parts you open are read, inside your bro
 - Click a file (double-click or Enter in the File List) to open it in a new tab with the hex viewer, EXIF, PE analysis, search and hashes. The download button saves the file.
 - A tab opened from an image shows its path, `image › partition › folder › file`, above the hex viewer. Click it to jump to that place in the Explorer.
 - **File Info** shows the path in the image, the created/accessed times and the MFT number. For an E01 image tab, it shows the case number, examiner, acquisition time and the MD5 recorded at acquisition.
-- The search box above the Explorer finds names **in folders that have already been loaded**.
+- The search box above the Explorer finds names in folders that have already been loaded.
 - Drag the bottom edge of the Explorer or the File List to change its height. Your browser remembers it.
 - Keyboard: ↑↓ to move, Enter to open, ← → to collapse/expand, Backspace in the File List for the parent folder
 
@@ -139,7 +139,7 @@ The image is never uploaded; **only the parts you open are read, inside your bro
 **Good to know**
 
 - Files inside E01 images and NTFS-compressed files can be opened up to 1 GB each.
-- FAT stores times without a time zone, so they are shown as recorded; NTFS times are converted to your browser's time zone.
+- FAT stores times without a time zone, so they are shown as recorded. NTFS times are converted to your browser's time zone.
 - A drive that was (quick-)formatted has an empty filesystem, so the Explorer shows it empty. Files from before the format are not searched for yet.
 
 ## 8. Search
@@ -203,7 +203,7 @@ With all analysis turned off, ICE works as a lightweight hex viewer.
 
 AI agents such as Claude Code can analyze the files you opened in ICE. ([WebMCP](https://developer.chrome.com/docs/ai/webmcp))
 
-**You need**: Chrome 149 or later and [Claude Code](https://claude.com/claude-code)
+You need Chrome 149 or later and [Claude Code](https://claude.com/claude-code).
 
 1. Connect once from a terminal.
 
@@ -231,7 +231,7 @@ AI agents such as Claude Code can analyze the files you opened in ICE. ([WebMCP]
 | `ice_disk_list` | Lists images and partitions, or a folder (including deleted files) |
 | `ice_disk_open` | Opens a file inside an image as a new tab (to analyze with the other tools) |
 
-- Except for moving the view, adding an image to the Explorer and opening a file from an image as a tab, everything is **read-only**, and no tool ever modifies your files.
+- Except for moving the view, adding an image to the Explorer and opening a file from an image as a tab, everything is read-only, and no tool ever modifies your files.
 - Only the analysis results the agent asks for are sent to the agent (and its AI service). See the [Privacy Policy](https://www.ice-forensic.com/en/privacy) for details.
 - Files the agent uploads must be inside the folder where you started Claude Code.
 - This is an experimental Chrome feature, so it may change or stop working.
@@ -245,4 +245,4 @@ Found under **Tools** in the top menu.
 
 ---
 
-If something doesn't work or you need a feature, please let me know in the [issues](https://github.com/ParkJeongKyun/ICE/issues) :)
+If something doesn't work or you need a feature, let me know in the [issues](https://github.com/ParkJeongKyun/ICE/issues).
