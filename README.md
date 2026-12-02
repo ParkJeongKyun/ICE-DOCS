@@ -26,13 +26,12 @@ npm run preview
 
 ## 배포
 
-`main`에 푸시하면 빌드만 확인 ([test.yml](.github/workflows/test.yml)). 버전 태그 (`v0.1.0`, `package.json` 버전과 같게)를 푸시하면 GitHub Actions ([deploy.yml](.github/workflows/deploy.yml))가 빌드 뒤 GitHub Pages에 올림 → https://docs.ice-forensic.com/
+`main`에 푸시하면 빌드만 확인 ([test.yml](.github/workflows/test.yml)). 날짜 태그 (`v2026.12.02`, ICE와 같음)를 푸시하면 GitHub Actions ([deploy.yml](.github/workflows/deploy.yml))가 빌드 뒤 GitHub Pages에 올림 → https://docs.ice-forensic.com/
 (사용자 지정 도메인은 저장소 Settings → Pages, DNS는 `docs` CNAME → `parkjeongkyun.github.io`)
 
 ```bash
-npm version 0.1.1 --no-git-tag-version
 git commit -am "docs: ..." && git push
-git tag v0.1.1 && git push origin v0.1.1
+git tag v2026.12.02 && git push origin v2026.12.02   # 같은 날 다시 올리면 git tag -f, git push -f origin <태그>
 ```
 
 ## 라이선스

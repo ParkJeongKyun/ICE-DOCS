@@ -2,8 +2,8 @@ name: Deploy
 on:
   push:
     tags:
-      - 'v*.*.*'
-      # 버전 태그 (v0.1.0)를 푸시하면 docs.ice-forensic.com에 배포 (GitHub Pages, 사용자 지정 도메인은 저장소 설정에서)
+      - 'v*'
+      # 날짜 태그 (v2026.12.02)를 푸시하면 docs.ice-forensic.com에 배포 (ICE와 같음, GitHub Pages, 사용자 지정 도메인은 저장소 설정에서)
 
 permissions:
   contents: read
@@ -31,15 +31,6 @@ jobs:
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
-
-      # 태그와 package.json 버전이 다르면 멈춤 (어느 버전이 올라갔는지 태그로 바로 알 수 있게)
-      - name: Check version
-        run: |
-          v=$(node -p "require('./package.json').version")
-          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
-            echo "태그 $GITHUB_REF_NAME 와 package.json 버전 v$v 가 다름"
-            exit 1
-          fi
 
       # 문서 사이트 빌드 (VitePress), 결과는 docs/.vitepress/dist
       - name: Install and build
