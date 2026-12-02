@@ -1,0 +1,16 @@
+{
+  "name": "ice-docs",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "ICE Docs: ICE 사용법, 릴리즈 노트, ICE BOARD, 메모 (docs.ice-forensic.com)",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

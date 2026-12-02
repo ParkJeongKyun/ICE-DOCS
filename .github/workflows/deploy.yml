@@ -1,0 +1,64 @@
+name: Deploy
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+      # 버전 태그 (v0.1.0)를 푸시하면 docs.ice-forensic.com에 배포 (GitHub Pages, 사용자 지정 도메인은 저장소 설정에서)
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 배포가 겹치면 먼저 시작한 배포를 끝까지 진행
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # 빌드와 배포를 나눔: 한 작업 안에서 올리자마자 배포하면 올린 결과물이 아직 조회되지 않아 실패하는 경우가 있음
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # 페이지마다 '마지막 수정' 날짜를 git 기록에서 읽으므로 기록 전체를 받음
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      # 태그와 package.json 버전이 다르면 멈춤 (어느 버전이 올라갔는지 태그로 바로 알 수 있게)
+      - name: Check version
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
+            echo "태그 $GITHUB_REF_NAME 와 package.json 버전 v$v 가 다름"
+            exit 1
+          fi
+
+      # 문서 사이트 빌드 (VitePress), 결과는 docs/.vitepress/dist
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

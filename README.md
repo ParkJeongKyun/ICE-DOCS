@@ -1,0 +1,40 @@
+# ICE Docs
+
+ICE 사용법, 릴리즈 노트, ICE BOARD 소개, 메모. https://docs.ice-forensic.com/
+
+- [ICE](https://github.com/ParkJeongKyun/ICE): 브라우저에서 쓰는 헥스 뷰어·파일 분석 도구 (https://www.ice-forensic.com)
+- [ICE BOARD](https://github.com/ParkJeongKyun/ICE-BOARD): 얼음 테마 도트 보드게임 (https://board.ice-forensic.com)
+
+## 구성
+
+[VitePress](https://vitepress.dev)로 만든 정적 사이트. 한국어가 기본 (`docs/`), 영어는 `docs/en/`.
+
+- `guide.md`, `release.md`: 사용법, 이전 릴리즈 노트 (GitHub 위키에서 옮겨 옴, 최신 릴리즈 노트는 ICE의 GitHub Releases)
+- `board.md`: ICE BOARD 소개 (야구 메커니즘 문서는 코드와 함께 ICE-BOARD 레포에)
+- `notes/`: 메모 (한국어만, 사이트에 그대로 공개됨). 새 파일을 만들면 왼쪽 목록에 저절로 들어감 (파일 이름 순, 제목은 첫 `# ` 줄)
+- `public/images/`: 그림 (`ko/`, `en/`)
+- 설정: `docs/.vitepress/config.mts` (메뉴, 검색, 제목 → 주소 조각은 GitHub와 같게)
+
+## 개발
+
+```bash
+npm ci
+npm run dev       # http://localhost:5173
+npm run build     # docs/.vitepress/dist, 깨진 링크가 있으면 실패
+npm run preview
+```
+
+## 배포
+
+`main`에 푸시하면 빌드만 확인 ([test.yml](.github/workflows/test.yml)). 버전 태그 (`v0.1.0`, `package.json` 버전과 같게)를 푸시하면 GitHub Actions ([deploy.yml](.github/workflows/deploy.yml))가 빌드 뒤 GitHub Pages에 올림 → https://docs.ice-forensic.com/
+(사용자 지정 도메인은 저장소 Settings → Pages, DNS는 `docs` CNAME → `parkjeongkyun.github.io`)
+
+```bash
+npm version 0.1.1 --no-git-tag-version
+git commit -am "docs: ..." && git push
+git tag v0.1.1 && git push origin v0.1.1
+```
+
+## 라이선스
+
+[MIT](LICENSE)
