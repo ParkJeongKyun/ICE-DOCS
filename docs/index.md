@@ -1,30 +1,15 @@
 ---
-layout: home
-hero:
-  name: ICE Docs
-  text: ICE 문서와 메모
-  tagline: 설치 없이 브라우저에서 쓰는 헥스 뷰어·파일 분석 도구 ICE의 사용법과 기록
-  actions:
-    - theme: brand
-      text: 사용법
-      link: /guide
-    - theme: alt
-      text: 릴리즈 노트
-      link: /release
-    - theme: alt
-      text: ICE 열기
-      link: https://www.ice-forensic.com/ko
-features:
-  - title: 사용법
-    details: 파일 열기부터 헥스 뷰어, EXIF·지도, PE, 디스크 이미지 탐색기, 검색, AI 에이전트 연결까지
-    link: /guide
-  - title: 릴리즈 노트
-    details: 최신 기록은 GitHub Releases, 이전 기록 (v2022.06.23 ~ v2026.03.18)은 여기
-    link: /release
-  - title: ICE BOARD
-    details: 친구와 1대1로 하는 얼음 테마 도트 보드게임 (board.ice-forensic.com)
-    link: /board
-  - title: 메모
-    details: 개발하며 남기는 메모
-    link: /notes/
+layout: false
+title: ICE Docs
+head:
+  - - meta
+    - name: robots
+      content: noindex
+  - - script
+    - {}
+    - "location.replace((navigator.languages || [navigator.language]).some(function (l) { return /^ko/i.test(l); }) ? '/ko/' : '/en/');"
 ---
+
+<!-- 첫 주소 (/): 언어가 항상 주소 앞에 오도록 브라우저 언어로 /ko/ 또는 /en/으로 넘김 (ICE와 같음, 스크립트가 꺼져 있으면 아래 링크) -->
+
+[한국어](/ko/) · [English](/en/)

@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress';
 
 /**
  * ICE 문서 사이트 (docs.ice-forensic.com)
- * - 한국어가 기본 (/), 영어는 /en/
+ * - 언어가 항상 주소 앞에 (ICE와 같음): 한국어 /ko/, 영어 /en/, 첫 주소 (/)는 브라우저 언어로 넘김 (index.md)
  * - 사용법·이전 릴리즈 노트는 GitHub 위키에서 옮겨 옴, 메모 (notes/)는 한국어만
  */
 
@@ -15,8 +15,8 @@ const slugify = (s: string) =>
     .replace(/[^\p{L}\p{N}\s_-]/gu, '')
     .replace(/\s/g, '-');
 
-// 메모 사이드바: docs/notes/*.md를 파일 이름 순으로, 제목은 첫 '# ' 줄 (없으면 파일 이름)
-const NOTES = new URL('../notes/', import.meta.url);
+// 메모 사이드바: docs/ko/notes/*.md를 파일 이름 순으로, 제목은 첫 '# ' 줄 (없으면 파일 이름)
+const NOTES = new URL('../ko/notes/', import.meta.url);
 const notes = () =>
   readdirSync(NOTES)
     .filter((f) => f.endsWith('.md') && f !== 'index.md')
@@ -25,7 +25,7 @@ const notes = () =>
       const title = /^# (.+)$/m.exec(readFileSync(new URL(f, NOTES), 'utf8'));
       return {
         text: title?.[1] ?? f.slice(0, -3),
-        link: `/notes/${f.slice(0, -3)}`,
+        link: `/ko/notes/${f.slice(0, -3)}`,
       };
     });
 
@@ -36,24 +36,29 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   head: [['link', { rel: 'icon', href: '/favicon.ico' }]],
-  sitemap: { hostname: 'https://docs.ice-forensic.com' },
+  sitemap: {
+    hostname: 'https://docs.ice-forensic.com',
+    // 첫 주소 (/)는 언어별 주소로 넘기기만 하므로 뺌
+    transformItems: (items) => items.filter((i) => i.url !== ''),
+  },
   markdown: { anchor: { slugify } },
 
   locales: {
-    root: {
+    ko: {
       label: '한국어',
+      link: '/ko/',
       lang: 'ko-KR',
       description: 'ICE 사용법, 릴리즈 노트, ICE BOARD, 메모',
       themeConfig: {
         nav: [
-          { text: '사용법', link: '/guide' },
-          { text: '릴리즈 노트', link: '/release' },
-          { text: 'ICE BOARD', link: '/board' },
-          { text: '메모', link: '/notes/' },
+          { text: '사용법', link: '/ko/guide' },
+          { text: '릴리즈 노트', link: '/ko/release' },
+          { text: 'ICE BOARD', link: '/ko/board' },
+          { text: '메모', link: '/ko/notes/' },
           { text: 'ICE', link: 'https://www.ice-forensic.com/ko' },
         ],
         sidebar: {
-          '/notes/': [{ text: '메모', link: '/notes/', items: notes() }],
+          '/ko/notes/': [{ text: '메모', link: '/ko/notes/', items: notes() }],
         },
         outline: { level: [2, 3], label: '목차' },
         docFooter: { prev: '이전', next: '다음' },
@@ -98,7 +103,7 @@ export default defineConfig({
       provider: 'local',
       options: {
         locales: {
-          root: {
+          ko: {
             translations: {
               button: { buttonText: '검색', buttonAriaLabel: '검색' },
               modal: {
