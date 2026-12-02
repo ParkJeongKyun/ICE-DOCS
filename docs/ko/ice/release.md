@@ -1,3 +1,7 @@
+---
+description: "ICE 이전 릴리즈 노트 (v2022.06.23 ~ v2026.03.18). 최신 기록은 GitHub Releases"
+---
+
 # 📜 릴리즈 노트
 
 > 📢 **v2026.03.29 이후 릴리즈 노트는 [GitHub Releases](https://github.com/ParkJeongKyun/ICE/releases)에서 확인하세요.**

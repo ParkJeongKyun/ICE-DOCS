@@ -1,3 +1,7 @@
+---
+description: "ICE BOARD: pixel board games on ice, one-on-one with a friend"
+---
+
 # ICE BOARD
 
 Pixel board games on ice. Baseball, chess, gomoku, othello, janggi, one card and battleship one-on-one with a friend, plus solo tetris.

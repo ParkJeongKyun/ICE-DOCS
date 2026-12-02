@@ -1,3 +1,7 @@
+---
+description: "ICE BOARD 야구 타격 메커니즘: 당겨치기·밀어치기·번트, 타구 속도·발사각·방향, 결과, 병살·희생플라이"
+---
+
 # 타격 메커니즘
 
 > 코드 경로 (`src/…`)는 [ICE-BOARD](https://github.com/ParkJeongKyun/ICE-BOARD) 레포 기준. 규칙을 바꾸면 이 문서의 수치·그림도 함께 맞춤.

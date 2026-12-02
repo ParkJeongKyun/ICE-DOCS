@@ -1,3 +1,7 @@
+---
+description: "ICE BOARD 야구 투구 메커니즘: 투구 폼별 공 놓는 곳, 구종 13가지의 궤적·구속·휨, 제구와 구속"
+---
+
 # 투구 메커니즘
 
 > 코드 경로 (`src/…`)는 [ICE-BOARD](https://github.com/ParkJeongKyun/ICE-BOARD) 레포 기준. 규칙을 바꾸면 이 문서의 수치·그림도 함께 맞춤.

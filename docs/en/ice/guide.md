@@ -1,3 +1,7 @@
+---
+description: "How to use ICE: opening files, hex viewer, EXIF and maps, PNG text chunks, PE analysis, disk image explorer (dd, E01), search, data inspector, hashes and AI agent tools"
+---
+
 # 📘 How to Use
 
 ICE is a hex viewer and file analysis tool that runs right in your browser with nothing to install.

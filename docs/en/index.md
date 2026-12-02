@@ -2,26 +2,35 @@
 layout: home
 hero:
   name: ICE Docs
-  text: Documentation for ICE
-  tagline: A hex viewer and file analysis tool that runs in your browser with nothing to install
+  text: Kyun's docs
+  tagline: Guides for the things I make
+  image:
+    src: /logo.png
+    alt: ICE
   actions:
     - theme: brand
-      text: Guide
-      link: /en/guide
+      text: ICE Guide
+      link: /en/ice/guide
     - theme: alt
-      text: Release Notes
-      link: /en/release
+      text: ICE BOARD
+      link: /en/board
     - theme: alt
-      text: Open ICE
-      link: https://www.ice-forensic.com/en
+      text: Clipboard Manager
+      link: /en/clipboard/
 features:
-  - title: Guide
-    details: Opening files, the hex viewer, EXIF and maps, PE, the disk image explorer, search and AI agent tools
-    link: /en/guide
-  - title: Release Notes
-    details: Latest notes are on GitHub Releases; earlier history (v2022.06.23 ~ v2026.03.18) is here
-    link: /en/release
-  - title: ICE BOARD
-    details: Pixel board games on ice, one-on-one with a friend (board.ice-forensic.com)
+  - icon: 🔍
+    title: ICE
+    details: A hex viewer and file analysis tool that runs in your browser with nothing to install. Guide and earlier release notes
+    link: /en/ice/guide
+    linkText: Guide
+  - icon: 🎮
+    title: ICE BOARD
+    details: Pixel board games on ice, one-on-one with a friend
     link: /en/board
+    linkText: About
+  - icon: 📋
+    title: Clipboard Manager
+    details: Clipboard history for the Mac menu bar, like Windows' Win+V. Install, shortcuts, privacy
+    link: /en/clipboard/
+    linkText: Guide
 ---

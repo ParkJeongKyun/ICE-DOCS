@@ -1,3 +1,7 @@
+---
+description: "Earlier ICE release notes (v2022.06.23 to v2026.03.18). Latest notes are on GitHub Releases"
+---
+
 # 📜 Release Notes
 
 > 📢 **Release notes for v2026.03.29 and later are on [GitHub Releases](https://github.com/ParkJeongKyun/ICE/releases).**
