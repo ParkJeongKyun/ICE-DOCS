@@ -2,13 +2,15 @@
 description: "Clipboard history for the Mac menu bar, like Windows' Win+V: install, shortcuts, privacy and uninstall"
 ---
 
-# 📋 Clipboard Manager
+# Clipboard Manager
 
 Coming from Windows and missing `Win + V`? This is a free, open-source clipboard history for the Mac menu bar.
 Press `⌃⌘V`, pick something you copied earlier with the keyboard, and it is pasted straight into the app you were using.
 
-- Source and releases: [ParkJeongKyun/clipboard-manager](https://github.com/ParkJeongKyun/clipboard-manager)
-- macOS 15+ (Apple Silicon and Intel)
+| | |
+| --- | --- |
+| Source & releases | [ParkJeongKyun/clipboard-manager](https://github.com/ParkJeongKyun/clipboard-manager) (MIT) |
+| Requires | macOS 15+ (Apple Silicon and Intel) |
 
 <img class="only-light" src="/images/clipboard/quick-picker-light.png" alt="Quick picker: search, pinned items and recent clipboard history" width="480">
 <img class="only-dark" src="/images/clipboard/quick-picker-dark.png" alt="Quick picker: search, pinned items and recent clipboard history" width="480">

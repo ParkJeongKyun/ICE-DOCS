@@ -30,6 +30,114 @@ const notes = () =>
       };
     });
 
+/**
+ * 왼쪽 목차 하나로 전체를 (개인 위키처럼): 시작 · 프로젝트 (개요 → 가이드 → 참고) · 도구 · 메모
+ * 프로젝트 묶음은 접을 수 있고, 지금 보는 문서가 든 묶음만 펼침
+ */
+const koSidebar = () => [
+  { text: '처음으로', link: '/ko/' },
+  {
+    text: 'ICE',
+    collapsed: false,
+    items: [
+      { text: '개요', link: '/ko/ice/' },
+      { text: '시작하기', link: '/ko/ice/start' },
+      {
+        text: '사용법',
+        link: '/ko/ice/guide',
+        collapsed: true,
+        items: [
+          { text: '화면 구성', link: '/ko/ice/guide/screen' },
+          { text: '헥스 뷰어', link: '/ko/ice/guide/hex' },
+          { text: '검색', link: '/ko/ice/guide/search' },
+          { text: '데이터 검사', link: '/ko/ice/guide/inspector' },
+          { text: '이미지 분석', link: '/ko/ice/guide/image' },
+          { text: 'PNG 텍스트 청크', link: '/ko/ice/guide/png' },
+          { text: '실행 파일 (PE)', link: '/ko/ice/guide/pe' },
+          { text: '디스크 이미지', link: '/ko/ice/guide/disk' },
+          { text: '해시·변환·도구', link: '/ko/ice/guide/tools' },
+          { text: '설정', link: '/ko/ice/guide/settings' },
+          { text: '모바일', link: '/ko/ice/guide/mobile' },
+          { text: 'AI 에이전트 연결', link: '/ko/ice/guide/ai' },
+        ],
+      },
+      { text: '자주 묻는 질문', link: '/ko/ice/faq' },
+      { text: '개인정보·보안', link: '/ko/ice/privacy' },
+      { text: '이전 릴리즈 노트', link: '/ko/ice/release' },
+    ],
+  },
+  {
+    text: 'ICE BOARD',
+    collapsed: false,
+    items: [
+      { text: '개요', link: '/ko/board' },
+      { text: '시작하기', link: '/ko/board/start' },
+      { text: '온라인 대전', link: '/ko/board/online' },
+      { text: '게임 규칙', link: '/ko/board/rules' },
+      {
+        text: '야구',
+        link: '/ko/board/baseball',
+        collapsed: true,
+        items: [
+          { text: '투구 원리', link: '/ko/board/pitching' },
+          { text: '타격 원리', link: '/ko/board/batting' },
+        ],
+      },
+      { text: '자주 묻는 질문', link: '/ko/board/faq' },
+    ],
+  },
+  {
+    text: '클립보드 매니저',
+    collapsed: false,
+    items: [
+      { text: '개요', link: '/ko/clipboard/' },
+      { text: '설치·삭제', link: '/ko/clipboard/install' },
+      { text: '쓰는 법', link: '/ko/clipboard/usage' },
+      { text: '개인정보·보안', link: '/ko/clipboard/privacy' },
+      { text: '자주 묻는 질문', link: '/ko/clipboard/faq' },
+    ],
+  },
+  {
+    text: '링크노트',
+    collapsed: false,
+    items: [
+      { text: '열기', link: '/ko/linknote' },
+      { text: '쓰는 법', link: '/ko/linknote/guide' },
+    ],
+  },
+  {
+    text: '메모',
+    collapsed: false,
+    items: [{ text: '메모 목록', link: '/ko/notes/' }, ...notes()],
+  },
+];
+const enSidebar = [
+  { text: 'Start', items: [{ text: 'Home', link: '/en/' }] },
+  {
+    text: 'ICE',
+    collapsed: false,
+    items: [
+      { text: 'Overview', link: '/en/ice/' },
+      { text: 'Guide', link: '/en/ice/guide' },
+      { text: 'Earlier release notes', link: '/en/ice/release' },
+    ],
+  },
+  {
+    text: 'ICE BOARD',
+    collapsed: false,
+    items: [
+      { text: 'Overview', link: '/en/board' },
+      { text: 'Game rules', link: '/en/board/rules' },
+    ],
+  },
+  {
+    text: 'Clipboard Manager',
+    collapsed: false,
+    items: [{ text: 'Overview', link: '/en/clipboard/' }],
+  },
+  { text: 'Tools', items: [{ text: 'LinkNote', link: '/en/linknote' }] },
+];
+
 const GITHUB = 'https://github.com/ParkJeongKyun';
 const SITE = 'https://docs.ice-forensic.com';
 const DOCS = new URL('../', import.meta.url);
@@ -101,7 +209,11 @@ export default defineConfig({
     // 첫 주소 (/)는 언어별 주소로 넘기기만 하므로 뺌
     transformItems: (items) => items.filter((i) => i.url !== ''),
   },
-  markdown: { anchor: { slugify } },
+  markdown: {
+    anchor: { slugify },
+    // ':)' 같은 글자를 그림 이모지로 바꾸지 않음 (문서에 이모지를 쓰지 않음)
+    emoji: { shortcuts: {} },
+  },
   transformHead: ({ pageData, title, description }) =>
     seoHead(
       pageData.relativePath,
@@ -119,50 +231,17 @@ export default defineConfig({
       themeConfig: {
         nav: [
           {
-            text: 'ICE',
+            text: '프로젝트',
             items: [
-              { text: '사용법', link: '/ko/ice/guide' },
-              { text: '릴리즈 노트', link: '/ko/ice/release' },
-              { text: 'ICE 열기', link: 'https://www.ice-forensic.com/ko' },
+              { text: 'ICE', link: '/ko/ice/' },
+              { text: 'ICE BOARD', link: '/ko/board' },
+              { text: '클립보드 매니저', link: '/ko/clipboard/' },
             ],
           },
-          {
-            text: 'ICE BOARD',
-            items: [
-              { text: '소개', link: '/ko/board' },
-              { text: '야구 투구', link: '/ko/board/pitching' },
-              { text: '야구 타격', link: '/ko/board/batting' },
-              {
-                text: 'ICE BOARD 열기',
-                link: 'https://board.ice-forensic.com/',
-              },
-            ],
-          },
-          { text: '클립보드 매니저', link: '/ko/clipboard/' },
+          { text: '링크노트', link: '/ko/linknote' },
           { text: '메모', link: '/ko/notes/' },
         ],
-        sidebar: {
-          '/ko/ice/': [
-            {
-              text: 'ICE',
-              items: [
-                { text: '사용법', link: '/ko/ice/guide' },
-                { text: '릴리즈 노트', link: '/ko/ice/release' },
-              ],
-            },
-          ],
-          '/ko/board': [
-            {
-              text: 'ICE BOARD',
-              link: '/ko/board',
-              items: [
-                { text: '야구 투구', link: '/ko/board/pitching' },
-                { text: '야구 타격', link: '/ko/board/batting' },
-              ],
-            },
-          ],
-          '/ko/notes/': [{ text: '메모', link: '/ko/notes/', items: notes() }],
-        },
+        sidebar: { '/ko/': koSidebar() },
         outline: { level: [2, 3], label: '목차' },
         docFooter: { prev: '이전', next: '다음' },
         lastUpdated: { text: '마지막 수정' },
@@ -194,36 +273,16 @@ export default defineConfig({
       themeConfig: {
         nav: [
           {
-            text: 'ICE',
+            text: 'Projects',
             items: [
-              { text: 'Guide', link: '/en/ice/guide' },
-              { text: 'Release Notes', link: '/en/ice/release' },
-              { text: 'Open ICE', link: 'https://www.ice-forensic.com/en' },
+              { text: 'ICE', link: '/en/ice/' },
+              { text: 'ICE BOARD', link: '/en/board' },
+              { text: 'Clipboard Manager', link: '/en/clipboard/' },
             ],
           },
-          {
-            text: 'ICE BOARD',
-            items: [
-              { text: 'About', link: '/en/board' },
-              {
-                text: 'Open ICE BOARD',
-                link: 'https://board.ice-forensic.com/',
-              },
-            ],
-          },
-          { text: 'Clipboard Manager', link: '/en/clipboard/' },
+          { text: 'LinkNote', link: '/en/linknote' },
         ],
-        sidebar: {
-          '/en/ice/': [
-            {
-              text: 'ICE',
-              items: [
-                { text: 'Guide', link: '/en/ice/guide' },
-                { text: 'Release Notes', link: '/en/ice/release' },
-              ],
-            },
-          ],
-        },
+        sidebar: { '/en/': enSidebar },
         outline: { level: [2, 3] },
         footer: {
           message:

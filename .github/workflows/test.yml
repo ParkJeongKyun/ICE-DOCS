@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  # 빌드가 되는지만 확인 (깨진 링크가 있으면 VitePress 빌드가 실패함), 배포는 하지 않음
+  # 테스트 (링크노트 주소 형식) + 빌드가 되는지 확인 (깨진 링크가 있으면 VitePress 빌드가 실패함), 배포는 하지 않음
   build:
     runs-on: ubuntu-latest
     steps:
@@ -22,4 +22,5 @@ jobs:
       - name: Install and build
         run: |
           npm ci
+          npm test
           npm run build

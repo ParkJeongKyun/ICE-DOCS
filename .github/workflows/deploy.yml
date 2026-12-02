@@ -32,10 +32,11 @@ jobs:
           node-version-file: '.nvmrc'
           cache: 'npm'
 
-      # 문서 사이트 빌드 (VitePress), 결과는 docs/.vitepress/dist
+      # 테스트 (링크노트 주소 형식) 뒤 문서 사이트 빌드 (VitePress), 결과는 docs/.vitepress/dist
       - name: Install and build
         run: |
           npm ci
+          npm test
           npm run build
 
       - name: Upload Pages artifact
