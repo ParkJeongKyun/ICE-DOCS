@@ -18,6 +18,7 @@
 - `ko/linknote.md`, `ko/linknote/guide.md`: 링크노트 (편집기는 `docs/.vitepress/theme/linknote/`, 주소 형식은 `codec.ts`: 바꾸면 이미 공유된 링크가 안 열리므로 `npm test`로 확인)
 - `ko/notes/`: 메모 (사이트에 그대로 공개됨). 새 파일을 만들면 왼쪽 목록에 저절로 들어감
 - 영어 (`en/`)는 ICE·ICE BOARD·클립보드 매니저 요약과 링크노트만
+- 방문 통계: Google Analytics (ICE Docs 전용 속성 `G-JNRSEKVJX1`), 배포 주소에서만, 주소의 ? 와 # 뒤는 빼고 보냄 (링크노트 메모가 통계에 남지 않게): `docs/.vitepress/theme/analytics.ts`
 - 디자인: `docs/.vitepress/theme/ice.css` (ICE와 같은 색·글꼴, 처음엔 어두운 화면)
 
 글쓰기: 해요체로 짧고 쉽게, 화면의 단추·메뉴 이름만 굵게, 그림 이모지·느낌표·홍보 문구는 쓰지 않음. 앱의 화면 글자와 동작은 소스에서 확인한 것만 씀.

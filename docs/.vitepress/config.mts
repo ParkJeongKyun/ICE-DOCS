@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'vitepress';
+import { gaHeadScript } from './theme/analytics';
 
 /**
  * ICE 문서 사이트 (docs.ice-forensic.com)
@@ -203,7 +204,11 @@ export default defineConfig({
   appearance: 'dark',
   cleanUrls: true,
   lastUpdated: true,
-  head: [['link', { rel: 'icon', href: '/favicon.ico' }]],
+  head: [
+    ['link', { rel: 'icon', href: '/favicon.ico' }],
+    // 방문 통계 (배포 주소에서만): theme/analytics.ts
+    ['script', {}, gaHeadScript],
+  ],
   sitemap: {
     hostname: SITE,
     // 첫 주소 (/)는 언어별 주소로 넘기기만 하므로 뺌
