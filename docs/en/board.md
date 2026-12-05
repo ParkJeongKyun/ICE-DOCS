@@ -23,6 +23,8 @@ Send a room number and play right away, with no install or sign-up. There is no 
 - **View**: tilted (3D) or top-down for board games, switched with the icon at the top (remembered)
 - **Language**: 한국어 or English (device language at first, change it in [Settings])
 - **Music**: an original piano piece synthesized in the browser (no audio files), on/off in [Settings]
+- **Baseball units**: speed in km/h or mph and distance in m or ft, each picked in [Settings] (speed follows the language until you pick; distance follows the speed unit)
+- **Footer links**: Docs (these pages), About the developer, Privacy, and the version
 - **Baseball**: one inning, pitcher vs batter. The pitcher picks the pitch (four-seam + two chosen pitches) and location; the batter picks the bat spot, swing timing and pull, opposite field or bunt. A hit ball flies by its exit velocity, launch angle and direction to decide the result (no fielders; double plays, sacrifice flies and bunts follow fixed rules). Under the scoreboard: the current pitcher's pitch count and strikeouts, stacked as KKK
 - **Home Run Derby** (solo): its own card next to Baseball. You and 7 CPU hitters, MLB 2026 rules; CPU skill follows the level, your best round, longest homer and titles are remembered
 - **Tetris** (solo): hold, next 3, best score remembered. Keyboard on PC, fingers on phones (drag to move, tap to rotate, swipe down to drop, swipe up to hold)
