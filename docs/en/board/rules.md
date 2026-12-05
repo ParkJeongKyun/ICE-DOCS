@@ -80,9 +80,18 @@ The same text as the in-game [Rules] screen (chess and janggi show the pieces th
 - Runners advance by the hit. On an out with fewer than 2 outs: a ground out with a runner on first can become a double play (more likely the harder it is hit; other runners move up one base), and a fly ball caught beyond 70 m scores a runner from third (sacrifice fly). Line outs and pop outs leave runners where they are. A low, hard ball up the middle is caught by the pitcher. Fielders sometimes drop the ball: on an error the batter reaches first and runners move up one base (most often on grounders). 3 outs switch sides; 10 runs in a half ends it (mercy rule).
 - The catcher sometimes can't hold a pitch that isn't hit (taken or swung through). It happens more on pitches far outside the zone, pitches in the dirt (the bottom row), pitches released in the red part of the timing bar (slowest speed), and especially knuckleballs. With runners on, a wild pitch (a passed ball on a knuckleball) moves every runner up one base (a runner on third scores); on a dropped third strike the batter runs to first if first base is empty or there are two outs. With nobody on and no third strike, nothing changes.
 - Home wins as soon as it leads in the bottom (walk-off). Ties go to extras up to 3 innings, then a draw.
-- Home Run Derby (solo, MLB 2026 rules): you and 7 CPU hitters face the same batting practice pitcher (middle 9 cells of the zone, mostly the middle row). Pick the pitch (four-seam about 113 km/h, or eephus) and arm slot when the derby starts. Round 1 is 20 swings and the top 4 in homers reach the semis (1 vs 4, 2 vs 3); semis and final are 15 swings. Only swings count (taking a pitch is free), and anything but a homer still uses a swing. If your last swing of a round is a homer, you keep swinging until you miss. In a matchup the lower seed hits first, and a CPU hitting second stops the moment it passes. CPU scores are shown only after your round, so you always use all your swings. Ties: in Round 1 the longest homer wins; in the semis and final, 3-swing swing-offs until someone wins. No bunting. Derby hitters swing all out with an uppercut, so the ball comes off harder and higher than in a game, and slower pitches give more timing room. CPU skill follows the level you picked.
 
 How pitching and batting are calculated is described in the Korean [pitching](/ko/board/pitching) and [batting](/ko/board/batting) docs.
+
+## Home Run Derby
+
+- Solo Home Run Derby (MLB 2026 rules): you and 7 CPU hitters face the same batting practice pitcher (middle 9 cells of the zone, mostly the middle row). Hitting works like Baseball; no bunting.
+- Pick the pitch (four-seam about 113 km/h, or eephus) and arm slot when the derby starts. CPU skill follows the level you picked.
+- Round 1 is 20 swings and the top 4 in homers reach the semis (1 vs 4, 2 vs 3); semis and final are 15 swings.
+- Only swings count (taking a pitch is free), and anything but a homer still uses a swing. If your last swing of a round is a homer, you keep swinging until you miss.
+- In a matchup the lower seed hits first, and a CPU hitting second stops the moment it passes. CPU scores are shown only after your round, so you always use all your swings.
+- Ties: in Round 1 the longest homer wins; in the semis and final, 3-swing swing-offs until someone wins.
+- Derby hitters swing all out with an uppercut, so the ball comes off harder and higher than in a game, and slower pitches give more timing room.
 
 ## Tetris
 

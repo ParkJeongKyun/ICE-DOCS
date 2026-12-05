@@ -4,7 +4,7 @@ description: "ICE BOARD: pixel board games on ice, one-on-one with a friend. How
 
 # ICE BOARD
 
-Pixel (2.5D) one-on-one games on ice: gomoku, othello, chess, janggi, one card, battleship and baseball (pitcher vs batter), plus solo tetris.
+Pixel (2.5D) one-on-one games on ice: gomoku, othello, chess, janggi, one card, battleship and baseball (pitcher vs batter), plus solo Home Run Derby and tetris.
 Send a room number and play right away, with no install or sign-up. There is no game server; the site is static files only.
 
 | | |
@@ -15,7 +15,7 @@ Send a room number and play right away, with no install or sign-up. There is no 
 
 ## How to play
 
-- **Vs computer**: pick a level (easy, normal, hard) and your side. Undo takes back your last move and the computer's reply
+- **Vs computer**: pick a level (easy, normal, hard) and your side. Undo takes back your last move and the computer's reply (baseball has no undo: every pitch counts)
 - **Two players, one screen**: take turns on one device (not for one card, battleship and baseball, which hide cards, ships or pitches)
 - **Online**: a 6-character room number (link or QR) connects the two browsers directly. Undo and new game are requests the other player accepts or declines; switch games in the same room, resign, chat, and the first player alternates each game
 - **Chat**: a panel at the bottom right on wide screens, the [Chat] button on phones
@@ -23,7 +23,8 @@ Send a room number and play right away, with no install or sign-up. There is no 
 - **View**: tilted (3D) or top-down for board games, switched with the icon at the top (remembered)
 - **Language**: 한국어 or English (device language at first, change it in [Settings])
 - **Music**: an original piano piece synthesized in the browser (no audio files), on/off in [Settings]
-- **Baseball**: one inning, pitcher vs batter. The pitcher picks the pitch (four-seam + two chosen pitches) and location; the batter picks the bat spot, swing timing and pull, opposite field or bunt. A hit ball flies by its exit velocity, launch angle and direction to decide the result (no fielders; double plays, sacrifice flies and bunts follow fixed rules)
+- **Baseball**: one inning, pitcher vs batter. The pitcher picks the pitch (four-seam + two chosen pitches) and location; the batter picks the bat spot, swing timing and pull, opposite field or bunt. A hit ball flies by its exit velocity, launch angle and direction to decide the result (no fielders; double plays, sacrifice flies and bunts follow fixed rules). Under the scoreboard: the current pitcher's pitch count and strikeouts, stacked as KKK
+- **Home Run Derby** (solo): its own card next to Baseball. You and 7 CPU hitters, MLB 2026 rules; CPU skill follows the level, your best round, longest homer and titles are remembered
 - **Tetris** (solo): hold, next 3, best score remembered. Keyboard on PC, fingers on phones (drag to move, tap to rotate, swipe down to drop, swipe up to hold)
 - **Saved in this browser**: name, settings and your baseball player (hands, arm slot, pitches; the default for new games), games vs computer and on one screen (reload continues them), online games ([Reconnect] picks up where you left off)
 
