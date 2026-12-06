@@ -7,7 +7,7 @@ description: "ICE BOARD 야구 타격 메커니즘: 당겨치기·밀어치기·
 > 코드 경로 (`src/…`)는 [ICE-BOARD](https://github.com/ParkJeongKyun/ICE-BOARD) 레포 기준이에요. 규칙을 바꾸면 이 문서의 수치·그림도 함께 맞춰요.
 
 배트에 맞은 공이 어떻게 결과가 되는지 적었어요. 규칙은 `src/games/baseball.ts` (`batted` · `landing` · `judgePitch`),
-타구 그림은 `src/ui/baseball3d.ts` (`battedPath`), 조작은 `src/ui/BaseballBoard.tsx`에 있어요.
+타구 그림은 `src/ui/baseball3d.ts` (`battedPath`), 조작은 `src/ui/baseball/BaseballBoard.tsx` (선수 고르기 창은 `PlayerSetup.tsx`)에 있어요.
 실제 타격처럼 맞힌 방식 → 타구 속도·발사각·방향 → 날아가는 길 → 결과 순서로 정해요. 결과를 먼저 정하고 그림을 맞추지 않아요.
 그림은 게임의 그리기 함수로 그렸어요 (오른손 타자 기준, 왼손은 좌우가 거울).
 
