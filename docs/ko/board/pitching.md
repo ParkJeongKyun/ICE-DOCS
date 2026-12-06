@@ -6,7 +6,7 @@ description: "ICE BOARD 야구 투구 메커니즘: 투구 폼별 공 놓는 곳
 
 > 코드 경로 (`src/…`)는 [ICE-BOARD](https://github.com/ParkJeongKyun/ICE-BOARD) 레포 기준이에요. 규칙을 바꾸면 이 문서의 수치·그림도 함께 맞춰요.
 
-야구 판의 투구가 어떻게 정해지고 그려지는지 적었어요. 규칙은 `src/games/baseball.ts`, 궤적·그림은 `src/ui/baseball3d.ts`에 있어요.
+야구 판의 투구가 어떻게 정해지고 그려지는지 적었어요. 규칙은 `src/games/baseball.ts`, 궤적은 `src/ui/baseball/scene/flight.ts`, 투수 그림은 `src/ui/baseball/scene/pitcher.ts`에 있어요.
 그림은 모두 게임의 그리기 함수로 그렸어요 (오른손 투수 기준, 왼손은 좌우가 거울). 그림과 아래 표는 ICE-BOARD의 `tools/doc-figures/`에서 다시 만들 수 있어요 (`npm run dev` 뒤 `/tools/doc-figures/`).
 
 ## 1. 투구 하나에 담기는 것
