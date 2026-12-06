@@ -26,7 +26,7 @@ Send a room number and play right away, with no install or sign-up. There is no 
 - **Baseball units**: speed in km/h or mph and distance in m or ft, each picked in [Settings] (speed follows the language until you pick; distance follows the speed unit)
 - **Footer links**: Docs (these pages), About the developer, Privacy, and the version
 - **Baseball**: one inning, pitcher vs batter. The pitcher picks the pitch (four-seam + two chosen pitches) and location; the batter picks the bat spot, swing timing and pull, opposite field or bunt. A hit ball flies by its exit velocity, launch angle and direction to decide the result (no fielders; double plays, sacrifice flies and bunts follow fixed rules). Under the scoreboard: the current pitcher's pitch count and strikeouts, stacked as KKK
-- **Home Run Derby** (solo): its own card next to Baseball. You and 7 CPU hitters, MLB 2026 rules; CPU skill follows the level, your best round, longest homer and titles are remembered
+- **Home Run Derby** (solo, or 1v1 online with a friend: you both hit the same pitches at the same time, most homers wins): its own card next to Baseball. You and 7 CPU hitters, MLB 2026 rules; CPU skill follows the level, your best round, longest homer and titles are remembered
 - **Tetris** (solo): hold, next 3, best score remembered. Keyboard on PC, fingers on phones (drag to move, tap to rotate, swipe down to drop, swipe up to hold)
 - **Saved in this browser**: name, settings and your baseball player (hands, arm slot, pitches; the default for new games), games vs computer and on one screen (reload continues them), online games ([Reconnect] picks up where you left off)
 

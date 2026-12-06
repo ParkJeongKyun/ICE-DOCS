@@ -93,6 +93,14 @@ How pitching and batting are calculated is described in the Korean [pitching](/k
 - Ties: in Round 1 the longest homer wins; in the semis and final, 3-swing swing-offs until someone wins.
 - Derby hitters swing all out with an uppercut, so the ball comes off harder and higher than in a game, and slower pitches give more timing room.
 
+## Home Run Derby 1v1
+
+- Home Run Derby head-to-head with a friend online. Pick Home Run Derby on the home screen and Create online room; your friend uses Join room.
+- You both hit the same pitches from the same BP pitcher (in the same order) at the same time, each on your own screen. The BP pitcher is the one the first player picked in Home Run Derby. You can see the other player's homer count live.
+- 15 swings; if your last swing is a homer you keep going until you miss. Only swings count.
+- Most homers wins. Ties go to 3-swing swing-offs until someone wins (a draw after 20 tied swing-offs).
+- Whoever finishes first waits for the other. Refreshing restarts the round you were hitting.
+
 ## Tetris
 
 - Move and rotate falling blocks to fill rows; full rows clear. The game ends when blocks reach the top.
