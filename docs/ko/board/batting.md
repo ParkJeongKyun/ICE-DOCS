@@ -6,8 +6,8 @@ description: "ICE BOARD 야구 타격 메커니즘: 당겨치기·밀어치기·
 
 > 코드 경로 (`src/…`)는 [ICE-BOARD](https://github.com/ParkJeongKyun/ICE-BOARD) 레포 기준이에요. 규칙을 바꾸면 이 문서의 수치·그림도 함께 맞춰요.
 
-배트에 맞은 공이 어떻게 결과가 되는지 적었어요. 규칙은 `src/games/baseball.ts` (`batted` · `landing` · `judgePitch`),
-타구 그림은 `src/ui/baseball/scene/flight.ts` (`battedPath`), 조작은 `src/ui/baseball/BaseballBoard.tsx` (선수 고르기 창은 `PlayerSetup.tsx`)에 있어요.
+배트에 맞은 공이 어떻게 결과가 되는지 적었어요. 규칙은 `src/games/baseball/rules/baseball.ts` (`batted` · `landing` · `judgePitch`),
+타구 그림은 `src/games/baseball/scene/flight.ts` (`battedPath`), 조작은 `src/games/baseball/ui/BaseballBoard.tsx` (선수 고르기 창은 `PlayerSetup.tsx`)에 있어요.
 실제 타격처럼 맞힌 방식 → 타구 속도·발사각·방향 → 날아가는 길 → 결과 순서로 정해요. 결과를 먼저 정하고 그림을 맞추지 않아요.
 그림은 게임의 그리기 함수로 그렸어요 (오른손 타자 기준, 왼손은 좌우가 거울).
 
@@ -206,7 +206,7 @@ Space는 당겨치기예요. 휴대폰에서 공이 올 때 판을 톡 누르면
 | 145 이상     | 30ms       | 맑고 크게   | 2px         |
 | 홈런         | 35·쉼·70ms | 가장 크게   | 3px         |
 
-타격음은 녹음 없이 브라우저에서 소리를 합성해요 (`src/ui/sfx.ts`). [설정]의 효과음에서 꺼요. 아이폰 Safari는 진동을 지원하지 않아요 (소리·흔들림만).
+타격음은 녹음 없이 브라우저에서 소리를 합성해요 (`src/app/sfx.ts`). [설정]의 효과음에서 꺼요. 아이폰 Safari는 진동을 지원하지 않아요 (소리·흔들림만).
 
 ## 7. 균형 (시뮬레이션)
 
