@@ -1,111 +1,247 @@
 ---
-description: "ICE BOARD rules for each game: gomoku, othello, chess, janggi, one card, battleship, baseball and tetris"
+description: "ICE BOARD rules for each game: gomoku, othello, chess, janggi, one card, battleship, baseball, Home Run Derby and tetris"
 ---
 
 # Game Rules
 
-The same text as the in-game [Rules] screen (chess and janggi show the pieces there).
+The same rules as the in-game **Rules** window. Chess and janggi show the pieces there.
 
 ## Gomoku
 
-- Black goes first; players take turns placing a stone on an intersection.
-- Get five of your stones in a row — horizontally, vertically or diagonally — to win.
-- Six or more in a row also wins (free-style, no forbidden moves).
-- If the board fills up with no five in a row, it is a draw.
+- Black goes first. Take turns placing a stone on an intersection.
+- Get five in a row (across, down or diagonally) to win.
+- Six or more in a row also wins. There are no forbidden moves.
+- If the board fills up with no five in a row, it's a draw.
 
 ## Othello
 
-- Black goes first; players take turns placing one disc. The game starts with four discs in the center.
-- Trap opponent discs between yours (in any line) and all trapped discs flip to your color.
-- You may only play where you flip something (shown as small dots on the board).
-- If you have no legal move, your turn passes automatically.
-- When neither side can move, the game ends and the one with more discs wins. Corner discs can never be flipped.
+- The game starts with four discs in the center. Black goes first.
+- Trap your opponent's discs between yours in any line, and they all flip to your color.
+- You can only play where you flip something. Those spots show as small dots.
+- If you have no move, your turn passes automatically.
+- When neither side can move, the game ends. More discs wins.
+- Corner discs can never be flipped.
 
 ## Chess
 
-- White goes first; players take turns moving one piece.
-- King: one square in any direction.
-- Queen: any number of squares straight or diagonally, if unblocked.
-- Rook: any number of squares horizontally or vertically.
-- Bishop: any number of squares diagonally.
-- Knight: an L-shape (two squares + one sideways); jumps over pieces.
-- Pawn: one square forward (two on its first move), captures diagonally forward. Promotes on reaching the last rank.
+- White goes first. Take turns moving one piece.
+
+| Piece | Moves |
+| --- | --- |
+| King | One square in any direction |
+| Queen | Any distance straight or diagonally, if unblocked |
+| Rook | Any distance straight |
+| Bishop | Any distance diagonally |
+| Knight | An L-shape (two squares + one sideways). Jumps over pieces. |
+| Pawn | One square forward (two on its first move). Captures diagonally forward. Promotes on the last rank. |
+
 - Castling and en passant are allowed.
-- If your king is in check and cannot escape, it is checkmate and you lose.
+- If your king is in check and can't escape, it's checkmate and you lose.
 - Stalemate, the 50-move rule, threefold repetition or insufficient material is a draw.
 
 ## Janggi
 
-- First Cho, then Han picks a setup (Horse/Elephant positions). Then Cho moves first.
-- General (楚·漢): one step along the lines inside the palace (palace diagonals included).
-- Guard (士): one step inside the palace, like the General.
-- Chariot (車): any distance straight if unblocked; also along diagonals in the palace.
-- Cannon (包): must jump exactly one piece to move. It cannot jump over or capture a Cannon.
-- Horse (馬): one step straight + one diagonal. Blocked if the path is occupied.
-- Elephant (象): one step straight + two diagonal. Blocked if either point on the path is occupied.
-- Soldier (卒·兵): one step forward or sideways (never back); also diagonally forward inside the enemy palace.
-- If you can't escape check, it's checkmate and you lose. When not in check, you may pass.
-- If the two Generals face each other with nothing between (bikjang), it is a draw.
-- Threefold repetition, 200 moves or both passing in a row is decided by remaining material (Chariot 13 · Cannon 7 · Horse 5 · Elephant 3 · Guard 3 · Soldier 2; Han gets +1.5).
+- Cho picks a setup first, then Han (where the Horses and Elephants go). Then Cho moves first.
+
+| Piece | Moves |
+| --- | --- |
+| General (楚·漢) | One step along the lines inside the palace, diagonals included |
+| Guard (士) | One step inside the palace, like the General |
+| Chariot (車) | Any distance straight if unblocked, and along the palace diagonals |
+| Cannon (包) | Must jump exactly one piece to move. Can't jump over or capture a Cannon. |
+| Horse (馬) | One step straight + one diagonal. Blocked if the path is occupied. |
+| Elephant (象) | One step straight + two diagonal. Blocked if either point on the path is occupied. |
+| Soldier (卒·兵) | One step forward or sideways, never back. Also diagonally forward inside the enemy palace. |
+
+- If you can't escape check, it's checkmate and you lose.
+- When you're not in check, you may pass.
+- If the two Generals face each other with nothing between (bikjang), it's a draw.
+- Threefold repetition, 200 moves, or both players passing in a row: decided by remaining material.
+  - Chariot 13, Cannon 7, Horse 5, Elephant 3, Guard 3, Soldier 2. Han gets +1.5.
 
 ## One Card
 
-- 54 cards (2 jokers). Each player gets 7, and one card is turned up to start.
-- Play a card matching the top card in suit or rank. Jokers can be played anytime.
-- If you can't or don't want to play, [Draw card] and your turn ends.
-- Attacks: 2 = +2, A = +3 (♠A = +5), black joker = +5, color joker = +7. When attacked, counter with an attack card or draw the stacked total.
-- 7: change suit · J/Q/K: play again · after a joker, any card.
-- Empty your hand first to win. Holding more than 20 cards means bust and you lose.
-- Online, both sides must share the shuffle order, so a determined player could peek at your hand (meant for playing with friends).
+- 54 cards including 2 jokers. Each player gets 7, and one card is turned up to start.
+- Play a card that matches the top card in suit or rank. Jokers can be played anytime.
+- If you can't or don't want to play, tap **Draw card**. Your turn ends.
+- 7 changes the suit. J, Q and K let you play again. After a joker, any card goes.
+- Empty your hand first to win. Holding more than 20 cards is a bust and you lose.
+
+| Attack card | Draw |
+| --- | --- |
+| 2 | +2 |
+| A | +3 (♠A +5) |
+| Black joker | +5 |
+| Color joker | +7 |
+
+When attacked, counter with an attack card or draw the stacked total.
+
+::: tip Online
+A determined player could peek at your hand. It's meant for playing with friends.
+:::
 
 ## Battleship
 
-- Place five ships (5, 4, 3, 3, 2 cells) on a 10×10 sea. Use [Shuffle] until you like the layout, then confirm.
+- Place five ships (5, 4, 3, 3 and 2 cells) on a 10×10 sea.
+- Tap **Shuffle** until you like the layout, then confirm.
 - Take turns firing at one cell of the enemy sea. A hit leaves red ice; a miss leaves a snowflake.
 - A ship sinks when every cell is hit. Ships never touch each other.
 - Sink all enemy ships first to win.
-- Online, both sides must share the layouts, so a determined player could peek at yours (meant for playing with friends).
+
+::: tip Online
+A determined player could peek at your layout. It's meant for playing with friends.
+:::
 
 ## Baseball
 
-- Pitcher vs batter only, one inning (no fielding or running). Home pitches first, Away bats first.
-- Pitcher: pick one of your 3 chosen pitches and a location (9×9: 5×5 zone + two rings of balls), then stop the timing bar in the middle. Good timing = faster and on target (four-seam up to 154 km/h); the further off, the slower and wilder, and a badly timed release sometimes hangs over the middle of the zone. No pitch within 2 minutes = a ball (pitch clock).
-- At the start of each game, pick your player: throwing and batting hand, arm slot and pitches. Everyone has the four-seam, plus 2 of the other 23 (six are curves: curve, knuckle curve, power curve, slow curve, 12-6 curve, yo-yo curve). Each pitch has its own speed and break. Lefties mirror left and right.
-- Arm slot changes every pitch: overhand releases high, fastest with big vertical break; three-quarter is balanced; sidearm releases wide, a bit slower with big horizontal run; underhand releases low, slowest but seems to rise.
-- Batter: move the bat up/down/left/right (even outside the zone) and hit toward a side as the ball reaches the zone. Left click (Z) hits to the left (third-base side), right click (X) to the right: for righties left is pulling, for lefties right is pulling. On phones, drag the field to place the bat and use the [◀ Pull|Opposite field ▶] buttons. Tapping the field as the ball arrives picks the side by timing (early pulls, late goes the other way). Hold B (on phones, press and hold the field or Hold to bunt) to square around; the bat meets the ball on its own as it arrives. You can still move the bat while holding, and letting go pulls it back. Do nothing to take it.
-- Pulling is power: meet the ball out front (a little early) with tighter timing and reach, but it flies hard for extra bases and homers. Going the other way is contact: a little late (let it travel) with looser timing and reach, but softer, mostly singles. Inside pitches suit pulling, outside pitches suit going the other way (the opposite edge gets you jammed or rolled over).
-- Batted balls behave like the real thing: bat level with the ball makes a line drive (usually a hit, a homer if it is hard enough to clear the fence), one row under the ball a fly ball (hard ones clear the fence, soft ones are caught), one row over a grounder (hard ones get through, most are outs), two rows off a mishit (pop-up or weak roller). Better timing, the sweet spot and faster pitches make it fly harder; balls outside the zone come off softer. A small field in the bottom corner (opposite the batter: right for righties, left for lefties) shows the ball's path; the box above it shows where the last pitch came, your bat's reach and your timing; exit speed, launch angle and distance appear in a top corner. Buttons sit on the batter's side and the info on the other, so they swap for lefties.
-- Bunting: match the bat height to the ball to roll it in front. The bat is level, so it reaches two columns either side, but at two columns the ball comes off the end and often goes foul. With runners on and fewer than two outs it is a sacrifice (runners move up a base, the batter is out); with nobody on it is sometimes a bunt single. One row off fouls it or pops it up, and a foul bunt with two strikes is a strikeout.
-- A swing that just misses (timing slightly off, or the bat one row or column too far) sometimes grazes the ball for a foul. Taken pitches: in the zone is a strike, outside a ball. 4 balls walk, 3 strikes out, fouls with 2 strikes do nothing.
-- Runners advance by the hit. On an out with fewer than 2 outs: a ground out with a runner on first can become a double play (more likely the harder it is hit; other runners move up one base), and a fly ball caught beyond 70 m scores a runner from third (sacrifice fly). Line outs and pop outs leave runners where they are. A low, hard ball up the middle is caught by the pitcher. Fielders sometimes drop the ball: on an error the batter reaches first and runners move up one base (most often on grounders). 3 outs switch sides; 10 runs in a half ends it (mercy rule).
-- The catcher sometimes can't hold a pitch that isn't hit (taken or swung through). It happens more on pitches far outside the zone, pitches in the dirt (the bottom row), pitches released in the red part of the timing bar (slowest speed), and especially knuckleballs. With runners on, a wild pitch (a passed ball on a knuckleball) moves every runner up one base (a runner on third scores); on a dropped third strike the batter runs to first if first base is empty or there are two outs. With nobody on and no third strike, nothing changes.
-- Home wins as soon as it leads in the bottom (walk-off). Ties go to extras up to 3 innings, then a draw.
+The game:
 
-How pitching and batting are calculated is described in the Korean [pitching](/ko/board/pitching) and [batting](/ko/board/batting) docs.
+- Pitcher vs batter only, one inning. Fielding and running happen on their own.
+- Away bats first; Home pitches first.
+- 3 outs switch sides. 10 runs in a half ends it (mercy rule).
+- Home wins as soon as it leads in the bottom of the inning (walk-off).
+- Ties go to extra innings, up to 3. Still tied is a draw.
+- No undo.
+
+Your player:
+
+- At the start of each game, pick your throwing hand, batting hand, arm slot and pitches.
+- Everyone has the four-seam. Pick 2 more from the other 23.
+- Each pitch has its own speed and break. Lefties break the other way.
+
+| Group | Pitches |
+| --- | --- |
+| Fastballs | Four-seam, Two-seam, Sinker, Shuuto, Cutter |
+| Sliders | Slider, Gyro slider, Sweeper, Slurve |
+| Curveballs | Curve, Knuckle curve, Power curve, Slow curve, 12-6 curve, Yo-yo curve |
+| Changeups & splitters | Changeup, Circle changeup, Vulcan changeup, Splitter, Forkball, Palmball |
+| Specialty | Screwball, Knuckleball, Eephus |
+
+| Arm slot | Style |
+| --- | --- |
+| Overhand | Fastest, big up-and-down break |
+| Three-quarter | Balanced speed and break |
+| Sidearm | A bit slower, big sideways break |
+| Underhand | Slowest, but seems to rise |
+
+Pitching:
+
+- Pick a pitch and a spot, then stop the sliding timing bar in the middle.
+- Closer to the middle is faster and more accurate. The four-seam tops out at 154 km/h.
+- A badly timed release sometimes hangs over the middle of the zone.
+- No pitch within 2 minutes is a ball (pitch clock).
+
+Batting:
+
+- Set the bat where the ball will cross, then swing as it arrives.
+- Left click (Z) hits to the left (third-base side). Right click (X) hits to the right (first-base side).
+- For righties, left is pulling. For lefties, right is pulling.
+- On phones, drag the field to move the bat and use the **◀ Pull | Opposite field ▶** buttons. Tapping the field as the ball arrives also works: early pulls, late goes the other way.
+- Hold B (on phones, press and hold the field or **Hold to bunt**) to bunt. The bat meets the ball on its own.
+- Do nothing to take the pitch.
+
+| Swing | Style |
+| --- | --- |
+| Pull | Meet it a little early. Tighter timing, but hits hard for extra bases and homers. |
+| Opposite field | Meet it a little late. Looser timing, but softer, mostly singles. |
+
+Inside pitches suit pulling; outside pitches suit going the other way.
+
+| Bat vs ball | Batted ball |
+| --- | --- |
+| Same height | Line drive. Usually a hit, a homer if hit hard enough. |
+| One row under | Fly ball. Hard ones leave the park, soft ones are caught. |
+| One row over | Grounder. Mostly outs. |
+| Two rows off | Mishit |
+
+- Better timing, the sweet spot and faster pitches make the ball fly farther.
+- Balls outside the zone come off softer.
+
+Bunting:
+
+- Match the bat height to the ball to roll it in front.
+- Two columns off often goes foul. One row off fouls it or pops it up.
+- With runners on and fewer than 2 outs, it's a sacrifice: runners move up, the batter is out.
+- With nobody on, it's sometimes a bunt single.
+- A foul bunt with two strikes is a strikeout.
+
+The count:
+
+- A swing that just misses sometimes grazes the ball for a foul.
+- Taken pitches in the zone are strikes; outside are balls.
+- 4 balls is a walk, 3 strikes is a strikeout. Fouls with 2 strikes don't change the count.
+
+Runners:
+
+- Runners advance by the hit.
+- With fewer than 2 outs, a grounder with a runner on first can be a double play.
+- With fewer than 2 outs, a fly ball caught beyond 70 m scores the runner from third (sacrifice fly).
+- A low, hard ball up the middle is caught by the pitcher.
+- Sometimes a fielder makes an error: the batter reaches first and runners move up one base.
+
+When the catcher drops it:
+
+- It happens more on pitches far outside the zone, in the dirt, and especially knuckleballs.
+- With runners on, it's a wild pitch (a passed ball on a knuckleball). Every runner moves up one base.
+- On a dropped third strike, the batter runs to first if first base is empty or there are two outs.
+
+How pitching and batting are calculated is described in the Korean [pitching](/ko/board/pitching) and [batting](/ko/board/batting) notes.
 
 ## Home Run Derby
 
-- Solo Home Run Derby (MLB 2026 rules): you and 7 CPU hitters face the same batting practice pitcher (middle 9 cells of the zone, mostly the middle row). Hitting works like Baseball; no bunting.
-- Pick the pitch (four-seam about 113 km/h, or eephus) and arm slot when the derby starts. CPU skill follows the level you picked.
-- Round 1 is 20 swings and the top 4 in homers reach the semis (1 vs 4, 2 vs 3); semis and final are 15 swings.
-- Only swings count (taking a pitch is free), and anything but a homer still uses a swing. If your last swing of a round is a homer, you keep swinging until you miss.
-- In a matchup the lower seed hits first, and a CPU hitting second stops the moment it passes. CPU scores are shown only after your round, so you always use all your swings.
-- Ties: in Round 1 the longest homer wins; in the semis and final, 3-swing swing-offs until someone wins.
-- Derby hitters swing all out with an uppercut, so the ball comes off harder and higher than in a game, and slower pitches give more timing room.
+- Solo Home Run Derby with MLB 2026 rules.
+- You and 7 CPU hitters face the same batting practice pitcher. Hitting works like Baseball; no bunting.
+- Pick the BP pitch (four-seam about 113 km/h, or eephus) and arm slot before the derby.
+- CPU skill follows the level you picked.
+
+| Round | Swings | Who advances |
+| --- | --- | --- |
+| Round 1 | 20 | Top 4 in homers reach the semis |
+| Semifinals | 15 | 1 vs 4, 2 vs 3 |
+| Final | 15 | Semifinal winners |
+
+- Only swings count. Anything but a homer uses a swing.
+- If your last swing of a round is a homer, keep swinging until you miss.
+- The lower seed hits first. A CPU hitting second stops as soon as it passes.
+- CPU scores show only after your round, so you always use all your swings.
+- Ties: in Round 1, the longest homer wins. In the semis and final, 3-swing swing-offs until someone wins.
+- Derby hitters swing all out, so the ball flies harder and higher than in a game. Slow pitches give more timing room.
 
 ## Home Run Derby 1v1
 
-- Home Run Derby head-to-head with a friend online. Pick Home Run Derby on the home screen and Create online room; your friend uses Join room.
-- You both hit the same pitches from the same BP pitcher (in the same order) at the same time, each on your own screen. The BP pitcher is the one the first player picked in Home Run Derby. You can see the other player's homer count live.
-- 15 swings; if your last swing is a homer you keep going until you miss. Only swings count.
-- Most homers wins. Ties go to 3-swing swing-offs until someone wins (a draw after 20 tied swing-offs).
-- Whoever finishes first waits for the other. Refreshing restarts the round you were hitting.
+- Home Run Derby against a friend online.
+- Pick Home Run Derby on the home screen and **Create online room**. Your friend uses **Join room**.
+- You both hit the same pitches in the same order, at the same time, each on your own screen.
+- The BP pitcher is the one the first player picked in Home Run Derby.
+- You see the other player's homer count live.
+- 15 swings. If your last swing is a homer, keep going until you miss.
+- Most homers wins. Ties go to 3-swing swing-offs (a draw after 20 tied swing-offs).
+- Whoever finishes first waits for the other.
+- Refreshing restarts the round you were hitting.
 
 ## Tetris
 
-- Move and rotate falling blocks to fill rows; full rows clear. The game ends when blocks reach the top.
-- Score: 1/2/3/4 lines = 100/300/500/800 × level, combo bonus, 1–2 points per cell dropped.
-- Every 10 lines the level rises and blocks fall faster.
-- Hold: stash the current block and swap later (once per block). The next 3 blocks are shown on the right.
-- Keyboard: ←→ move, ↓ soft drop, Space hard drop, ↑/X rotate, Z rotate back, C/Shift hold, P/Esc pause.
-- Phone: swipe left/right to move, tap to rotate, drag down to soft drop, flick down to hard drop, flick up to hold.
+- Move and rotate falling blocks to fill rows. Full rows clear.
+- The game ends when blocks reach the top.
+- Every 10 lines the level goes up and blocks fall faster.
+- Hold: stash the current block and swap it in later, once per block.
+- The next 3 blocks show on the right.
+
+| Lines at once | Points |
+| --- | --- |
+| 1 | 100 × level |
+| 2 | 300 × level |
+| 3 | 500 × level |
+| 4 | 800 × level |
+
+Combos add a bonus. Dropping blocks gives 1–2 points per cell.
+
+| Action | Keyboard | Phone |
+| --- | --- | --- |
+| Move | ← → | Swipe left/right |
+| Rotate | ↑ · X | Tap |
+| Rotate back | Z | |
+| Soft drop | ↓ | Drag down slowly |
+| Hard drop | Space | Flick down |
+| Hold | C · Shift | Flick up |
+| Pause | P · Esc | |

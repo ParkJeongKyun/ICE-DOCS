@@ -1,11 +1,11 @@
 ---
-description: "ICE BOARD: pixel board games on ice, one-on-one with a friend. How to play, online play and known limits"
+description: "ICE BOARD: pixel board games you play one-on-one in the browser. How to play, online play and known limits"
 ---
 
 # ICE BOARD
 
-Pixel (2.5D) one-on-one games on ice: gomoku, othello, chess, janggi, one card, battleship and baseball (pitcher vs batter), plus solo Home Run Derby and tetris.
-Send a room number and play right away, with no install or sign-up. There is no game server; the site is static files only, plus a small relay that only forwards messages when you pick [Via server].
+Pixel board games you play one-on-one in the browser.
+No install, no sign-up. Play the computer, share one screen, or send a friend a 6-character room code.
 
 | | |
 | --- | --- |
@@ -13,38 +13,78 @@ Send a room number and play right away, with no install or sign-up. There is no 
 | Source | [ParkJeongKyun/ICE-BOARD](https://github.com/ParkJeongKyun/ICE-BOARD) (MIT) |
 | Docs | [Game rules](./board/rules) · baseball design notes in Korean ([pitching](/ko/board/pitching), [batting](/ko/board/batting)) |
 
+![Home screen](../ko/board/img/ui-pc-home.png)
+
+## Games
+
+| Game | In short |
+| --- | --- |
+| Baseball | Pitcher vs batter, one inning. Pick your player and pitches. |
+| Home Run Derby | Beat 7 CPU hitters, or go 1v1 online with a friend. |
+| Chess | Standard chess with castling, en passant and promotion. |
+| Gomoku | Free-style: five in a row wins, no forbidden moves. |
+| Othello | Trap and flip discs on an 8×8 board. |
+| Janggi | Korean chess. Pick a setup, passing is allowed. |
+| One Card | 54 cards with jokers and attack cards. |
+| Battleship | Hide five ships and take turns firing. |
+| Tetris | Solo. Your best score is saved. |
+
 ## How to play
 
-- **Vs computer**: pick a level (easy, normal, hard) and your side. Undo takes back your last move and the computer's reply (baseball has no undo: every pitch counts)
-- **Two players, one screen**: take turns on one device (not for one card, battleship and baseball, which hide cards, ships or pitches)
-- **Online**: a 6-character room number (link or QR) connects the two browsers, directly (P2P) or through a relay server (Via server). Undo and new game are requests the other player accepts or declines; switch games in the same room, resign, chat, and the first player alternates each game
-- **Chat**: a panel at the bottom right on wide screens, the [Chat] button on phones
-- **Controls**: mouse hover previews and click places, a finger taps once to select and again to place, keyboard arrows + Enter
-- **View**: tilted (3D) or top-down for board games, switched with the icon at the top (remembered)
-- **Language**: 한국어 or English (device language at first, change it in [Settings])
-- **Music**: an original piano piece synthesized in the browser (no audio files), on/off in [Settings]
-- **Baseball units**: speed in km/h or mph and distance in m or ft, each picked in [Settings] (speed follows the language until you pick; distance follows the speed unit)
-- **Footer links**: Docs (these pages), About the developer, Privacy, and the version
-- **Baseball**: one inning, pitcher vs batter. The pitcher picks the pitch (four-seam + two chosen pitches) and location; the batter picks the bat spot, swing timing and pull, opposite field or bunt. A hit ball flies by its exit velocity, launch angle and direction to decide the result (no fielders; double plays, sacrifice flies and bunts follow fixed rules). Under the scoreboard: the current pitcher's pitch count and strikeouts, stacked as KKK
-- **Home Run Derby** (solo, or 1v1 online with a friend: you both hit the same pitches at the same time, most homers wins): its own card next to Baseball. You and 7 CPU hitters, MLB 2026 rules; CPU skill follows the level, your best round, longest homer and titles are remembered
-- **Tetris** (solo): hold, next 3, best score remembered. Keyboard on PC, fingers on phones (drag to move, tap to rotate, swipe down to drop, swipe up to hold)
-- **Saved in this browser**: name, settings and your baseball player (hands, arm slot, pitches; the default for new games), games vs computer and on one screen (reload continues them), online games ([Reconnect] picks up where you left off)
+- **Vs computer**: pick a level (Easy, Normal, Hard) and your side. Undo takes back your move and the computer's reply.
+- **Two players, one screen**: take turns on one device. Not for One Card, Battleship or Baseball, which hide cards, ships or pitches.
+- **Online**: create a room and send the code, link or QR. See [Online play](#online-play).
+- **Controls**: hover to preview and click to place. On a phone, tap once to preview and again to place. Keyboard: arrows + Enter.
+- **View**: board games can be shown tilted (3D) or flat. Switch with the icon at the top.
+- **Chat and emotes**: the Chat button and the round face button under the board.
+- **Settings**: language (한국어 / English), baseball speed unit (km/h, mph) and distance unit (m, ft), online name, music, sound effects and vibration.
+- **Saved in this browser**: settings, your baseball player, best scores, and unfinished games. Nothing is sent to a server.
+
+## Baseball
+
+- One inning of pitcher vs batter. Fielding and base running happen on their own.
+- Before each game, pick your throwing hand, batting hand, arm slot and pitches.
+- There are 24 pitches in five groups: Fastballs, Sliders, Curveballs, Changeups & splitters, and Specialty. Everyone has the four-seam; pick 2 more.
+- **Pitching**: pick a pitch and a spot, then stop the timing bar in the middle. Closer to the middle is faster and more accurate.
+- **Batting**: move the bat to where the ball will cross, then swing as it arrives. Left click (Z) hits to the left, right click (X) to the right. Hold B to bunt. On phones, use the on-screen buttons.
+- You hear the bat on contact and the catcher's mitt when the ball is caught.
+- Baseball has no undo. Every pitch counts.
+- **Home Run Derby**: solo against 7 CPU hitters (MLB 2026 rules), or 1v1 online where you both hit the same pitches at the same time.
+
+Full rules: [Game rules](./board/rules#baseball).
 
 ## Online play
 
-- **Connection type**: pick one at the top of the room screen (always starts on P2P). Both players must use the same type; the room link and QR carry it (`#room=CODE` for P2P, `#relay=CODE` for Via server), so opening them picks it automatically. When typing a code by hand, pick the host's type, or you get "Room not found. Check the room code and the connection type (P2P / server)."
-  - **P2P** (default): game data travels directly between browsers (WebRTC). Only the first connection details go through the public PeerJS server (0.peerjs.com), and public STUN servers (Google, Cloudflare) help find addresses. Fastest, but can fail on some networks
-  - **Via server**: game messages go through a small relay server (Cloudflare Workers) over WebSocket. Works wherever websites work, a bit slower. The relay only forwards messages and never stores them, and your opponent does not see your IP address
-- **Can't connect?** In P2P, [Can't connect? Connect via server] at the bottom of the room screen switches to Via server (your opponent must switch too)
-- **Same Wi-Fi** (P2P only): browsers hide local addresses, so a connection sometimes fails. [Turn on same Wi-Fi mode] in the room asks for microphone permission once (nothing is heard or recorded) and then connects (only one player needs to, and it is remembered)
-- **If the PeerJS server can't be reached**, use [Via server]
-- **Connection badge**: the actual path (Same Wi-Fi, Direct, Relayed, or Server) and round-trip time (ms)
-- Privacy: [ICE Privacy Policy, Section 7](https://www.ice-forensic.com/en/privacy)
+1. Pick a game and **Create online room**. You get a 6-character room code.
+2. **Share** the link, or show the **QR code**.
+3. Your friend opens the link, scans the QR, or taps **Join room** and types the code.
+
+**Connection type** (picked at the top of the room screen):
+
+| | P2P (default) | Via server |
+| --- | --- | --- |
+| How | Browsers connect directly (WebRTC). A public PeerJS server only introduces them. | A small relay on Cloudflare forwards the messages. |
+| Speed | Fastest | A bit slower |
+| Works on | Most networks. Some company, school and mobile networks block it. | Almost anywhere |
+| Privacy | Moves and chat go straight to the other browser. | The relay only forwards, never stores. Your opponent doesn't see your IP. |
+
+- Both players must use the same type. Links carry it (`#room=` for P2P, `#relay=` for Via server), so opening a link sets it for you.
+- The room always starts on P2P. If it won't connect, tap **Can't connect? Connect via server** at the bottom. Your friend has to switch too.
+- **Same Wi-Fi mode** (P2P only): if you're on the same Wi-Fi and it won't connect, one of you taps **Turn on same Wi-Fi mode**. It asks for microphone permission so the browser shares the local address. Nothing is heard or recorded.
+- Still stuck? Have one player switch to mobile data.
+
+**During a game**:
+
+- Undo, new game and switching games are requests. Your opponent sees a dialog in the middle of the screen and picks **Accept** or **Decline** (Esc declines).
+- Resign, chat (up to 120 characters), and eight emotes.
+- After a game, **Rematch (swap sides)** starts a new one with the other player going first.
+- Short drops reconnect on their own for up to 3 minutes. After that, both players tap **Reconnect** and the host sends a new code; the game picks up where it left off.
+
+Privacy: [ICE Privacy Policy, Section 7](https://www.ice-forensic.com/en/privacy)
 
 ## Known limits
 
-- In P2P, networks that block direct connections (company or school networks, some public Wi-Fi and mobile data) or routers that isolate devices on the same Wi-Fi (guest Wi-Fi, AP isolation) may prevent a connection. Same Wi-Fi mode usually fixes the latter; otherwise use [Via server]
-- Short drops (switching apps, Wi-Fi to LTE) reconnect automatically within 3 minutes with either connection type; longer ones use [Reconnect]
-- P2P has no relay (TURN) server, so two players both behind symmetric NAT (like mobile data) may not connect directly; use [Via server] instead
-- The host is trusted, so in one card and battleship a determined player could see the other's cards or ships (meant for friends)
-- The only time limit is the baseball pitch clock (2 minutes)
+- P2P has no TURN relay, so some networks can't connect directly. Use **Via server** or mobile data.
+- In One Card and Battleship, a determined player could peek at the other side's cards or ships. It's meant for friends.
+- The only time limit is the baseball pitch clock (2 minutes).
+- There's no matchmaking or spectating. You play only with people you send a code to.
