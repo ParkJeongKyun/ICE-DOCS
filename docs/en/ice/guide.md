@@ -142,6 +142,7 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 **Good to know**
 
 - Compressed files (NTFS compression and CompactOS, used since Windows 10) are decompressed for you. Files inside E01 images and compressed files can be opened up to 1 GB each.
+- E01 images can be up to about 2 TB.
 - A time in the year 1601 may mean the timestamps were wiped, as some cleaning tools do.
 - FAT (and exFAT entries without a recorded offset) store times without a time zone, so they are shown as recorded. NTFS times are shown in your browser's time zone or UTC ([Settings](#11-settings)) with the UTC offset, such as `+09:00`.
 - A drive that was (quick-)formatted has an empty filesystem, so the Explorer shows it empty. Files from before the format are not searched for yet.
@@ -178,6 +179,14 @@ Shows the bytes at the selected position interpreted in many formats.
 
 - **Calculate Hash**: click SHA256, SHA512, MD5 or SHA1 to hash the whole file. Use the button next to the result to copy it.
 - **Data Converter**: encode or decode Base64 and hex. **Swap** exchanges the input and output.
+
+### Bookmarks and Reports
+
+**Bookmarks**, at the bottom of the right panel, collects files and byte ranges with your notes.
+
+- **Bookmark File** adds the open file, and **Bookmark Selection** adds the bytes selected in the hex viewer. MD5 and SHA-256 are calculated right away (for files over 256 MB, click **Calculate Hashes**).
+- **Report (HTML)** can be printed or saved as PDF. It includes the disk image details, integrity check result, and each item's location, times, MFT number, status, hashes and notes. **Table (CSV)** exports the same list for spreadsheets.
+- Bookmarks are not kept in the browser. Use **Save Bookmarks** and **Load** to continue later.
 
 ## 11. Settings
 

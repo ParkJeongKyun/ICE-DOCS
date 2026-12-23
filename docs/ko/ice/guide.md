@@ -15,6 +15,7 @@ description: "ICE 사용법 목차: 화면 구성, 헥스 뷰어, 검색, 데이
 - [실행 파일 분석 (PE)](./guide/pe): EXE·DLL 헤더, 섹션, 임포트, 서명, 엔트로피
 - [디스크 이미지 탐색기](./guide/disk): dd·E01 이미지 안의 파티션, 폴더, 지워진 파일
 - [해시·변환·기타 도구](./guide/tools): 해시 계산, Base64·Hex 변환, 내 IP 보기
+- [북마크와 보고서](./guide/bookmarks): 찾은 것을 모아 HTML·CSV로 내보내기
 - [설정](./guide/settings): 각 항목이 하는 일
 - [모바일](./guide/mobile): 휴대폰에서 쓸 때 다른 점
 - [AI 에이전트 연결](./guide/ai): Claude Code로 ICE의 분석 도구 쓰기 (실험 기능)

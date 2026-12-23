@@ -57,6 +57,7 @@ const koSidebar = () => [
           { text: '실행 파일 (PE)', link: '/ko/ice/guide/pe' },
           { text: '디스크 이미지', link: '/ko/ice/guide/disk' },
           { text: '해시·변환·도구', link: '/ko/ice/guide/tools' },
+          { text: '북마크와 보고서', link: '/ko/ice/guide/bookmarks' },
           { text: '설정', link: '/ko/ice/guide/settings' },
           { text: '모바일', link: '/ko/ice/guide/mobile' },
           { text: 'AI 에이전트 연결', link: '/ko/ice/guide/ai' },
