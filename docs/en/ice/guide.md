@@ -110,7 +110,7 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 | --- | --- |
 | Image formats | raw (dd, img, …), E01 (including split E01) |
 | Partitions | MBR (including extended partitions), GPT, volumes without a partition table |
-| Filesystems | FAT12/16/32, NTFS (exFAT and ext are recognized but cannot be browsed yet) |
+| Filesystems | FAT12/16/32, exFAT, NTFS (ext is recognized but cannot be browsed yet) |
 
 **Opening**
 
@@ -134,6 +134,7 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 
 - Deleted entries are shown with a strikethrough, and the File List shows how many are deleted.
 - FAT: deleted entries are found and their long names are restored where possible (the first letter may appear as `_`).
+- exFAT: names are kept intact, and fragmented files are followed when their cluster chain is still there.
 - NTFS: records still in the MFT are found. Files whose original folder is unknown are gathered under `$OrphanFiles`.
 - NTFS: hidden streams of deleted files are listed too, such as `setup.exe:Zone.Identifier`, which may record where the file was downloaded from.
 - If another file now uses a deleted file's space, it is marked **overwritten** and the content shown may not be the original.
@@ -142,7 +143,7 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 
 - Compressed files (NTFS compression and CompactOS, used since Windows 10) are decompressed for you. Files inside E01 images and compressed files can be opened up to 1 GB each.
 - A time in the year 1601 may mean the timestamps were wiped, as some cleaning tools do.
-- FAT stores times without a time zone, so they are shown as recorded. NTFS times are shown in your browser's time zone or UTC ([Settings](#11-settings)) with the UTC offset, such as `+09:00`.
+- FAT (and exFAT entries without a recorded offset) store times without a time zone, so they are shown as recorded. NTFS times are shown in your browser's time zone or UTC ([Settings](#11-settings)) with the UTC offset, such as `+09:00`.
 - A drive that was (quick-)formatted has an empty filesystem, so the Explorer shows it empty. Files from before the format are not searched for yet.
 
 ## 8. Search
