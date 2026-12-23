@@ -35,5 +35,5 @@ See the [guide](./guide) for details.
 ## Privacy
 
 All analysis runs in your browser (WebAssembly) and files are never uploaded.
-To show a photo's location on a map, only the coordinates are sent to OpenStreetMap. You can turn this off in Settings.
+When you click **Show Map** on a photo, only its coordinates are sent to OpenStreetMap. Nothing is sent unless you click it (or turn on automatic maps in Settings).
 See the [Privacy Policy](https://www.ice-forensic.com/en/privacy).

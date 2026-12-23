@@ -66,8 +66,8 @@ What to check in **File Info**
 
 When you open a photo, you see its thumbnail, a map of where it was taken and its EXIF data (see [Screen Layout](#2-screen-layout)).
 
-- **Map**: if the photo has GPS coordinates, ICE shows the location and address.
-  - Only the coordinates are sent to OpenStreetMap to draw the map and look up the address. You can turn this off in [Settings](#11-settings).
+- **Map**: if the photo has GPS coordinates, click **Show Map** to see the location and address.
+  - Only then are the coordinates (nothing else) sent to OpenStreetMap to draw the map and look up the address. To show maps without clicking, turn on **Show maps automatically** in [Settings](#11-settings).
   - ICE also tells you when the location was deliberately wiped (0, 0).
 - **Exif Info / IFD Info**: byte order, EXIF start and end offsets, and the IFD structure.
 
@@ -125,6 +125,7 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 - Click a file (double-click or Enter in the File List) to open it in a new tab with the hex viewer, EXIF, PE analysis, search and hashes. The download button saves the file.
 - A tab opened from an image shows its path, `image › partition › folder › file`, above the hex viewer. Click it to jump to that place in the Explorer.
 - **File Info** shows the path in the image, the created/accessed times and the MFT number. For an E01 image tab, it shows the case number, examiner, acquisition time and the MD5 recorded at acquisition.
+- **Integrity Check** (E01): click **Recalculate and Compare** in File Info to hash the whole disk again and compare it with the MD5/SHA1 recorded at acquisition. It compares against the hash stored in the E01 itself, so also check it against the hash in your acquisition report.
 - The search box above the Explorer finds names in folders that have already been loaded.
 - Drag the bottom edge of the Explorer or the File List to change its height. Your browser remembers it.
 - Keyboard: ↑↓ to move, Enter to open, ← → to collapse/expand, Backspace in the File List for the parent folder
@@ -134,12 +135,14 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 - Deleted entries are shown with a strikethrough, and the File List shows how many are deleted.
 - FAT: deleted entries are found and their long names are restored where possible (the first letter may appear as `_`).
 - NTFS: records still in the MFT are found. Files whose original folder is unknown are gathered under `$OrphanFiles`.
-- The content of a deleted file may already be overwritten.
+- NTFS: hidden streams of deleted files are listed too, such as `setup.exe:Zone.Identifier`, which may record where the file was downloaded from.
+- If another file now uses a deleted file's space, it is marked **overwritten** and the content shown may not be the original.
 
 **Good to know**
 
-- Files inside E01 images and NTFS-compressed files can be opened up to 1 GB each.
-- FAT stores times without a time zone, so they are shown as recorded. NTFS times are converted to your browser's time zone.
+- Compressed files (NTFS compression and CompactOS, used since Windows 10) are decompressed for you. Files inside E01 images and compressed files can be opened up to 1 GB each.
+- A time in the year 1601 may mean the timestamps were wiped, as some cleaning tools do.
+- FAT stores times without a time zone, so they are shown as recorded. NTFS times are shown in your browser's time zone or UTC ([Settings](#11-settings)) with the UTC offset, such as `+09:00`.
 - A drive that was (quick-)formatted has an empty filesystem, so the Explorer shows it empty. Files from before the format are not searched for yet.
 
 ## 8. Search
@@ -185,9 +188,9 @@ Click the gear icon in the top menu. Settings are saved in your browser and kept
 | --- | --- |
 | Language, Theme | 한국어/English; Light, Dark or System |
 | Notifications | Turn off messages such as "analysis complete" (errors are always shown) |
-| Analysis Engines (WASM) | Turn all analysis, image analysis (EXIF, text chunks, location data transmission) and PE analysis on or off. The trash icon deletes an engine's cache and downloads it again |
+| Analysis Engines (WASM) | Turn all analysis, image analysis (EXIF, text chunks, automatic maps) and PE analysis on or off. The trash icon deletes an engine's cache and downloads it again |
 | Add disk images automatically | Add disk images to the Explorer as soon as you open them (on by default) |
-| UI | Bytes per line, number base for offsets, encoding, date format |
+| UI | Bytes per line, number base for offsets, encoding, date format, time zone (local or UTC) |
 | Panels | Hide the left/right panels or individual sections |
 
 With all analysis turned off, ICE works as a lightweight hex viewer.
