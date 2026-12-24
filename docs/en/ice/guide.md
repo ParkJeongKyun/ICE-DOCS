@@ -128,8 +128,10 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 - **Integrity Check** (E01): click **Recalculate and Compare** in File Info to hash the whole disk again and compare it with the MD5/SHA1 recorded at acquisition. It compares against the hash stored in the E01 itself, so also check it against the hash in your acquisition report.
 - The search box above the Explorer finds names in folders that have already been loaded.
 - **Search Whole Image · Timeline** (the magnifier button above the Explorer) reads every folder once, then searches the whole image. Type part of a name, a pattern such as `*.docx`, or a path such as `/Users/kim/`, and filter by files, folders, deleted or encrypted items.
+- Choose **Extension mismatch** as the kind to find files whose content is a different format than their name says, such as a photo renamed to `.txt`. ICE reads the start of every file, so this takes about a minute for 100,000 files. A mismatch is a lead, not proof: some programs and websites create such files. Files without an extension, or with a generic one such as `.dat` or `.tmp`, are not compared.
 - **Timeline** in the same panel lists every file time in order. Narrow it with **From** and **To**, click **Time** to reverse it, and turn on **$FILE_NAME times too** to include those (marked `$FN`). Times without a time zone (FAT) are ordered as if in the displayed time zone. Files without a time and alternate data streams are not listed; the panel shows how many.
 - **Save as CSV** saves all results. If some folders or partitions could not be read (damaged, encrypted or unsupported), or the image has more than 2 million items, a yellow note appears and the file name ends in `-incomplete`: a file missing from the results may still be in the image.
+- **Export as ZIP** (the box button in the File List and in Search) saves many files at once. Click, Ctrl/⌘-click, Shift-click or Space selects items (Esc clears); with nothing selected, the whole folder or all results are exported. The ZIP includes `manifest.csv` (original path, size, MD5, SHA-256, state and times of every file, and why a file could not be included), `SHA256SUMS` (check with `sha256sum -c SHA256SUMS`) and `export-info.txt`. Files that cannot be read in full (a truncated image, or a damaged part of an E01) are left out and listed with the reason. Characters Windows cannot use become `_` in the ZIP. Chrome and Edge write straight to the file you choose; other browsers can export up to 2GB at a time from an E01 image.
 - Drag the bottom edge of the Explorer or the File List to change its height. Your browser remembers it.
 - Keyboard: ↑↓ to move, Enter to open, ← → to collapse/expand, Backspace in the File List for the parent folder
 
@@ -246,7 +248,7 @@ You need Chrome 149 or later and [Claude Code](https://claude.com/claude-code).
 | `ice_show_offset` | Moves the hex viewer to a position |
 | `ice_disk_add` | Adds an open disk image (dd, E01) to the Explorer |
 | `ice_disk_list` | Lists images and partitions, or a folder (including deleted files) |
-| `ice_disk_search` | Searches the whole image by name, or builds a timeline of all file times |
+| `ice_disk_search` | Searches the whole image by name or extension mismatch, or builds a timeline of all file times |
 | `ice_disk_open` | Opens a file inside an image as a new tab (to analyze with the other tools) |
 
 - Except for moving the view, adding an image to the Explorer and opening a file from an image as a tab, everything is read-only, and no tool ever modifies your files.
