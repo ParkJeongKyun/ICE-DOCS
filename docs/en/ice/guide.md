@@ -127,6 +127,9 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 - **File Info** shows the path in the image, the created/accessed times and the MFT number. For NTFS it also shows when the MFT record last changed and the four times stored in `$FILE_NAME`. If the created time is earlier than the one in `$FILE_NAME`, a **Time Check** note appears: the time may have been changed, but this is normal for most Windows and program files, and extracting or copying can cause it too. For an E01 image tab, it shows the case number, examiner, acquisition time and the MD5 recorded at acquisition.
 - **Integrity Check** (E01): click **Recalculate and Compare** in File Info to hash the whole disk again and compare it with the MD5/SHA1 recorded at acquisition. It compares against the hash stored in the E01 itself, so also check it against the hash in your acquisition report.
 - The search box above the Explorer finds names in folders that have already been loaded.
+- **Search Whole Image · Timeline** (the magnifier button above the Explorer) reads every folder once, then searches the whole image. Type part of a name, a pattern such as `*.docx`, or a path such as `/Users/kim/`, and filter by files, folders, deleted or encrypted items.
+- **Timeline** in the same panel lists every file time in order. Narrow it with **From** and **To**, click **Time** to reverse it, and turn on **$FILE_NAME times too** to include those (marked `$FN`). Times without a time zone (FAT) are ordered as if in the displayed time zone. Files without a time and alternate data streams are not listed; the panel shows how many.
+- **Save as CSV** saves all results. If some folders or partitions could not be read (damaged, encrypted or unsupported), or the image has more than 2 million items, a yellow note appears and the file name ends in `-incomplete`: a file missing from the results may still be in the image.
 - Drag the bottom edge of the Explorer or the File List to change its height. Your browser remembers it.
 - Keyboard: ↑↓ to move, Enter to open, ← → to collapse/expand, Backspace in the File List for the parent folder
 
@@ -243,6 +246,7 @@ You need Chrome 149 or later and [Claude Code](https://claude.com/claude-code).
 | `ice_show_offset` | Moves the hex viewer to a position |
 | `ice_disk_add` | Adds an open disk image (dd, E01) to the Explorer |
 | `ice_disk_list` | Lists images and partitions, or a folder (including deleted files) |
+| `ice_disk_search` | Searches the whole image by name, or builds a timeline of all file times |
 | `ice_disk_open` | Opens a file inside an image as a new tab (to analyze with the other tools) |
 
 - Except for moving the view, adding an image to the Explorer and opening a file from an image as a tab, everything is read-only, and no tool ever modifies your files.
