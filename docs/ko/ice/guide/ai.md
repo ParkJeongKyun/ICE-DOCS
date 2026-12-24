@@ -64,7 +64,7 @@ PE 분석 결과를 쓰려면 ICE [설정](./settings)에서 **PE 분석 (EXE/DL
 | `ice_disk_add` | 열린 디스크 이미지(dd, E01)를 탐색기에 추가 |
 | `ice_disk_list` | 이미지·파티션 목록, 폴더 내용 (지워진 파일 포함). 한 번에 2,000개까지 |
 | `ice_disk_search` | 이미지 전체에서 이름으로 찾기, 확장자와 내용이 다른 파일, 모든 파일 시각의 타임라인. 한 번에 500줄까지 |
-| `ice_disk_artifacts` | 이미지 전체의 휴지통 기록, 바로가기(.lnk), 실행 기록(Prefetch), 점프 목록 해석. 한 번에 500줄까지 |
+| `ice_disk_artifacts` | 이미지 전체의 휴지통 기록, 바로가기(.lnk), 실행 기록(Prefetch), 점프 목록, 레지스트리 요약. 한 번에 500줄까지 |
 | `ice_disk_open` | 이미지 안의 파일을 새 탭으로 열기. 그다음 다른 도구로 분석 |
 
 `ice_show_offset`, `ice_disk_add`, `ice_disk_open`은 ICE 화면만 바꿔요(표시 위치 이동, 탐색기 추가, 탭 열기). 나머지는 모두 읽기만 해요. 어떤 도구도 파일을 바꾸지 않아요.

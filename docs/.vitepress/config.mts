@@ -56,6 +56,7 @@ const koSidebar = () => [
           { text: 'PNG 텍스트 청크', link: '/ko/ice/guide/png' },
           { text: '실행 파일 (PE)', link: '/ko/ice/guide/pe' },
           { text: '디스크 이미지', link: '/ko/ice/guide/disk' },
+          { text: '정확도와 한계', link: '/ko/ice/guide/accuracy' },
           { text: '해시·변환·도구', link: '/ko/ice/guide/tools' },
           { text: '북마크와 보고서', link: '/ko/ice/guide/bookmarks' },
           { text: '설정', link: '/ko/ice/guide/settings' },

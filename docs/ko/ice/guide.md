@@ -14,6 +14,7 @@ description: "ICE 사용법 목차: 화면 구성, 헥스 뷰어, 검색, 데이
 - [PNG 텍스트 청크](./guide/png): IHDR 정보와 텍스트 청크 (AI 이미지 프롬프트)
 - [실행 파일 분석 (PE)](./guide/pe): EXE·DLL 헤더, 섹션, 임포트, 서명, 엔트로피
 - [디스크 이미지 탐색기](./guide/disk): dd·E01 이미지 안의 파티션, 폴더, 지워진 파일
+- [정확도와 한계](./guide/accuracy): 정답이 공개된 자료로 시험한 결과와 아직 못 하는 것
 - [해시·변환·기타 도구](./guide/tools): 해시 계산, Base64·Hex 변환, 내 IP 보기
 - [북마크와 보고서](./guide/bookmarks): 찾은 것을 모아 HTML·CSV로 내보내기
 - [설정](./guide/settings): 각 항목이 하는 일
