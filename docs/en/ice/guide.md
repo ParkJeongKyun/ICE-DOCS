@@ -1,5 +1,5 @@
 ---
-description: "How to use ICE: opening files, hex viewer, EXIF and maps, PNG text chunks, PE analysis, disk image explorer (dd, E01), search, data inspector, hashes and AI agent tools"
+description: "How to use ICE: opening files, hex viewer, EXIF and maps, PNG text chunks, PE analysis, disk image explorer (dd, E01), search, data inspector, hashes, notes and reports, and AI agent tools"
 ---
 
 # How to Use
@@ -45,8 +45,8 @@ Your files are never uploaded. They are analyzed only inside your browser.
 | --- | --- |
 | Left **Info** | File info, thumbnail, map, EXIF, PE and other analysis results |
 | Center **Hex Viewer** | File contents (offset, hex bytes, decoded text) |
-| Right **Tools** | Search, Calculate Hash, Data Converter, Data Inspector |
-| Bottom status bar | Selection length, offset, range, encoding |
+| Right **Tools** | Search, Calculate Hash, Data Converter, Data Inspector, Notes & Bookmarks |
+| Bottom status bar | Selection length, offset, range, encoding, case notes |
 
 What to check in **File Info**
 
@@ -166,23 +166,20 @@ ICE is not certified by any authority, and these tests were run by its own devel
 - **Published answers**: on the NIST Hacking Case, everything ICE shows (image MD5, install and shutdown times, time zone, accounts, programs, Recycle Bin, number of deleted files) matched. On the NIST registry test sets (Windows Vista to 10), accounts, time zone and the manually set IP address matched. USB times were within 4 seconds of the action log: first and last connection and removal from Windows 8, first connection only on Windows 7 (the Vista log has no time zone, so only serial numbers were checked). On the Windows 11 image of the Magnet Virtual Summit 2023 CTF, installed programs and the SHA-256 of the extracted `SYSTEM` files matched what other analysts published. The structure check noticed 48 of 52 manipulated and all 14 corrupted registry files, and raised no false alarm on 450 untouched ones (it flagged 2 that were really broken). Of the 4 it did not notice, 2 only change a value's type and 2 are not manipulated. The DFTT images 1, 6, 7, 9 and 10 matched.
 - **Other tools**: partition positions of 28 images and the contents of about 12,000 files in the Hacking Case matched The Sleuth Kit. On the Windows 11 image, sizes, times and deletion state of 548,000 files and folders matched too, except the size shown for 145 deleted entries whose data position had been reused. So did 527 Prefetch files and 227 shortcuts against libscca and LnkParse3. 2.42 million registry keys and 4.94 million values were compared with libregf and python-registry, and no ICE error was found after checking the raw bytes.
 - **Not yet checked on real data**: Windows 11 newer than 22H2, `$I` records against another tool, NTFS clusters over 64 KB.
-- **Known limits**: The autorun list covers only the Run keys, not services, scheduled tasks or the Startup folder. ICE does not look for deleted partitions, files from before a format, FAT or exFAT orphan files, or deleted registry keys. When a file is deleted from FAT, its fragment positions are lost, so ICE reads it as one contiguous run and marks it **position assumed**. If it was fragmented, the content is wrong. All times assume the computer's clock was right.
+- **Known limits**: The autorun list covers only the Run keys, not services, scheduled tasks or the Startup folder. ICE does not look for deleted partitions, files from before a format, FAT or exFAT orphan files, or deleted registry keys. When a file is deleted from FAT, its fragment positions are lost, so ICE reads it as one contiguous run and marks it **position assumed**. If it was fragmented, the content is wrong. If another deleted NTFS file used the same space, the file is marked **content uncertain**. Files kept only online (such as OneDrive) are marked **no content** and cannot be opened. A time of exactly 1970-01-01 00:00:00 UTC looks blank. All times assume the computer's clock was right.
 - A yellow note under an image or partition means its partition table is damaged, the image is cut off, or traces of another filesystem share the same place. Read it before relying on the files shown.
 
 The test code is in [tests/accuracy](https://github.com/ParkJeongKyun/ICE/tree/main/tests/accuracy).
 
 ## 8. Search
 
-![Search results](/images/en/search.png)
+1. Choose a type under **Search** on the right, type the search and press Enter. Ctrl/⌘+F in the hex viewer jumps to the search box.
+   - **Text** looks for the text in UTF-8, UTF-16LE, CP949 (Korean) and CP1252 at once, and each result shows which one matched. English letters match in any case; click `Aa` to match case.
+   - **Hex** takes bytes such as `FF D8 FF`, with `?` for unknown digits: `4D ?? 5A`, `5?`. Write each byte as two digits.
+2. Results are listed with the text around them. Click one to go there, or press Enter for the next and Shift+Enter for the previous.
 
-1. Choose a type under **Search** on the right.
-   - **Hex**: search hex bytes such as `FF D8 FF`
-   - **ASCII**: search text such as `Exif` (click `Aa` for case-sensitive search)
-2. Type the search term and press Enter. ICE jumps to and selects the first match.
-3. Use `<` `>` to move between matches and `X` to reset.
-
-- Searching runs in the background so the browser does not freeze, even on large files.
-- Up to 1,000 matches are shown.
+- ICE finds 1,000 matches at a time. **Find more** continues from there. Overlapping matches are counted once.
+- Compressed or encrypted content cannot be searched. In the tab of an E01 file, the search looks at the compressed file itself, so open the file you need from the Explorer first.
 
 ## 9. Data Inspector
 
@@ -204,13 +201,21 @@ Shows the bytes at the selected position interpreted in many formats.
 - **Calculate Hash**: click SHA256, SHA512, MD5 or SHA1 to hash the whole file. Use the button next to the result to copy it.
 - **Data Converter**: encode or decode Base64 and hex. **Swap** exchanges the input and output.
 
-### Bookmarks and Reports
+### Notes, Bookmarks and Reports
 
-**Bookmarks**, at the bottom of the right panel, collects files and byte ranges with your notes.
+**Case notes**: click **Note** in the status bar at the bottom to open a floating window. You can use it before opening any file, and while looking at the hex viewer.
+
+- Drag the title bar to move it and the edges to resize it. Your browser remembers the place. On phones it sticks to the top of the screen.
+- **Insert Time** adds the current time from your computer's clock. **Insert Location** adds the open file's name (or its path in the disk image) and the selected bytes.
+- **Save (JSON)** or Ctrl/⌘+S saves notes and bookmarks to a file. A yellow dot means something is not saved yet. If notes are already there when you load a file, the loaded notes are added below them.
+- The notes go at the top of the HTML report (not in the CSV). Esc closes the window without losing your text.
+
+**Bookmarks**: **Notes & Bookmarks**, at the bottom of the right panel, collects files and byte ranges.
+
 
 - **Bookmark File** adds the open file, and **Bookmark Selection** adds the bytes selected in the hex viewer. MD5 and SHA-256 are calculated right away (for files over 256 MB, click **Calculate Hashes**).
 - **Report (HTML)** can be printed or saved as PDF. It includes the disk image details, integrity check result, and each item's location, times, MFT number, status, hashes and notes. **Table (CSV)** exports the same list for spreadsheets.
-- Bookmarks are not kept in the browser. Use **Save Bookmarks** and **Load** to continue later.
+- Notes and bookmarks are not kept in the browser, so that case details do not stay on the device. If the browser or computer shuts down suddenly, unsaved ones cannot be recovered. Use **Save (JSON)** and **Load** to continue later.
 
 ## 11. Settings
 

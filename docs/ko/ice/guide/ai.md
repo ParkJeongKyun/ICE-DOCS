@@ -55,7 +55,7 @@ PE 분석 결과를 쓰려면 ICE [설정](./settings)에서 **PE 분석 (EXE/DL
 | --- | --- |
 | `ice_list_files` | 열린 파일 목록, 크기, 내용으로 알아본 실제 형식, 어떤 분석 결과가 있는지 |
 | `ice_read_hex` | 헥스 보기. 한 번에 4096바이트까지 |
-| `ice_search` | 파일 전체에서 텍스트·헥스 검색. 1,000개까지 |
+| `ice_search` | 파일 전체에서 텍스트(UTF-8, UTF-16, CP949 등)·헥스(와일드카드 `?`) 검색. 1,000개까지 |
 | `ice_get_metadata` | EXIF 태그와 GPS, PNG 텍스트 청크, PE 요약, 디스크 이미지의 파티션과 E01 취득 정보 |
 | `ice_get_pe` | PE 헤더, 섹션, 임포트, 서명 등 세부 구조 |
 | `ice_strings` | ASCII, UTF-16LE 문자열과 그 위치 추출. 한 번에 16MB 범위까지 |

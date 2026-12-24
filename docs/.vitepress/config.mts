@@ -58,7 +58,7 @@ const koSidebar = () => [
           { text: '디스크 이미지', link: '/ko/ice/guide/disk' },
           { text: '정확도와 한계', link: '/ko/ice/guide/accuracy' },
           { text: '해시·변환·도구', link: '/ko/ice/guide/tools' },
-          { text: '북마크와 보고서', link: '/ko/ice/guide/bookmarks' },
+          { text: '메모·북마크와 보고서', link: '/ko/ice/guide/bookmarks' },
           { text: '설정', link: '/ko/ice/guide/settings' },
           { text: '모바일', link: '/ko/ice/guide/mobile' },
           { text: 'AI 에이전트 연결', link: '/ko/ice/guide/ai' },
