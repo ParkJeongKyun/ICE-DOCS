@@ -202,6 +202,16 @@ Shows the bytes at the selected position interpreted in many formats.
 - **Calculate Hash**: click SHA256, SHA512, MD5 or SHA1 to hash the whole file. Use the button next to the result to copy it.
 - **Data Converter**: encode or decode Base64 and hex. **Swap** exchanges the input and output.
 
+### YARA Rules
+
+ICE runs the official [YARA-X](https://github.com/VirusTotal/yara-x) engine (1.25.0) in your browser. Rules and files are never sent anywhere.
+
+- **YARA Rules** in the right panel: open one or more `.yar` files, then click **Scan this file**. Each match shows the rule, its description and where it matched. Click an offset to go there.
+- **YARA** in the Explorer's search panel scans the files inside a disk image. Choose them with a name or path such as `*.exe`, or leave it empty for all files, including deleted ones. The CSV also lists files that could not be scanned, with the reason.
+- A match means the rule's conditions are met. It is not proof of malware, and no match does not mean a file is safe.
+- Many rules are slow: about 31 MB per second with 50 rules and 1.3 MB per second with 5,000 on real Windows files. Files over 256 MB are not scanned.
+- If one rule in a file is invalid, the whole file is left out and ICE shows the line and the reason. `include` is not supported, so open all the files together.
+
 ### Notes, Bookmarks and Reports
 
 **Case notes**: click **Note** in the status bar at the bottom to open a floating window. You can use it before opening any file, and while looking at the hex viewer.
