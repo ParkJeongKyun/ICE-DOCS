@@ -133,6 +133,8 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 - **Save as CSV** saves all results. If some folders or partitions could not be read (damaged, encrypted or unsupported), or the image has more than 2 million items, a yellow note appears and the file name ends in `-incomplete`: a file missing from the results may still be in the image.
 - **Recycle Bin** in the same panel lists what was thrown away: original path, deletion time, and whether the content is still there (Windows Vista and later `$I…`/`$R…`, and XP `INFO2`). Double-click opens the content, or the record when the content is gone.
 - **Shortcuts** lists every `.lnk` with its target, the target's size and times, drive type, label and serial number, and the computer name, even if the target no longer exists. Shortcuts in a `Recent` folder show files the user opened; their own created and modified times are usually the first and last opening. Opening a `.lnk` or `$I…` file shows all details on the left.
+- **Programs Run** reads Prefetch files (`.pf`, Windows XP to 11): how many times and when each program last ran (the last 8 times from Windows 8), even if the program was deleted. A missing record does not prove a program never ran: Prefetch may be off, and old records are removed.
+- **Jump Lists** shows the recently opened files of each program with the last opened time (Windows 7 and later). The program is identified from the number in the file name, so unknown programs show that number.
 - **Export as ZIP** (the box button in the File List and in Search) saves many files at once. Click, Ctrl/⌘-click, Shift-click or Space selects items (Esc clears); with nothing selected, the whole folder or all results are exported. The ZIP includes `manifest.csv` (original path, size, MD5, SHA-256, state and times of every file, and why a file could not be included), `SHA256SUMS` (check with `sha256sum -c SHA256SUMS`) and `export-info.txt`. Files that cannot be read in full (a truncated image, or a damaged part of an E01) are left out and listed with the reason. Characters Windows cannot use become `_` in the ZIP. Chrome and Edge write straight to the file you choose; other browsers can export up to 2GB at a time from an E01 image.
 - Drag the bottom edge of the Explorer or the File List to change its height. Your browser remembers it.
 - Keyboard: ↑↓ to move, Enter to open, ← → to collapse/expand, Backspace in the File List for the parent folder
@@ -251,7 +253,7 @@ You need Chrome 149 or later and [Claude Code](https://claude.com/claude-code).
 | `ice_disk_add` | Adds an open disk image (dd, E01) to the Explorer |
 | `ice_disk_list` | Lists images and partitions, or a folder (including deleted files) |
 | `ice_disk_search` | Searches the whole image by name or extension mismatch, or builds a timeline of all file times |
-| `ice_disk_artifacts` | Recycle Bin records and shortcuts (.lnk) from the whole image |
+| `ice_disk_artifacts` | Recycle Bin records, shortcuts (.lnk), programs run (Prefetch) and jump lists from the whole image |
 | `ice_disk_open` | Opens a file inside an image as a new tab (to analyze with the other tools) |
 
 - Except for moving the view, adding an image to the Explorer and opening a file from an image as a tab, everything is read-only, and no tool ever modifies your files.
