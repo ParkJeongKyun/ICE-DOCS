@@ -110,7 +110,7 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 | --- | --- |
 | Image formats | raw (dd, img, …), E01 (including split E01) |
 | Partitions | MBR (including extended partitions), GPT, volumes without a partition table |
-| Filesystems | FAT12/16/32, exFAT, NTFS (ext is recognized but cannot be browsed yet) |
+| Filesystems | FAT12/16/32, exFAT, NTFS (ext, APFS, HFS+, XFS and LVM are recognized but cannot be browsed; BitLocker and LUKS are shown as encrypted volumes) |
 
 **Opening**
 
@@ -124,7 +124,7 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 - Click a folder or partition to see its contents in the **File List** above the tabs. Sort by size, modified/created/accessed time or MFT number by clicking a column header.
 - Click a file (double-click or Enter in the File List) to open it in a new tab with the hex viewer, EXIF, PE analysis, search and hashes. The download button saves the file.
 - A tab opened from an image shows its path, `image › partition › folder › file`, above the hex viewer. Click it to jump to that place in the Explorer.
-- **File Info** shows the path in the image, the created/accessed times and the MFT number. For an E01 image tab, it shows the case number, examiner, acquisition time and the MD5 recorded at acquisition.
+- **File Info** shows the path in the image, the created/accessed times and the MFT number. For NTFS it also shows when the MFT record last changed and the four times stored in `$FILE_NAME`. If the created time is earlier than the one in `$FILE_NAME`, a **Time Check** note appears: the time may have been changed, but this is normal for most Windows and program files, and extracting or copying can cause it too. For an E01 image tab, it shows the case number, examiner, acquisition time and the MD5 recorded at acquisition.
 - **Integrity Check** (E01): click **Recalculate and Compare** in File Info to hash the whole disk again and compare it with the MD5/SHA1 recorded at acquisition. It compares against the hash stored in the E01 itself, so also check it against the hash in your acquisition report.
 - The search box above the Explorer finds names in folders that have already been loaded.
 - Drag the bottom edge of the Explorer or the File List to change its height. Your browser remembers it.
@@ -143,6 +143,7 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 
 - Compressed files (NTFS compression and CompactOS, used since Windows 10) are decompressed for you. Files inside E01 images and compressed files can be opened up to 1 GB each.
 - E01 images can be up to about 2 TB.
+- Files encrypted with EFS have a lock icon, and their content is shown still encrypted. A lock on a folder means new files in it will be encrypted.
 - A time in the year 1601 may mean the timestamps were wiped, as some cleaning tools do.
 - FAT (and exFAT entries without a recorded offset) store times without a time zone, so they are shown as recorded. NTFS times are shown in your browser's time zone or UTC ([Settings](#11-settings)) with the UTC offset, such as `+09:00`.
 - A drive that was (quick-)formatted has an empty filesystem, so the Explorer shows it empty. Files from before the format are not searched for yet.
