@@ -128,6 +128,7 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 - **Integrity Check** (E01): click **Recalculate and Compare** in File Info to hash the whole disk again and compare it with the MD5/SHA1 recorded at acquisition. It compares against the hash stored in the E01 itself, so also check it against the hash in your acquisition report.
 - The search box above the Explorer finds names in folders that have already been loaded.
 - **Search Whole Image · Timeline** (the magnifier button above the Explorer) reads every folder once, then searches the whole image. Type part of a name, a pattern such as `*.docx`, or a path such as `/Users/kim/`, and filter by files, folders, deleted or encrypted items.
+- **Content** in the same panel searches what is written on the disk, including deleted and empty space (for E01, the decompressed disk). Each result shows which file it belongs to, or that it is in free space, in the space left after a file, in the file record (MFT) or outside partitions. Click a row to see the bytes around it, or double-click to open the file at that place. Files compressed by NTFS and fragmented files are read separately so nothing is missed. Encrypted content and content compressed by the file itself (ZIP, docx) cannot be found. A 15 GB E01 took about 3 minutes.
 - Choose **Extension mismatch** as the kind to find files whose content is a different format than their name says, such as a photo renamed to `.txt`. ICE reads the start of every file, so this takes about a minute for 100,000 files. A mismatch is a lead, not proof: some programs and websites create such files. Files without an extension, or with a generic one such as `.dat` or `.tmp`, are not compared.
 - **Timeline** in the same panel lists every file time in order. Narrow it with **From** and **To**, click **Time** to reverse it, and turn on **$FILE_NAME times too** to include those (marked `$FN`). Times without a time zone (FAT) are ordered as if in the displayed time zone. Files without a time and alternate data streams are not listed; the panel shows how many.
 - **Save as CSV** saves all results. If some folders or partitions could not be read (damaged, encrypted or unsupported), or the image has more than 2 million items, a yellow note appears and the file name ends in `-incomplete`: a file missing from the results may still be in the image.
@@ -179,7 +180,7 @@ The test code is in [tests/accuracy](https://github.com/ParkJeongKyun/ICE/tree/m
 2. Results are listed with the text around them. Click one to go there, or press Enter for the next and Shift+Enter for the previous.
 
 - ICE finds 1,000 matches at a time. **Find more** continues from there. Overlapping matches are counted once.
-- Compressed or encrypted content cannot be searched. In the tab of an E01 file, the search looks at the compressed file itself, so open the file you need from the Explorer first.
+- Compressed or encrypted content cannot be searched. In the tab of an E01 file, the search looks at the compressed file itself, so use **Content** in the Explorer's search panel to search the disk inside it.
 
 ## 9. Data Inspector
 
