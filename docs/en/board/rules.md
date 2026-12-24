@@ -26,14 +26,14 @@ The same rules as the in-game **Rules** window. Chess and janggi show the pieces
 
 - White goes first. Take turns moving one piece.
 
-| Piece | Moves |
-| --- | --- |
-| King | One square in any direction |
-| Queen | Any distance straight or diagonally, if unblocked |
-| Rook | Any distance straight |
-| Bishop | Any distance diagonally |
-| Knight | An L-shape (two squares + one sideways). Jumps over pieces. |
-| Pawn | One square forward (two on its first move). Captures diagonally forward. Promotes on the last rank. |
+| Piece  | Moves                                                                                               |
+| ------ | --------------------------------------------------------------------------------------------------- |
+| King   | One square in any direction                                                                         |
+| Queen  | Any distance straight or diagonally, if unblocked                                                   |
+| Rook   | Any distance straight                                                                               |
+| Bishop | Any distance diagonally                                                                             |
+| Knight | An L-shape (two squares + one sideways). Jumps over pieces.                                         |
+| Pawn   | One square forward (two on its first move). Captures diagonally forward. Promotes on the last rank. |
 
 - Castling and en passant are allowed.
 - If your king is in check and can't escape, it's checkmate and you lose.
@@ -43,14 +43,14 @@ The same rules as the in-game **Rules** window. Chess and janggi show the pieces
 
 - Cho picks a setup first, then Han (where the Horses and Elephants go). Then Cho moves first.
 
-| Piece | Moves |
-| --- | --- |
-| General (楚·漢) | One step along the lines inside the palace, diagonals included |
-| Guard (士) | One step inside the palace, like the General |
-| Chariot (車) | Any distance straight if unblocked, and along the palace diagonals |
-| Cannon (包) | Must jump exactly one piece to move. Can't jump over or capture a Cannon. |
-| Horse (馬) | One step straight + one diagonal. Blocked if the path is occupied. |
-| Elephant (象) | One step straight + two diagonal. Blocked if either point on the path is occupied. |
+| Piece           | Moves                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------ |
+| General (楚·漢) | One step along the lines inside the palace, diagonals included                             |
+| Guard (士)      | One step inside the palace, like the General                                               |
+| Chariot (車)    | Any distance straight if unblocked, and along the palace diagonals                         |
+| Cannon (包)     | Must jump exactly one piece to move. Can't jump over or capture a Cannon.                  |
+| Horse (馬)      | One step straight + one diagonal. Blocked if the path is occupied.                         |
+| Elephant (象)   | One step straight + two diagonal. Blocked if either point on the path is occupied.         |
 | Soldier (卒·兵) | One step forward or sideways, never back. Also diagonally forward inside the enemy palace. |
 
 - If you can't escape check, it's checkmate and you lose.
@@ -67,12 +67,12 @@ The same rules as the in-game **Rules** window. Chess and janggi show the pieces
 - 7 changes the suit. J, Q and K let you play again. After a joker, any card goes.
 - Empty your hand first to win. Holding more than 20 cards is a bust and you lose.
 
-| Attack card | Draw |
-| --- | --- |
-| 2 | +2 |
-| A | +3 (♠A +5) |
-| Black joker | +5 |
-| Color joker | +7 |
+| Attack card | Draw       |
+| ----------- | ---------- |
+| 2           | +2         |
+| A           | +3 (♠A +5) |
+| Black joker | +5         |
+| Color joker | +7         |
 
 When attacked, counter with an attack card or draw the stacked total.
 
@@ -109,59 +109,65 @@ Your player:
 - Everyone has the four-seam. Pick 2 more from the other 23.
 - Each pitch has its own speed and break. Lefties break the other way.
 
-| Group | Pitches |
-| --- | --- |
-| Fastballs | Four-seam, Two-seam, Sinker, Shuuto, Cutter |
-| Sliders | Slider, Gyro slider, Sweeper, Slurve |
-| Curveballs | Curve, Knuckle curve, Power curve, Slow curve, 12-6 curve, Yo-yo curve |
+| Group                 | Pitches                                                                  |
+| --------------------- | ------------------------------------------------------------------------ |
+| Fastballs             | Four-seam, Two-seam, Sinker, Shuuto, Cutter                              |
+| Sliders               | Slider, Gyro slider, Sweeper, Slurve                                     |
+| Curveballs            | Curve, Knuckle curve, Power curve, Slow curve, 12-6 curve, Yo-yo curve   |
 | Changeups & splitters | Changeup, Circle changeup, Vulcan changeup, Splitter, Forkball, Palmball |
-| Specialty | Screwball, Knuckleball, Eephus |
+| Specialty             | Screwball, Knuckleball, Eephus                                           |
 
-| Arm slot | Style |
-| --- | --- |
-| Overhand | Fastest, big up-and-down break |
-| Three-quarter | Balanced speed and break |
-| Sidearm | A bit slower, big sideways break |
-| Underhand | Slowest, but seems to rise |
+| Arm slot      | Style                            |
+| ------------- | -------------------------------- |
+| Overhand      | Fastest, big up-and-down break   |
+| Three-quarter | Balanced speed and break         |
+| Sidearm       | A bit slower, big sideways break |
+| Underhand     | Slowest, but seems to rise       |
+
+- Pitch movement matches real measured pitches. Nothing is exaggerated.
 
 Pitching:
 
-- Pick a pitch and a spot, then stop the sliding timing bar in the middle.
-- Closer to the middle is faster and more accurate. The four-seam tops out at 154 km/h.
+- Pick a pitch and a spot, then press Pitch. Four corners open and close around the aim dot. Press again as they close on the dot.
+- The closer to the dot, the faster and more accurate. Only a press while the corners touch the dot (sky blue) goes exactly where you aimed. The four-seam tops out at 154 km/h.
 - A badly timed release sometimes hangs over the middle of the zone.
+- A knuckleball always misses by a cell or two, even when you time it well.
 - No pitch within 2 minutes is a ball (pitch clock).
 
 Batting:
 
 - Set the bat where the ball will cross, then swing as it arrives.
+- The yellow bar covers 4 columns well, centered on your finger (or mouse). One more column on either side is a mishit.
 - Left click (Z) hits to the left (third-base side). Right click (X) hits to the right (first-base side).
 - For righties, left is pulling. For lefties, right is pulling.
 - On phones, drag the field to move the bat and use the **◀ Pull | Opposite field ▶** buttons. Tapping the field as the ball arrives also works: early pulls, late goes the other way.
 - Hold B (on phones, press and hold the field or **Hold to bunt**) to bunt. The bat meets the ball on its own.
 - Do nothing to take the pitch.
 
-| Swing | Style |
-| --- | --- |
-| Pull | Meet it a little early. Tighter timing, but hits hard for extra bases and homers. |
-| Opposite field | Meet it a little late. Looser timing, but softer, mostly singles. |
+| Swing          | Style                                                                             |
+| -------------- | --------------------------------------------------------------------------------- |
+| Pull           | Meet it a little early. Tighter timing, but hits hard for extra bases and homers. |
+| Opposite field | Meet it a little late. Looser timing, but softer, mostly singles.                 |
 
 Inside pitches suit pulling; outside pitches suit going the other way.
 
-| Bat vs ball | Batted ball |
-| --- | --- |
-| Same height | Line drive. Usually a hit, a homer if hit hard enough. |
-| One row under | Fly ball. Hard ones leave the park, soft ones are caught. |
-| One row over | Grounder. Mostly outs. |
-| Two rows off | Mishit |
+| Bat vs ball   | Batted ball                                           |
+| ------------- | ----------------------------------------------------- |
+| Same height   | Line drives and fly balls. Hard ones leave the park.  |
+| One row under | High fly. Hard ones leave the park, soft ones pop up. |
+| One row over  | Grounder                                              |
+| Two rows off  | Mishit                                                |
 
-- Better timing, the sweet spot and faster pitches make the ball fly farther.
+- Better timing, the middle of the bar and faster pitches make the ball fly farther.
 - Balls outside the zone come off softer.
+- Outs depend on where the ball goes. Hit it at a fielder and it is caught; between fielders or beyond their reach is a hit.
+- A high foul fly caught before the stands is also an out.
 
 Bunting:
 
 - Match the bat height to the ball to roll it in front.
-- Two columns off often goes foul. One row off fouls it or pops it up.
-- With runners on and fewer than 2 outs, it's a sacrifice: runners move up, the batter is out.
+- It reaches two rows and three columns either side. Within a row and two columns it usually rolls fair; farther out, more fouls and pop-ups.
+- With runners on and fewer than 2 outs, it's usually a sacrifice: runners move up, the batter is out. Sometimes only the batter is out (runners hold), or the defense makes an error.
 - With nobody on, it's sometimes a bunt single.
 - A foul bunt with two strikes is a strikeout.
 
@@ -194,18 +200,18 @@ How pitching and batting are calculated is described in the Korean [pitching](/k
 - Pick the BP pitch (four-seam about 113 km/h, or eephus) and arm slot before the derby.
 - CPU skill follows the level you picked.
 
-| Round | Swings | Who advances |
-| --- | --- | --- |
-| Round 1 | 20 | Top 4 in homers reach the semis |
-| Semifinals | 15 | 1 vs 4, 2 vs 3 |
-| Final | 15 | Semifinal winners |
+| Round      | Swings | Who advances                    |
+| ---------- | ------ | ------------------------------- |
+| Round 1    | 20     | Top 4 in homers reach the semis |
+| Semifinals | 15     | 1 vs 4, 2 vs 3                  |
+| Final      | 15     | Semifinal winners               |
 
-- Only swings count. Anything but a homer uses a swing.
+- Only swings count. Every swing uses one, homers included. Takes are free.
 - If your last swing of a round is a homer, keep swinging until you miss.
 - The lower seed hits first. A CPU hitting second stops as soon as it passes.
 - CPU scores show only after your round, so you always use all your swings.
-- Ties: in Round 1, the longest homer wins. In the semis and final, 3-swing swing-offs until someone wins.
-- Derby hitters swing all out, so the ball flies harder and higher than in a game. Slow pitches give more timing room.
+- Ties: in Round 1, the longest homer wins, then drawing lots. In the semis and final, 3-swing swing-offs until someone wins.
+- Derby hitters swing all out, so the ball flies harder and higher than in a game. Slow pitches give more timing room, but never more than 1.4×.
 
 ## Home Run Derby 1v1
 
@@ -227,21 +233,21 @@ How pitching and batting are calculated is described in the Korean [pitching](/k
 - Hold: stash the current block and swap it in later, once per block.
 - The next 3 blocks show on the right.
 
-| Lines at once | Points |
-| --- | --- |
-| 1 | 100 × level |
-| 2 | 300 × level |
-| 3 | 500 × level |
-| 4 | 800 × level |
+| Lines at once | Points      |
+| ------------- | ----------- |
+| 1             | 100 × level |
+| 2             | 300 × level |
+| 3             | 500 × level |
+| 4             | 800 × level |
 
 Combos add a bonus. Dropping blocks gives 1–2 points per cell.
 
-| Action | Keyboard | Phone |
-| --- | --- | --- |
-| Move | ← → | Swipe left/right |
-| Rotate | ↑ · X | Tap |
-| Rotate back | Z | |
-| Soft drop | ↓ | Drag down slowly |
-| Hard drop | Space | Flick down |
-| Hold | C · Shift | Flick up |
-| Pause | P · Esc | |
+| Action      | Keyboard  | Phone            |
+| ----------- | --------- | ---------------- |
+| Move        | ← →       | Swipe left/right |
+| Rotate      | ↑ · X     | Tap              |
+| Rotate back | Z         |                  |
+| Soft drop   | ↓         | Drag down slowly |
+| Hard drop   | Space     | Flick down       |
+| Hold        | C · Shift | Flick up         |
+| Pause       | P · Esc   |                  |
