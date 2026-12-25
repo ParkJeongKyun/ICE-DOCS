@@ -119,9 +119,13 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 - **Split E01**: open E01, E02… one after another and they join into one image. If some parts are missing, click **Add Remaining Files** in the Explorer and select them.
 - Remove an image with the `X` on its row.
 
+**Layout**
+
+Opening an image shows its files in the center. The menu above the list switches between **Files**, **Search**, **Content**, **Timeline**, **Artifacts** (Recycle Bin, shortcuts, programs run, jump lists, registry) and **YARA**. The buttons at the right end of the tab bar choose **List** (only the list), **Split** (list above, hex viewer below) or **Hex**. An image starts as a list, and files opened from it start split so you can step through them.
+
 **Browsing**
 
-- Click a folder or partition to see its contents in the **File List** above the tabs. Sort by size, modified/created/accessed time or MFT number by clicking a column header.
+- Click a folder or partition to see its contents in the **File List**. Sort by size, modified/created/accessed time or MFT number by clicking a column header.
 - Click a file (double-click or Enter in the File List) to open it in a new tab with the hex viewer, EXIF, PE analysis, search and hashes. The download button saves the file.
 - A tab opened from an image shows its path, `image › partition › folder › file`, above the hex viewer. Click it to jump to that place in the Explorer.
 - **File Info** shows the path in the image, the created/accessed times and the MFT number. For NTFS it also shows when the MFT record last changed and the four times stored in `$FILE_NAME`. If the created time is earlier than the one in `$FILE_NAME`, a **Time Check** note appears: the time may have been changed, but this is normal for most Windows and program files, and extracting or copying can cause it too. For an E01 image tab, it shows the case number, examiner, acquisition time and the MD5 recorded at acquisition.
