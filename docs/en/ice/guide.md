@@ -45,7 +45,7 @@ Your files are never uploaded. They are analyzed only inside your browser.
 | --- | --- |
 | Left **Info** | File info, thumbnail, map, EXIF, PE and other analysis results |
 | Center **Hex Viewer** | File contents (offset, hex bytes, decoded text) |
-| Right **Tools** | Four tabs: **Search** (with the Data Inspector), **Hash** (with the Data Converter), **YARA** and **Notes** (with bookmarks) |
+| Right **Tools** | Three tabs: **Search** (with YARA rules and the Data Inspector), **Convert** (hashes and the Data Converter) and **Notes** (with bookmarks) |
 | Bottom status bar | Selection length, offset, range, encoding, case notes |
 
 What to check in **File Info**
@@ -118,7 +118,7 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 
 - Open a disk image and it is added to the **Explorer** on the left automatically.
 - If you turn this off in [Settings](#11-settings), use the **Add to Explorer** button above the hex viewer. Disk images found inside another image are added with the same button.
-- **Split E01**: open E01, E02… one after another and they join into one image. If some parts are missing, click **Add Remaining Files** in the Explorer and select them.
+- **Split E01**: select E01, E02… together in **Open File**, or drop them at once, and they open as one image. Opening them one after another also works. If some parts are missing, click **Add Remaining Files** in the Explorer and select them.
 - Remove an image with the `X` on its row.
 
 **Layout**
@@ -212,7 +212,7 @@ Shows the bytes at the selected position interpreted in many formats.
 
 ICE runs the official [YARA-X](https://github.com/VirusTotal/yara-x) engine (1.25.0) in your browser. Rules and files are never sent anywhere.
 
-- **YARA** tab on the right: open one or more `.yar` files, then click **Scan this file**. Each match shows the rule, its description and where it matched. Click an offset to go there.
+- **YARA Rules** in the **Search** tab on the right: open one or more `.yar` files, or click **Write a rule**, edit the example and click **Apply**. Then click **Scan this file**. Typed rules are gone when you close the page, so use **Save to file** to keep them. Each match shows the rule, its description and where it matched. Click an offset to go there.
 - **YARA** in the Explorer's search panel scans the files inside a disk image. Choose them with a name or path such as `*.exe`, or leave it empty for all files, including deleted ones. The CSV also lists files that could not be scanned, with the reason.
 - A match means the rule's conditions are met. It is not proof of malware, and no match does not mean a file is safe.
 - Many rules are slow: about 31 MB per second with 50 rules and 1.3 MB per second with 5,000 on real Windows files. Files over 256 MB are not scanned.
