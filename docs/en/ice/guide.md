@@ -224,7 +224,7 @@ ICE runs the official [YARA-X](https://github.com/VirusTotal/yara-x) engine (1.2
 
 - Drag the title bar to move it and the edges to resize it. Your browser remembers the place. On phones it sticks to the top of the screen.
 - **Insert Time** adds the current time from your computer's clock. **Insert Location** adds the open file's name (or its path in the disk image) and the selected bytes.
-- **Save (JSON)** or Ctrl/⌘+S saves notes and bookmarks to a file. A yellow dot means something is not saved yet. If notes are already there when you load a file, the loaded notes are added below them.
+- **Save (JSON)** or Ctrl/⌘+S saves notes and bookmarks to a file. **Kept in browser** means it is in this browser but not in a file yet. A yellow dot means it is not saved anywhere. If notes are already there when you load a file, the loaded notes are added below them.
 - The notes go at the top of the HTML report (not in the CSV). Esc closes the window without losing your text.
 
 **Bookmarks**: the **Notes** tab on the right collects files and byte ranges.
@@ -232,7 +232,7 @@ ICE runs the official [YARA-X](https://github.com/VirusTotal/yara-x) engine (1.2
 
 - **Bookmark File** adds the open file, and **Bookmark Selection** adds the bytes selected in the hex viewer. MD5 and SHA-256 are calculated right away (for files over 256 MB, click **Calculate Hashes**).
 - **Report (HTML)** can be printed or saved as PDF. It includes the disk image details, integrity check result, and each item's location, times, MFT number, status, hashes and notes. **Table (CSV)** exports the same list for spreadsheets.
-- Notes and bookmarks are not kept in the browser, so that case details do not stay on the device. If the browser or computer shuts down suddenly, unsaved ones cannot be recovered. Use **Save (JSON)** and **Load** to continue later.
+- Notes and bookmarks are kept in this browser and never sent anywhere. The files you open are not. If you come back after a crash, a notice at the top lets you **Continue** or **Delete** the earlier work. You can edit notes and export reports before reopening the file; to jump to a bookmark, open the same file or disk image. On shared computers, turn off **Keep notes and bookmarks in this browser** in Settings; this also deletes what was kept. Clearing browser data removes them too, so use **Save (JSON)** for anything you want to keep.
 
 ## 11. Settings
 
@@ -246,6 +246,7 @@ Click the gear icon in the top menu. Settings are saved in your browser and kept
 | Notifications | Turn off messages such as "analysis complete" (errors are always shown) |
 | Analysis Engines (WASM) | Turn all analysis, image analysis (EXIF, text chunks, automatic maps) and PE analysis on or off. The trash icon deletes an engine's cache and downloads it again |
 | Add disk images automatically | Add disk images to the Explorer as soon as you open them (on by default) |
+| Keep notes and bookmarks | Keep them in this browser so you can continue after a crash (on by default). Turning it off deletes what was kept |
 | UI | Bytes per line, number base for offsets, encoding, date format, time zone (local or UTC) |
 | Panels | Hide the left/right panels or individual sections |
 
