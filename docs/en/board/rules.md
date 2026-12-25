@@ -216,7 +216,7 @@ How pitching and batting are calculated is described in the Korean [pitching](/k
 ## Home Run Derby 1v1
 
 - Home Run Derby against a friend online.
-- Pick Home Run Derby on the home screen and **Create online room**. Your friend uses **Join room**.
+- Pick Home Run Derby on the home screen and **Create room**. Your friend uses **Join room**.
 - You both hit the same pitches in the same order, at the same time, each on your own screen.
 - The BP pitcher is the one the first player picked in Home Run Derby.
 - You see the other player's homer count live.

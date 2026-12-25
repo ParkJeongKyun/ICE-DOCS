@@ -31,8 +31,9 @@ No install, no sign-up. Play the computer, share one screen, or send a friend a 
 
 ## How to play
 
+- **Home**: every game is in one grid. Tap a game to open its screen: a real board snapshot with a one-line summary, then online room on top, then one-screen and vs-computer below a divider. ← or your browser's back button returns to the grid.
 - **Vs computer**: pick a level (Easy, Normal, Hard) and your side. Undo takes back your move and the computer's reply.
-- **Two players, one screen**: take turns on one device. Not for One Card, Battleship or Baseball, which hide cards, ships or pitches; the button doesn't show for them.
+- **Two players, one device**: take turns on one device. Not for One Card, Battleship or Baseball, which hide cards, ships or pitches; the button doesn't show for them.
 - **Online**: create a room and send the code, link or QR. See [Online play](#online-play).
 - **Controls**: hover to preview and click to place. On a phone, tap once to preview and again to place. Keyboard: arrows + Enter.
 - **View**: board games can be shown tilted (3D) or flat. Switch with the icon at the top.
@@ -56,7 +57,7 @@ Full rules: [Game rules](./board/rules#baseball).
 
 ## Online play
 
-1. Pick a game and **Create online room**. You get a 6-character room code.
+1. Pick a game and **Create room**. You get a 6-character room code.
 2. **Share** the link, or show the **QR code**.
 3. Your friend opens the link, scans the QR, or taps **Join room** and types the code.
 
@@ -71,7 +72,7 @@ Full rules: [Game rules](./board/rules#baseball).
 
 - Both players must use the same type. Links carry it (`#room=` for P2P, `#relay=` for Via server), so opening a link sets it for you.
 - The room always starts on P2P. If it won't connect, tap **Can't connect? Connect via server** at the bottom. Your friend has to switch too.
-- **Same Wi-Fi mode** (P2P only): if you're on the same Wi-Fi and it won't connect, one of you taps **Turn on same Wi-Fi mode**. It asks for microphone permission so the browser shares the local address. Nothing is heard or recorded.
+- If P2P fails, takes over 10 seconds, or the host waits over 45 seconds, a **Switch to Via server** button appears. The room screen also shows how long you've been waiting.
 - Still stuck? Have one player switch to mobile data.
 
 **During a game**:
