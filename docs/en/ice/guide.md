@@ -45,7 +45,7 @@ Your files are never uploaded. They are analyzed only inside your browser.
 | --- | --- |
 | Left **Info** | File info, thumbnail, map, EXIF, PE and other analysis results |
 | Center **Hex Viewer** | File contents (offset, hex bytes, decoded text) |
-| Right **Tools** | Search, Calculate Hash, Data Converter, Data Inspector, Notes & Bookmarks |
+| Right **Tools** | Four tabs: **Search** (with the Data Inspector), **Hash** (with the Data Converter), **YARA** and **Notes** (with bookmarks) |
 | Bottom status bar | Selection length, offset, range, encoding, case notes |
 
 What to check in **File Info**
@@ -210,7 +210,7 @@ Shows the bytes at the selected position interpreted in many formats.
 
 ICE runs the official [YARA-X](https://github.com/VirusTotal/yara-x) engine (1.25.0) in your browser. Rules and files are never sent anywhere.
 
-- **YARA Rules** in the right panel: open one or more `.yar` files, then click **Scan this file**. Each match shows the rule, its description and where it matched. Click an offset to go there.
+- **YARA** tab on the right: open one or more `.yar` files, then click **Scan this file**. Each match shows the rule, its description and where it matched. Click an offset to go there.
 - **YARA** in the Explorer's search panel scans the files inside a disk image. Choose them with a name or path such as `*.exe`, or leave it empty for all files, including deleted ones. The CSV also lists files that could not be scanned, with the reason.
 - A match means the rule's conditions are met. It is not proof of malware, and no match does not mean a file is safe.
 - Many rules are slow: about 31 MB per second with 50 rules and 1.3 MB per second with 5,000 on real Windows files. Files over 256 MB are not scanned.
@@ -225,7 +225,7 @@ ICE runs the official [YARA-X](https://github.com/VirusTotal/yara-x) engine (1.2
 - **Save (JSON)** or Ctrl/⌘+S saves notes and bookmarks to a file. A yellow dot means something is not saved yet. If notes are already there when you load a file, the loaded notes are added below them.
 - The notes go at the top of the HTML report (not in the CSV). Esc closes the window without losing your text.
 
-**Bookmarks**: **Notes & Bookmarks**, at the bottom of the right panel, collects files and byte ranges.
+**Bookmarks**: the **Notes** tab on the right collects files and byte ranges.
 
 
 - **Bookmark File** adds the open file, and **Bookmark Selection** adds the bytes selected in the hex viewer. MD5 and SHA-256 are calculated right away (for files over 256 MB, click **Calculate Hashes**).
