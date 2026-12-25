@@ -31,7 +31,7 @@ No install, no sign-up. Play the computer, share one screen, or send a friend a 
 
 ## How to play
 
-- **Home**: every game is in one grid. Tap a game to open its screen: a real board snapshot with a one-line summary, then online room on top, then one-screen and vs-computer below a divider. ← or your browser's back button returns to the grid.
+- **Home**: every game is in one grid. Tap a game to open its screen: an animated clip of real play, then online room on top, then one-screen and vs-computer below a divider. ← or your browser's back button returns to the grid.
 - **Vs computer**: pick a level (Easy, Normal, Hard) and your side. Undo takes back your move and the computer's reply.
 - **Two players, one device**: take turns on one device. Not for One Card, Battleship or Baseball, which hide cards, ships or pitches; the button doesn't show for them.
 - **Online**: create a room and send the code, link or QR. See [Online play](#online-play).

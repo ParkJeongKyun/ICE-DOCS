@@ -129,7 +129,7 @@ Your player:
 Pitching:
 
 - Pick a pitch and a spot, then press Pitch. Four corners open and close around the aim dot. Press again as they close on the dot.
-- The closer to the dot, the faster and more accurate. Only a press while the corners touch the dot (sky blue) goes exactly where you aimed. The four-seam tops out at 154 km/h.
+- The closer to the dot, the faster and more accurate. Only a press while the corners touch the dot (sky blue) goes exactly where you aimed. The four-seam sits around 150 km/h; a perfect press sometimes gives a max-effort pitch up to 160 km/h.
 - A badly timed release sometimes hangs over the middle of the zone.
 - A knuckleball always misses by a cell or two, even when you time it well.
 - No pitch within 2 minutes is a ball (pitch clock).
