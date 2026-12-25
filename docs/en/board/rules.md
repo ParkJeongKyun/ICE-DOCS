@@ -129,7 +129,7 @@ Your player:
 Pitching:
 
 - Pick a pitch and a spot, then press Pitch. Four corners open and close around the aim dot. Press again as they close on the dot.
-- The closer to the dot, the faster and more accurate. Only a press while the corners touch the dot (sky blue) goes exactly where you aimed. The four-seam sits around 150 km/h; a perfect press sometimes gives a max-effort pitch up to 160 km/h.
+- The closer to the dot, the faster and more accurate. Only a press while the corners touch the dot (sky blue) goes exactly where you aimed. The four-seam sits around 153 km/h (the MLB average); turn on **Max** (4 key) and a perfectly timed pitch reaches 161 km/h (100 mph), at the cost of control. Press Esc (or Cancel on phones) to stop a pitch mid-windup.
 - A badly timed release sometimes hangs over the middle of the zone.
 - A knuckleball always misses by a cell or two, even when you time it well.
 - No pitch within 2 minutes is a ball (pitch clock).

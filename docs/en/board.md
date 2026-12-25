@@ -46,7 +46,7 @@ No install, no sign-up. Play the computer, share one screen, or send a friend a 
 - One inning of pitcher vs batter. Fielding and base running happen on their own.
 - Before each game, pick your throwing hand, batting hand, arm slot and pitches.
 - There are 24 pitches in five groups: Fastballs, Sliders, Curveballs, Changeups & splitters, and Specialty. Everyone has the four-seam; pick 2 more.
-- **Pitching**: pick a pitch and a spot, then press Pitch and press again as the corners close on the aim dot. The closer, the faster and more accurate. Breaks match real measured pitches, and a thin sky-blue line traces each pitch (Settings › Baseball › Pitch tracer).
+- **Pitching**: pick a pitch and a spot, then press Pitch and press again as the corners close on the aim dot. The closer, the faster and more accurate. Turn on **Max** (4) and a perfectly timed pitch reaches 100 mph, with worse control. Esc cancels a pitch. Breaks match real measured pitches, and a thin sky-blue line traces each pitch (Settings › Baseball › Pitch tracer).
 - **Batting**: move the bat to where the ball will cross, then swing as it arrives. The yellow bar is 4 columns wide and centered on your finger or mouse. Left click (Z) hits to the left, right click (X) to the right. Hold B to bunt. On phones, use the on-screen buttons.
 - Outs and hits depend on where the ball goes: at a fielder is an out, between fielders is a hit.
 - You hear the bat on contact and the catcher's mitt when the ball is caught.
