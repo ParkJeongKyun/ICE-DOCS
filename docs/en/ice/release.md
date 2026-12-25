@@ -13,12 +13,8 @@ Features in preparation.
 
 I will ship them as quickly and reliably as I can.
 
-- **Analysis Session Management**
-  - Save, export and import analysis results
 - **Custom User Settings**
   - Detailed workspace settings per user
-- **Search Improvements**
-  - Faster, more precise search logic
 - **More Analysis Formats**
   - More file types such as ELF and APK, after images and executables (PE)
 - **Data Editor**

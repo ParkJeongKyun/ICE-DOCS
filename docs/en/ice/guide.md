@@ -8,7 +8,7 @@ ICE is a hex viewer and file analysis tool that runs in your browser with nothin
 Your files are never uploaded. They are analyzed only inside your browser.
 
 - Website: https://www.ice-forensic.com
-- Screenshots in this guide are from v2026.11.18 (the disk image explorer and Settings from v2026.12.01).
+- Screenshots in this guide are from December 2026.
 
 ## Contents
 
@@ -34,8 +34,8 @@ Your files are never uploaded. They are analyzed only inside your browser.
 ![Start screen](/images/en/home.png)
 
 - Click **Open** in the top menu, or drag a file onto the page. Analysis starts right away.
-- Open several files to view them side by side in tabs.
-- Any file can be opened. Images and Windows executables (PE) also get extra analysis results.
+- Open several files at once (up to 20). Each gets its own tab.
+- Any file can be opened. Images, Windows executables (PE) and disk images also get extra analysis.
 
 ## 2. Screen Layout
 
@@ -53,12 +53,12 @@ What to check in **File Info**
 - **MIME Type**: the real format detected from the file content (signature), not from the extension.
 - **Appropriate Extension**: the extension that matches the content. If it differs from the file name, the extension may have been faked.
 - **Used Analysis Engines**: which analysis engines were used for this file.
-- **Analysis**: what the analysis found (Done, Nothing found, Not an analyzed type, Turned off in settings, and so on). A notice appears only when a slow analysis finds something.
+- **Analysis**: what the analysis found (Done, Nothing found, Not an analyzed type, Turned off in settings, and so on). "Could not be parsed" means there is data but it is damaged, not that there is none. A notice appears only when a slow analysis finds something.
 
 ## 3. Hex Viewer
 
 - Click a byte to select it, or drag to select a range.
-- Right-click to copy the offset, a hex string or ASCII text.
+- Right-click to copy the offset, a hex string or ASCII text. Up to 256 KB is copied at once, and ICE tells you if only the first part was copied.
 - Type a position in the offset box at the top right and press Enter to jump there. Click the `0x` on its left to switch between hexadecimal, decimal, octal and binary.
 - Only the visible rows are drawn, so even multi-GB files scroll without lag.
 
@@ -68,13 +68,14 @@ When you open a photo, you see its thumbnail, a map of where it was taken and it
 
 - **Map**: if the photo has GPS coordinates, click **Show Map** to see the location and address.
   - Only then are the coordinates (nothing else) sent to OpenStreetMap to draw the map and look up the address. To show maps without clicking, turn on **Show maps automatically** in [Settings](#11-settings).
-  - ICE also tells you when the location was deliberately wiped (0, 0).
+  - If the coordinates are filled with zeros (0, 0), ICE says so instead of showing a map. A device or app may have cleared the location, or it was never recorded.
+  - If the GPS values are empty or invalid, ICE says the location is unknown. If north/south or east/west is missing, it assumes north and east and tells you.
 - **Exif Info / IFD Info**: byte order, EXIF start and end offsets, and the IFD structure.
 
 <img src="/images/en/exif-tags.png" alt="EXIF tags" width="500">
 
-- **Exif Tags**: every tag, such as make, model, date taken, exposure and GPS.
-  - `>` next to a tag name: jumps the hex viewer to where that tag entry is in the file.
+- **Exif Tags**: every tag, such as make, model, date taken, exposure and GPS. Tags ICE does not know are listed as `Unknown_0x…`. EXIF is read from JPEG, HEIC, TIFF, PNG, WebP and AVIF.
+  - `>` next to a tag name: jumps the hex viewer to the value field of that tag entry (8 bytes after the entry starts).
   - `>` or `»` to the right of a value: jumps to where the value is actually stored (`»` means the value is stored separately elsewhere).
 - Items with `>` next to the name (such as Exif Start Offset) also jump to that position.
 
@@ -90,7 +91,7 @@ When you open a photo, you see its thumbnail, a map of where it was taken and it
 
 Executables you open directly show their analysis above the hex viewer. **Analysis**, **Split** and **Hex** at the right end of the tab bar choose what to show; with **Hex**, the analysis moves to the left panel. For files opened from a disk image, the analysis is in the left panel so the file list stays in view. Click **This file** above the list to see it in the center.
 
-<img src="/images/en/pe.png" alt="PE analysis" width="500">
+![PE analysis](/images/en/pe.png)
 
 ICE analyzes the structure of Windows executables (EXE, DLL, SYS).
 
@@ -118,7 +119,9 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 
 - Open a disk image and it is added to the **Explorer** on the left automatically.
 - If you turn this off in [Settings](#11-settings), use the **Add to Explorer** button above the hex viewer. Disk images found inside another image are added with the same button.
-- **Split E01**: select E01, E02… together in **Open File**, or drop them at once, and they open as one image. Opening them one after another also works. If some parts are missing, click **Add Remaining Files** in the Explorer and select them.
+- While the Explorer is open, other files you opened, such as photos, are listed below the images. Click one to go to its tab, or click its `X` to close it.
+- The `X` on an image asks first, then removes it from the Explorer and also closes its tab and the tabs of files opened from it. The `X` on a tab closes only that tab.
+- **Split E01**: select E01, E02… together in **Open**, or drop them at once, and they open as one image. Opening them one after another also works. If some parts are missing, click **Add Remaining Files** in the Explorer and select them.
 - Remove an image with the `X` on its row.
 
 **Layout**
@@ -131,10 +134,10 @@ Opening an image shows its files in the center. The menu above the list switches
 - Click a file (double-click or Enter in the File List) to open it in a new tab with the hex viewer, EXIF, PE analysis, search and hashes. The download button saves the file.
 - A tab opened from an image shows its path, `image › partition › folder › file`, above the hex viewer. Click it to jump to that place in the Explorer.
 - **File Info** shows the path in the image, the created/accessed times and the MFT number. For NTFS it also shows when the MFT record last changed and the four times stored in `$FILE_NAME`. If the created time is earlier than the one in `$FILE_NAME`, a **Time Check** note appears: the time may have been changed, but this is normal for most Windows and program files, and extracting or copying can cause it too. For an E01 image tab, it shows the case number, examiner, acquisition time and the MD5 recorded at acquisition.
-- **Integrity Check** (E01): click **Recalculate and Compare** in File Info to hash the whole disk again and compare it with the MD5/SHA1 recorded at acquisition. It compares against the hash stored in the E01 itself, so also check it against the hash in your acquisition report.
+- **Integrity Check** (E01): click **Recalculate and Compare** in File Info to hash the whole disk again and compare it with the MD5/SHA1 recorded at acquisition. It compares against the hash stored in the E01 itself, so also check it against the hash in your acquisition report. If the image is damaged, the result says that the damaged parts were counted as zeros. If the original disk had sectors that could not be read, ICE shows how many.
 - The search box above the Explorer finds names in folders that have already been loaded.
 - **Search Whole Image · Timeline** (the magnifier button above the Explorer) reads every folder once, then searches the whole image. Type part of a name, a pattern such as `*.docx`, or a path such as `/Users/kim/`, and filter by files, folders, deleted or encrypted items.
-- **Content** in the same panel searches what is written on the disk, including deleted and empty space (for E01, the decompressed disk). Each result shows which file it belongs to, or that it is in free space, in the space left after a file, in the file record (MFT) or outside partitions. If damage or an unread folder keeps ICE from confirming the file, it says so. Click a row to see the bytes around it, or double-click to open the file at that place. Files compressed by NTFS and fragmented files are read separately so nothing is missed. Encrypted content and content compressed by the file itself (ZIP, docx) cannot be found. A 15 GB E01 took about 3 minutes.
+- **Content** in the same panel searches what is written on the disk, including deleted and empty space (for E01, the decompressed disk). Each result shows which file it belongs to, or that it is in free space, in the space left after a file, in the file record (MFT) or outside partitions. If damage or an unread folder keeps ICE from confirming the file, it says so. Click a row to see the bytes around it, or double-click to open the file at that place. Files compressed by NTFS and fragmented files are read separately, to find matches that a straight read of the disk would miss. If something could not be read, a yellow note says so. Encrypted content and content compressed by the file itself (ZIP, docx) cannot be found. A 15 GB E01 took about 3 minutes.
 - Choose **Extension mismatch** as the kind to find files whose content is a different format than their name says, such as a photo renamed to `.txt`. ICE reads the start of every file, so this takes about a minute for 100,000 files. A mismatch is a lead, not proof: some programs and websites create such files. Files without an extension, or with a generic one such as `.dat` or `.tmp`, are not compared.
 - **Timeline** in the same panel lists every file time in order. Narrow it with **From** and **To**, click **Time** to reverse it, and turn on **$FILE_NAME times too** to include those (marked `$FN`). Times without a time zone (FAT) are ordered as if in the displayed time zone. Files without a time and alternate data streams are not listed; the panel shows how many.
 - **Save as CSV** saves all results. If some folders or partitions could not be read (damaged, encrypted or unsupported), or the image has more than 2 million items, a yellow note appears and the file name ends in `-incomplete`: a file missing from the results may still be in the image.
@@ -170,7 +173,7 @@ ICE is not certified by any authority, and these tests were run by its own devel
 - **Published answers**: on the NIST Hacking Case, the image MD5 and the number of deleted files matched. The DFTT images 1, 6, 7, 9 and 10 (partitions, deleted file recovery, hidden files, two filesystems in one place) matched.
 - **Other tools**: about 290,000 files and folders on Windows XP, 7 and 10 images were compared with ICE's previous engine, which had been checked against The Sleuth Kit and the raw disk bytes. Every live entry had the same name, size and times. The contents of about 11,000 files in the Hacking Case matched the original The Sleuth Kit program.
 - **Not yet checked on real data**: a disk image containing CompactOS files, a full Windows 11 image with the new engine, Windows 11 newer than 22H2, NTFS clusters over 64 KB.
-- **Known limits**: ICE does not interpret Windows records such as the registry, shortcuts and Prefetch; export those files and use a dedicated tool. It does not look for deleted partitions or for files from before a format on NTFS. When a file is deleted from FAT, its fragment positions are lost, so ICE reads it as one contiguous run and marks it **position assumed**. If it was fragmented, the content is wrong. If another deleted NTFS file used the same space, the file is marked **content uncertain**. Files kept only online (such as OneDrive) are marked **no content** and cannot be opened. A time of exactly 1970-01-01 00:00:00 UTC looks blank. All times assume the computer's clock was right.
+- **Known limits**: ICE does not interpret Windows records such as the registry, shortcuts and Prefetch; export those files and use a dedicated tool. It does not look for deleted partitions or for files from before a format on NTFS. When a file is deleted from FAT, its fragment positions are lost, so ICE reads it as one contiguous run and marks files larger than one cluster **position assumed**. If it was fragmented, the content is wrong. If another deleted file used the same space, the file is marked **content uncertain**. On FAT and exFAT, only files in the same folder are compared. Files kept only online (such as OneDrive) are marked **no content** and cannot be opened. A time of exactly 1970-01-01 00:00:00 UTC looks blank. All times assume the computer's clock was right.
 - A yellow note under an image or partition means its partition table is damaged, the image is cut off, or traces of another filesystem share the same place. Read it before relying on the files shown.
 
 The test code is in [tests/accuracy](https://github.com/ParkJeongKyun/ICE/tree/main/tests/accuracy).
@@ -202,7 +205,7 @@ Shows the bytes at the selected position interpreted in many formats.
 
 <img src="/images/en/tools.png" alt="Calculate Hash and Data Converter" width="500">
 
-- **Calculate Hash**: click SHA256, SHA512, MD5 or SHA1 to hash the whole file. Use the button next to the result to copy it.
+- **Calculate Hash**: click SHA256, SHA512, MD5 or SHA1 to hash the whole file. Click it again while it is running to cancel. Use the button next to the result to copy it.
 - **Data Converter**: encode or decode Base64 and hex. **Swap** exchanges the input and output.
 
 ### YARA Rules
@@ -227,7 +230,7 @@ ICE runs the official [YARA-X](https://github.com/VirusTotal/yara-x) engine (1.2
 **Bookmarks**: the **Notes** tab on the right collects files and byte ranges.
 
 
-- **Bookmark File** adds the open file, and **Bookmark Selection** adds the bytes selected in the hex viewer. MD5 and SHA-256 are calculated right away (for files over 256 MB, click **Calculate Hashes**).
+- **Bookmark File** adds the open file, and **Bookmark Selection** adds the bytes selected in the hex viewer. MD5 and SHA-256 are calculated right away (for files over 256 MB, click **Calculate Hashes**). If the content differs from when you bookmarked it, ICE warns you and marks the bookmark and the report.
 - **Report (HTML)** can be printed or saved as PDF. It includes the disk image details, integrity check result, and each item's location, times, MFT number, status, hashes and notes. **Table (CSV)** exports the same list for spreadsheets.
 - Notes and bookmarks are kept in this browser and never sent anywhere. The files you open are not. If you come back after a crash, a notice at the top lets you **Continue** or **Delete** the earlier work. Continuing switches to that work and keeps what you had open in the list, so cases are never mixed. You can edit notes and export reports before reopening the file; to jump to a bookmark, open the same file or disk image. On shared computers, turn off **Keep notes and bookmarks in this browser** in Settings; this also deletes what was kept. Clearing browser data removes them too, so use **Save (JSON)** for anything you want to keep.
 
@@ -240,7 +243,7 @@ Click the gear icon in the top menu. Settings are saved in your browser and kept
 | Item | Description |
 | --- | --- |
 | Language, Theme | 한국어/English; Light, Dark or System |
-| Notifications | Turn off messages such as "analysis complete" (errors are always shown) |
+| Notifications | Turn off messages such as "analysis complete" (errors and warnings are always shown) |
 | Analysis Engines (WASM) | Turn all analysis, image analysis (EXIF, text chunks, automatic maps) and PE analysis on or off. The trash icon deletes an engine's cache and downloads it again |
 | Add disk images automatically | Add disk images to the Explorer as soon as you open them (on by default) |
 | Keep notes and bookmarks | Keep them in this browser so you can continue after a crash (on by default). Turning it off deletes what was kept |
