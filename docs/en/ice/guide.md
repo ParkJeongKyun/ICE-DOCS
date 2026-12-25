@@ -233,7 +233,7 @@ ICE runs the official [YARA-X](https://github.com/VirusTotal/yara-x) engine (1.2
 
 - **Bookmark File** adds the open file, and **Bookmark Selection** adds the bytes selected in the hex viewer. MD5 and SHA-256 are calculated right away (for files over 256 MB, click **Calculate Hashes**).
 - **Report (HTML)** can be printed or saved as PDF. It includes the disk image details, integrity check result, and each item's location, times, MFT number, status, hashes and notes. **Table (CSV)** exports the same list for spreadsheets.
-- Notes and bookmarks are kept in this browser and never sent anywhere. The files you open are not. If you come back after a crash, a notice at the top lets you **Continue** or **Delete** the earlier work. You can edit notes and export reports before reopening the file; to jump to a bookmark, open the same file or disk image. On shared computers, turn off **Keep notes and bookmarks in this browser** in Settings; this also deletes what was kept. Clearing browser data removes them too, so use **Save (JSON)** for anything you want to keep.
+- Notes and bookmarks are kept in this browser and never sent anywhere. The files you open are not. If you come back after a crash, a notice at the top lets you **Continue** or **Delete** the earlier work. Continuing switches to that work and keeps what you had open in the list, so cases are never mixed. You can edit notes and export reports before reopening the file; to jump to a bookmark, open the same file or disk image. On shared computers, turn off **Keep notes and bookmarks in this browser** in Settings; this also deletes what was kept. Clearing browser data removes them too, so use **Save (JSON)** for anything you want to keep.
 
 ## 11. Settings
 

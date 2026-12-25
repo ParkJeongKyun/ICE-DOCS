@@ -40,6 +40,7 @@ ICE는 공인된 기관의 인증을 받은 도구가 아니에요. 아래 시�
 | 레지스트리 파일 118개 (Windows 11 포함)의 키 242만 개, 값 494만 개 | libregf, python-registry | 원본 바이트까지 확인한 결과 ICE가 틀린 것 없음 |
 | E01 이미지 14개(가장 큰 것은 21.5GB)의 전체 해시 | 이미지에 적힌 MD5, ewfverify | 13개는 적힌 값과 같음. 1개는 원래 값이 맞지 않는 이미지이고 ewfverify와 같은 값이 나옴 |
 | Windows XP 이미지(15GB) 전체의 내용에서 `userinit.exe` 찾기 | 압축을 푼 디스크를 따로 훑은 결과, The Sleuth Kit | 디스크의 176곳이 모두 같음. 압축되거나 조각난 파일에서 더 찾은 67곳도 꺼낸 파일의 내용과 모두 같음 |
+| 화면의 찾기 결과를 저장한 CSV: Windows XP 2개, Windows 7의 파일·폴더 13만여 개의 시각 8가지 | 디스크의 원본 바이트를 따로 해석한 결과 | 모두 같음. 하드 링크 4만여 개도 이름마다의 시각까지 같음 |
 | 디스크의 자리 2,000곳(Windows XP, 7)이 쓰는 곳인지 빈 곳인지 | The Sleuth Kit | 모두 같음 |
 | 야라 규칙 14개로 Windows 7의 파일 696개 검사 | 공식 YARA-X 프로그램 1.25.0 | 일치 3,855건과 그 위치 43만여 곳이 모두 같음 |
 | [NIST 정보 유출 사건](https://cfreds-archive.nist.gov/data_leakage_case/data-leakage-case.html)의 포맷된 USB(FAT32)에서 찾은 파일 41개 | The Sleuth Kit | 파일은 모두 같음. 지금과 같은 단위로 저장된 18개는 내용(MD5)도 같음. 예전 단위(16KB)로 저장된 그림 23개는 The Sleuth Kit가 지금 단위로 읽어 내용이 다르고, ICE가 꺼낸 것은 모두 온전한 그림으로 열림 |
