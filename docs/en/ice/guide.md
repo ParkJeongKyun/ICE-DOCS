@@ -34,7 +34,7 @@ Your files are never uploaded. They are analyzed only inside your browser.
 ![Start screen](/images/en/home.png)
 
 - Click **Open** in the top menu, or drag a file onto the page. Analysis starts right away.
-- Open several files at once (up to 20). Each gets its own tab.
+- Open several files at once (up to 20). Each gets its own tab. Right-click a tab (or click `⋯` at the end of the tabs) for **Close Others**, **Close to the Right** and **Close All**; closed files stay in the Explorer.
 - Any file can be opened. Images, Windows executables (PE) and disk images also get extra analysis.
 
 ## 2. Screen Layout
@@ -59,7 +59,7 @@ What to check in **File Info**
 
 - Click a byte to select it, or drag to select a range.
 - Right-click to copy the offset, a hex string or ASCII text. Up to 256 KB is copied at once, and ICE tells you if only the first part was copied.
-- Type a position in the offset box at the top right and press Enter to jump there. Click the `0x` on its left to switch between hexadecimal, decimal, octal and binary.
+- Type a position in the offset box at the top right and press Enter to jump there. Click the `0x` on its left to switch between hexadecimal, decimal, octal and binary; a number you already typed is converted, so it still points to the same place. The column numbers above the bytes use the same base (hexadecimal when binary is chosen).
 - Only the visible rows are drawn, so even multi-GB files scroll without lag.
 
 ## 4. Image Analysis (EXIF, Map)
@@ -120,7 +120,7 @@ The image is never uploaded. Only the parts you open are read, inside your brows
 - Open a disk image and it is added to the **Explorer** on the left automatically.
 - If you turn this off in [Settings](#11-settings), use the **Browse Files Inside** button above the hex viewer. Disk images found inside another image are opened with the same button.
 - Other files you open, such as photos, are listed below the images. If you close every tab, the folders of an image left in the Explorer stay on screen. Click one to go to its tab, or click its `X` to remove it.
-- The `X` on an image asks first, then removes it from the Explorer and also closes its tab and the tabs of files opened from it. The `X` on a tab closes only that tab: the file stays in the Explorer, and clicking it there opens it again.
+- The `X` on an image (**Remove from Explorer**) asks first, then removes it and also closes its tab and the tabs of files opened from it. The original file on your computer is not deleted. The `X` on a tab closes only that tab: the file stays in the Explorer, and clicking it there opens it again.
 - **Split E01**: select E01, E02… together in **Open**, or drop them at once, and they open as one image. Opening them one after another also works. If some parts are missing, click **Add Remaining Files** in the Explorer and select them.
 - Remove an image with the `X` on its row.
 
