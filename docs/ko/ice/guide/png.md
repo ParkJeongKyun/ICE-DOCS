@@ -1,49 +1,36 @@
 ---
-description: "ICE PNG 텍스트 청크: IHDR 정보 (크기, 비트 심도, 컬러 타입), tEXt·iTXt 텍스트 청크, AI 이미지 생성 프롬프트와 설정값 확인"
+description: "ICE PNG 텍스트 청크: IHDR 정보, tEXt·iTXt 텍스트 청크, Stable Diffusion·ComfyUI·NovelAI 프롬프트와 생성 설정 확인"
 ---
 
 # PNG 텍스트 청크
 
-PNG 파일에는 그림 말고도 글자를 담는 청크가 들어갈 수 있어요. Stable Diffusion WebUI, ComfyUI, NovelAI 같은 이미지 생성 도구는 프롬프트, 모델, 시드 같은 설정값을 여기에 남기는 경우가 많아요. ICE는 PNG를 열면 이 텍스트를 그대로 꺼내 보여 줘요.
+PNG에는 그림과 별도로 텍스트를 저장하는 청크가 있습니다. AI 이미지 생성 도구는 여기에 프롬프트, 모델, 시드 등을 기록합니다.
 
-<img src="/images/ko/png.png" alt="PNG 텍스트 청크" width="500">
+<Strip label="PNG 파일 구조" :parts="[
+  { name: '시그니처', note: '89 50 4E 47', kind: 'meta' },
+  { name: 'IHDR', note: '크기, 색상', kind: 'meta' },
+  { name: 'tEXt / iTXt', note: '프롬프트, 설정', size: 2 },
+  { name: 'IDAT', note: '그림 데이터', size: 3, kind: 'free' },
+  { name: 'IEND', note: '끝', kind: 'meta' },
+]" />
 
-## 하는 법
+<Shot src="/images/ko/png.webp" alt="AI 프롬프트가 저장된 PNG의 텍스트 청크" />
 
-1. PNG 파일을 열어요.
-2. 왼쪽 칸에서 **IHDR 정보**와 **텍스트 청크**를 찾아요. 썸네일·지도·EXIF 묶음 아래에 있어요.
-
-## IHDR 정보
-
-PNG 헤더에 적힌 기본 정보예요.
-
-| 항목 | 예 |
+| 청크 | 내용 |
 | --- | --- |
-| **가로 크기**, **세로 크기** | 픽셀 수 |
-| **비트 심도** | 색 하나에 쓰는 비트 수 |
-| **컬러 타입** | 트루컬러, 팔레트 등 |
-| **압축 방식**, **필터 방식**, **인터레이스** | PNG 저장 방식 |
+| `IHDR` | 가로·세로 크기, 비트 심도, 컬러 타입 |
+| `tEXt`, `iTXt` | 텍스트. 저장된 그대로 표시 |
+| `iCCP`, `eXIf` | 색상 프로필, EXIF. 크기만 표시 |
+| `IDAT`, `IEND` | 그림 데이터. `<Binary Data>`로 표시 |
 
-숫자 값은 뜻을 풀어서 보여 주고, 마우스를 올리면 원래 숫자가 보여요.
+| 도구 | 주로 사용하는 키워드 |
+| --- | --- |
+| Stable Diffusion WebUI | `parameters` |
+| ComfyUI | `prompt`, `workflow` |
+| NovelAI | `Description`, `Comment` |
 
-## 텍스트 청크
+청크 이름 옆의 `>`를 누르면 저장된 위치로 이동합니다.
 
-PNG 안의 청크가 파일에 들어 있는 순서대로 나와요. 왼쪽에 `(tEXt) parameters`처럼 청크 종류와 키워드가, 오른쪽에 내용이 보여요.
-
-- `tEXt`, `iTXt` 같은 텍스트 청크는 글자 그대로 보여요.
-- `iCCP`(색 프로필), `eXIf`(EXIF)는 `<ICC Profile: 282 bytes (zlib compressed)>`처럼 크기만 요약해서 보여요.
-- `IDAT`, `IEND` 같은 그림 데이터는 `<Binary Data>`로만 표시돼요.
-
-- AI 생성 이미지라면 `parameters`, `prompt`, `workflow`, `Comment` 같은 키워드 아래에 프롬프트와 설정값이 들어 있는 경우가 많아요. 어떤 키워드를 쓰는지는 도구마다 달라요.
-- 청크 이름 옆 `>`를 누르면 그 청크가 파일에서 시작하는 곳으로 헥스 뷰어가 가요.
-
-## 알아 둘 것
-
-- SNS나 메신저에 올렸다 내려받은 이미지는 텍스트 청크가 지워졌거나 다른 형식으로 바뀌었을 수 있어요. 이럴 때는 목록에 `tEXt`, `iTXt`가 없어요.
-- 그림이 깨져서 안 열리는 PNG라도 헤더와 텍스트 청크가 남아 있으면 읽을 수 있어요.
-- [설정](./settings)의 **텍스트 청크 분석**이 꺼져 있으면 두 묶음 모두 **데이터 없음**으로 보여요.
-
-## 관련 문서
-
-- [이미지 분석](./image)
-- [검색](./search): `tEXt`, `iTXt`를 텍스트로 검색해서 청크를 직접 찾을 수도 있어요
+::: info 텍스트 청크가 없는 경우
+SNS나 메신저를 거친 이미지는 텍스트 청크가 제거되거나 다른 형식으로 변환된 경우가 많습니다.
+:::

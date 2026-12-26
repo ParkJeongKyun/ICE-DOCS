@@ -1,25 +1,25 @@
 ---
-description: "ICE 사용법 목차: 화면 구성, 헥스 뷰어, 검색, 데이터 검사, 이미지·PNG·PE 분석, 디스크 이미지 탐색기, 해시·변환, 메모·북마크와 보고서, 설정, 모바일, AI 에이전트 연결"
+description: "ICE 사용법 목차: 화면 구성, 헥스·텍스트 뷰어, 검색, 디스크 이미지, 삭제된 파일, 이미지·PNG·PE 분석, YARA, 보고서, 엔진과 신뢰도"
 ---
 
 # 사용법
 
-기능별로 페이지를 나눴어요. 처음 쓴다면 [시작하기](./start)를 먼저 보고, 필요한 기능을 골라 읽으면 돼요. 화면 그림은 2026년 12월 기준이에요.
+| 하려는 일 | 문서 |
+| --- | --- |
+| 화면과 단축키 익히기 | [화면 구성](./guide/screen) |
+| 바이트와 텍스트 보기 | [헥스·텍스트 뷰어](./guide/hex) |
+| 파일 안에서 문자열·바이트 검색 | [검색](./guide/search) |
+| 바이트를 정수·시각 등으로 해석 | [데이터 검사](./guide/inspector) |
+| dd·E01 이미지 탐색, 내보내기, 무결성 검증 | [디스크 이미지](./guide/disk) |
+| 이미지 전체 검색, 타임라인 | [이미지 전체 검색](./guide/disk-search) |
+| 삭제된 파일, 포맷된 USB | [삭제된 파일](./guide/deleted) |
+| 사진의 EXIF·GPS | [이미지 분석](./guide/image) |
+| PNG에 남은 AI 프롬프트 | [PNG 텍스트 청크](./guide/png) |
+| EXE·DLL 구조 | [실행 파일 (PE)](./guide/pe) |
+| 규칙으로 파일 검사 | [YARA 규칙](./guide/yara) |
+| 해시 계산, Base64·Hex 변환 | [해시·변환·도구](./guide/tools) |
+| 메모, 북마크, 보고서 | [메모·북마크와 보고서](./guide/bookmarks) |
+| 엔진, 검증 결과, 한계 | [엔진과 신뢰도](./guide/accuracy) |
+| 그 밖 | [설정](./guide/settings) · [모바일](./guide/mobile) · [AI 에이전트 연결](./guide/ai) |
 
-- [화면 구성](./guide/screen): 메뉴, 탭, 왼쪽 정보 칸, 헥스 뷰어, 오른쪽 도구 칸, 아래 상태 표시줄
-- [헥스 뷰어](./guide/hex): 바이트 선택, 키보드 이동, 오프셋 이동, 복사
-- [검색](./guide/search): 한글을 포함한 텍스트와 Hex(와일드카드) 검색
-- [데이터 검사](./guide/inspector): 선택한 바이트를 정수, 실수, 시간, GUID 등으로 읽기
-- [이미지 분석](./guide/image): EXIF 태그와 위치, GPS 지도·주소, 썸네일
-- [PNG 텍스트 청크](./guide/png): IHDR 정보와 텍스트 청크 (AI 이미지 프롬프트)
-- [실행 파일 분석 (PE)](./guide/pe): EXE·DLL 헤더, 섹션, 임포트, 서명, 엔트로피
-- [디스크 이미지 탐색기](./guide/disk): dd·E01 이미지 안의 파티션, 폴더, 지워진 파일, 이미지 전체 찾기, 타임라인
-- [야라 규칙](./guide/yara): 규칙으로 열린 파일과 이미지 안의 파일 검사
-- [정확도와 한계](./guide/accuracy): 정답이 공개된 자료로 시험한 결과와 아직 못 하는 것
-- [해시·변환·기타 도구](./guide/tools): 해시 계산, Base64·Hex 변환, 내 IP 보기
-- [메모·북마크와 보고서](./guide/bookmarks): 사건 메모를 적고, 찾은 것을 모아 HTML·CSV로 내보내기
-- [설정](./guide/settings): 각 항목이 하는 일
-- [모바일](./guide/mobile): 휴대폰에서 쓸 때 다른 점
-- [AI 에이전트 연결](./guide/ai): Claude Code로 ICE의 분석 도구 쓰기 (실험 기능)
-
-문제가 생기면 [자주 묻는 질문](./faq)을 보거나 [Issues](https://github.com/ParkJeongKyun/ICE/issues)에 알려 주세요.
+화면 그림은 2026년 12월 기준입니다. 문제가 있으면 [자주 묻는 질문](./faq)을 확인하거나 [Issues](https://github.com/ParkJeongKyun/ICE/issues)에 알려 주세요.

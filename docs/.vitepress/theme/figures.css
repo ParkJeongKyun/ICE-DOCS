@@ -1,0 +1,185 @@
+/* 좁은 칸에서 한국어 낱말이 중간에 끊기지 않게 */
+.vp-doc th,
+.vp-doc td {
+  word-break: keep-all;
+}
+
+/* 설명서의 도표: 흐름도 (Flow) · 구조도 (Layers) · 배치도 (Strip) · 번호를 단 화면 그림 (Shot) */
+.vp-doc .ice-flow,
+.vp-doc .ice-layers ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .ice-flow {
+  gap: 28px;
+  margin: 20px 0;
+}
+.vp-doc .ice-flow li,
+.vp-doc .ice-layers li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  font-size: 14px;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ice-flow b,
+.ice-layers b,
+.ice-strip b {
+  display: block;
+  color: var(--vp-c-text-1);
+}
+.ice-flow span,
+.ice-layers span,
+.ice-strip span {
+  display: block;
+  color: var(--vp-c-text-2);
+  font-size: 12.5px;
+}
+.ice-flow li + li::before {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  left: -22px;
+  transform: translateY(-50%);
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .ice-layers {
+  margin: 20px 0;
+}
+.vp-doc .ice-layers section {
+  position: relative;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+.vp-doc .ice-layers section + section {
+  margin-top: 26px;
+}
+.vp-doc .ice-layers section + section::before {
+  content: '↓';
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  color: var(--vp-c-brand-1);
+}
+.vp-doc .ice-layers h4 {
+  margin: 0 0 8px;
+  color: var(--vp-c-brand-1);
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.vp-doc .ice-layers ul {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vp-doc .ice-layers li {
+  flex-basis: 130px;
+}
+
+.vp-doc .ice-strip {
+  margin: 20px 0;
+}
+.vp-doc .ice-strip figcaption {
+  margin-bottom: 6px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+}
+.ice-strip > div {
+  display: flex;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ice-strip section {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ice-strip section + section {
+  border-left: 1px solid var(--vp-c-divider);
+}
+.ice-strip .meta {
+  background: var(--vp-c-bg-soft);
+}
+.ice-strip .used {
+  background: var(--vp-c-brand-soft);
+}
+.ice-strip .slack {
+  background: var(--vp-c-warning-soft);
+}
+.ice-strip .free {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 6px,
+    var(--vp-c-bg-soft) 6px 12px
+  );
+}
+
+.vp-doc .ice-shot {
+  position: relative;
+  display: block;
+  margin: 16px 0;
+}
+.vp-doc .ice-shot::after {
+  display: none; /* 바깥 링크 화살표 */
+}
+.vp-doc .ice-shot img {
+  width: 100%;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+}
+.ice-shot i {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #f5b301;
+  color: #1b1400;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .vp-doc .ice-flow {
+    flex-direction: column;
+  }
+  .ice-flow li + li::before {
+    content: '↓';
+    top: -14px;
+    left: 50%;
+  }
+  .ice-strip > div {
+    flex-direction: column;
+  }
+  .ice-strip section + section {
+    border-top: 1px solid var(--vp-c-divider);
+    border-left: none;
+  }
+  .ice-shot i {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    line-height: 16px;
+  }
+}

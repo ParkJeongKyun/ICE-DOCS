@@ -4,8 +4,7 @@ description: "ICE: a hex viewer and digital forensics tool that runs in your bro
 
 # ICE
 
-A free, web-based hex viewer and digital forensics tool. Open a file in your browser and ICE detects its type and shows the analysis.
-Your files are never uploaded. They are analyzed only inside your browser.
+A free digital forensics tool that runs in your browser. Nothing to install, and files are never uploaded.
 
 | | |
 | --- | --- |
@@ -14,26 +13,36 @@ Your files are never uploaded. They are analyzed only inside your browser.
 | Release notes | [GitHub Releases](https://github.com/ParkJeongKyun/ICE/releases) · [earlier history](./release) |
 | Questions & ideas | [Discussions](https://github.com/ParkJeongKyun/ICE/discussions) · bugs go to [Issues](https://github.com/ParkJeongKyun/ICE/issues) |
 
+<Flow :steps="[
+  ['Open', 'any file, dd or E01 image'],
+  ['Analyze', 'inside your browser'],
+  ['Bookmark', 'files and byte ranges, with hashes'],
+  ['Report', 'HTML (PDF), CSV'],
+]" />
+
+<Shot src="/images/en/screen.webp" alt="An executable inside an E01 image, opened in ICE" />
+
 ## Features
 
-- **Hex viewer**: browse files of any size, select bytes, jump to offsets, search hex or text, and inspect values as integers, floats, times and more
-- **True file type detection**: checks the file signature (magic bytes), not the extension, to show the real format and catch faked extensions
-- **Image metadata**: EXIF tags with their exact offsets, GPS location on a map, thumbnails and PNG text chunks (including AI image prompts)
-- **Windows executables (PE)**: headers, sections, imports/exports, digital signatures, version info, entropy and import hash
-- **Disk image explorer**: browse partitions, folders and deleted files inside dd/E01 disk images (NTFS, FAT, exFAT, ext, HFS+, APFS and more), search the whole image, build a timeline, and open or export the files inside
-- **Notes and reports**: case notes, bookmarks with hashes, HTML and CSV reports
-- **Hashes & converters**: MD5, SHA-1, SHA-256, SHA-512, plus Base64/Hex conversion
-- **AI agent tools (experimental)**: let AI agents such as Claude Code analyze the files you opened in ICE via WebMCP
+| Target | What you get |
+| --- | --- |
+| Any file | Hex and text view, search, data inspector, hashes, YARA |
+| Disk images (dd, E01) | Filesystem browsing, deleted files, whole-image search, timeline, export |
+| Photos (JPEG, HEIC, TIFF, WebP, AVIF) | EXIF, GPS, thumbnail |
+| PNG | IHDR, text chunks (including AI prompts) |
+| Windows executables (EXE, DLL, SYS) | Headers, sections, imports and exports, signatures |
 
-## Quick start
+Formats are detected from the signature, not the extension.
 
-1. Drag and drop a file onto https://www.ice-forensic.com, or click **Open**
-2. ICE detects the file type and shows the results
-3. Use search, the data inspector and offset jumps to dig into the bytes
+## Reliability
+
+Disk images are read by The Sleuth Kit and libewf, and YARA rules run on the official YARA-X engine. Results were checked against images with published answers and against other tools. See [Accuracy and Limits](./guide#accuracy-and-limits).
+
+::: warning Confirm with a second tool
+ICE is not certified by any authority. Confirm important results with another tool.
+:::
 
 See the [guide](./guide) for details.
-
-ICE is not certified by any authority. Confirm important results with a second tool, and see [Accuracy and Limits](./guide#accuracy-and-limits).
 
 ## Privacy
 
