@@ -20,7 +20,7 @@ Your files are never uploaded. They are analyzed only inside your browser.
 - **True file type detection**: checks the file signature (magic bytes), not the extension, to show the real format and catch faked extensions
 - **Image metadata**: EXIF tags with their exact offsets, GPS location on a map, thumbnails and PNG text chunks (including AI image prompts)
 - **Windows executables (PE)**: headers, sections, imports/exports, digital signatures, version info, entropy and import hash
-- **Disk image explorer**: browse partitions, folders and deleted files inside dd/E01 disk images (FAT, exFAT, NTFS), search the whole image, build a timeline, and open or export the files inside
+- **Disk image explorer**: browse partitions, folders and deleted files inside dd/E01 disk images (NTFS, FAT, exFAT, ext, HFS+, APFS and more), search the whole image, build a timeline, and open or export the files inside
 - **Notes and reports**: case notes, bookmarks with hashes, HTML and CSV reports
 - **Hashes & converters**: MD5, SHA-1, SHA-256, SHA-512, plus Base64/Hex conversion
 - **AI agent tools (experimental)**: let AI agents such as Claude Code analyze the files you opened in ICE via WebMCP
