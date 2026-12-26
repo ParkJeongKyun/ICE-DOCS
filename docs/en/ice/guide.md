@@ -222,7 +222,7 @@ ICE runs the official [YARA-X](https://github.com/VirusTotal/yara-x) engine (1.2
 
 ### Notes, Bookmarks and Reports
 
-**Case notes**: click **Note** in the status bar at the bottom to open a floating window. You can use it before opening any file, and while looking at the hex viewer.
+**Case notes**: click **Note** in the status bar at the bottom to open a floating window. You can use it before opening any file, and while looking at the hex viewer. Notes and bookmarks belong to one case, not to a file, so they stay when you close files. Enter the **Case Name** and **Examiner** at the top of the window or of the **Notes** tab.
 
 - Drag the title bar to move it and the edges to resize it. Your browser remembers the place. On phones it sticks to the top of the screen.
 - **Insert Time** adds the current time from your computer's clock. **Insert Location** adds the open file's name (or its path in the disk image) and the selected bytes.
