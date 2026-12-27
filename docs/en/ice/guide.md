@@ -49,7 +49,7 @@ Click **Open** or drop files onto the page (up to 20 at once). Select all parts 
 | 8 | Status bar | Selection, encoding, case notes |
 | 9 | Offset | Jump to an offset |
 
-File names show hidden direction-changing characters (used to fake an extension) as `[U+202E]`. The format is detected from the **signature**, not the extension. If **Appropriate Extension** differs from the file name, the extension may have been changed. A file with no signature is shown as `text/plain` when its content reads as text, otherwise `application/octet-stream`.
+File names show hidden direction-changing characters (used to fake an extension) as `[U+202E]`. The format is detected from the **signature**, not the extension. If **Appropriate Extension** differs from the file name, the extension may have been changed. A format with no signature, such as plain text, is shown as `application/octet-stream`.
 
 | Analysis status | Meaning |
 | --- | --- |
@@ -194,7 +194,7 @@ All results can be saved as CSV.
   { name: 'Outside partitions', size: 2, kind: 'meta' },
 ]" />
 
-Double-click a result to open the file at that place. A result outside any file opens at that offset in the image tab for dd images; for E01, use the preview below the list.
+Select a result to see the bytes around it below the list; double-click to open the file at that place. A result that is not file content (unallocated space, file slack, inside an MFT record) opens at that offset in the image tab for dd images; for E01, use the preview below the list.
 
 **Extension mismatch** (in **Search**) finds files whose signature differs from their extension, such as a JPEG renamed to `.txt`. It is a lead, not proof: some programs create such files.
 
