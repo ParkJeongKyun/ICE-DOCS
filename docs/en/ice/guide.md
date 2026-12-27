@@ -43,13 +43,13 @@ Click **Open** or drop files onto the page (up to 20 at once). Select all parts 
 | 2 | Explorer | Open files and the folder tree of disk images. Files stay here after you close their tab |
 | 3 | File Info | Format, size, times, analysis status |
 | 4 | Disk pane | File list and whole-image search. Shown when an image is open |
-| 5 | Tabs | Drag to reorder, right-click to close several |
+| 5 | Tabs | Drag to reorder, middle-click to close, right-click to close several |
 | 6 | View | **Hex**, **Text** and format-specific analysis. **Show hex below** splits the pane |
 | 7 | Tools | Search and Data Inspector, hashes and converter, notes and bookmarks |
 | 8 | Status bar | Selection, encoding, case notes |
 | 9 | Offset | Jump to an offset |
 
-The format is detected from the **signature**, not the extension. If **Appropriate Extension** differs from the file name, the extension may have been changed.
+File names show hidden direction-changing characters (used to fake an extension) as `[U+202E]`. The format is detected from the **signature**, not the extension. If **Appropriate Extension** differs from the file name, the extension may have been changed. A file with no signature is shown as `text/plain` when its content reads as text, otherwise `application/octet-stream`.
 
 | Analysis status | Meaning |
 | --- | --- |
@@ -70,7 +70,8 @@ Only the visible part is read, so files of tens of GB open at once.
 | --- | --- |
 | Select a range | Drag, or Shift + click |
 | Select by number | Click **Selection** in the status bar |
-| Copy offset, hex or ASCII | Right-click (up to 256 KB) |
+| Copy offset, hex or ASCII | Right-click (up to 256 KB). Right-clicking outside the selection selects that byte |
+| Keyboard | Arrows, Home/End (with Ctrl/⌘: start/end of file), PageUp/PageDown, Ctrl/⌘+A, Ctrl/⌘+C (hex string) |
 | Go to an offset | Type it at the top right and press Enter. `0x` switches between base 16, 10, 8 and 2 |
 
 The **Text** view detects UTF-8, UTF-16, CP949 and Windows-1252. Text you select is also selected in the hex view.
@@ -192,6 +193,8 @@ All results can be saved as CSV.
   { name: 'Unallocated', note: 'may be deleted content', size: 3, kind: 'free' },
   { name: 'Outside partitions', size: 2, kind: 'meta' },
 ]" />
+
+Double-click a result to open the file at that place. A result outside any file opens at that offset in the image tab for dd images; for E01, use the preview below the list.
 
 **Extension mismatch** (in **Search**) finds files whose signature differs from their extension, such as a JPEG renamed to `.txt`. It is a lead, not proof: some programs create such files.
 
