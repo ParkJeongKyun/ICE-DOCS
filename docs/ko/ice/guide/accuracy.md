@@ -4,15 +4,15 @@ description: "ICE 분석 엔진과 신뢰도: The Sleuth Kit·libewf·YARA-X 기
 
 # 엔진과 신뢰도
 
-ICE가 어떤 엔진으로 분석하는지, 결과를 어떻게 검증했는지, 무엇을 확인하지 못했는지 정리한 문서입니다. (2026년 12월 기준)
+ICE가 어떤 엔진으로 분석하는지, 결과를 어떻게 검증했는지, 무엇을 확인하지 못했는지 정리한 문서예요. (2026년 12월 기준)
 
 ::: warning 교차 검증
-ICE는 공인 인증을 받은 도구가 아니며, 아래 검증은 개발자가 직접 수행했습니다. 수사나 재판에 사용할 결과는 다른 도구로도 확인하고, 사용한 도구의 이름과 버전을 함께 기록하세요.
+ICE는 공인 인증을 받은 도구가 아니에요. 아래 검증은 개발자가 직접 수행했어요. 수사나 재판에 사용할 결과는 다른 도구로도 확인하고, 사용한 도구의 이름과 버전을 함께 기록하세요.
 :::
 
 ## 구조
 
-해석은 검증된 공개 엔진이 담당하고, ICE는 결과를 표시하고 신뢰도를 판정합니다. 모든 과정은 브라우저 안에서 실행됩니다.
+해석은 검증된 공개 엔진이 담당하고, ICE는 결과를 표시하고 신뢰도를 판정해요. 모든 과정은 브라우저 안에서 실행돼요.
 
 <Layers :layers="[
   { name: '증거 파일 (읽기 전용)', items: [['dd', '원시 이미지'], ['E01', '압축·분할 이미지'], ['일반 파일']] },
@@ -39,10 +39,10 @@ ICE는 공인 인증을 받은 도구가 아니며, 아래 검증은 개발자�
 | 파일 형식 판별 | [h2non/filetype](https://github.com/h2non/filetype) | 1.1.3 |
 | 해시 | [hash-wasm](https://github.com/Daninet/hash-wasm) | 4.12.0 |
 
-디스크 엔진은 버전과 SHA-256을 고정한 소스로 빌드하며, [빌드 스크립트](https://github.com/ParkJeongKyun/ICE/tree/main/engine/disk)를 공개합니다.
+디스크 엔진은 버전과 SHA-256을 고정한 소스로 빌드하고, [빌드 스크립트](https://github.com/ParkJeongKyun/ICE/tree/main/engine/disk)를 공개해요.
 
 ::: info 원본과 다른 점
-The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKyun/ICE/blob/main/engine/disk/tsk.patch)해 사용합니다. 예를 들어 원본은 삭제된 폴더가 있는 ext4에서 고아 파일을 표시하지 않고, HFS+의 일부 폴더를 열지 못합니다. 따라서 같은 버전의 원본보다 항목이 더 많이 표시될 수 있습니다.
+The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKyun/ICE/blob/main/engine/disk/tsk.patch)해서 사용해요. 예를 들어 원본은 삭제된 폴더가 있는 ext4에서 고아 파일을 표시하지 않고, HFS+의 일부 폴더를 열지 못해요. 따라서 같은 버전의 원본보다 항목이 더 많이 표시될 수 있어요.
 :::
 
 ## 신뢰성 원칙
@@ -57,7 +57,7 @@ The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKy
 
 ## 검증 방법
 
-서로 다른 네 가지 기준으로 결과를 대조합니다.
+서로 다른 네 가지 기준으로 결과를 대조해요.
 
 <Layers :layers="[
   { name: '비교 기준', items: [
@@ -80,8 +80,8 @@ The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKy
 | [NIST 삭제 파일 복구](https://cfreds-archive.nist.gov/dfr-test-images.html) 이미지 65개 | 정상 파일의 내용 | 일치 |
 | 〃 | 내용이 섞인 삭제된 파일에 상태 표시 | ext 전부, FAT 3개·exFAT 10개 누락 ² |
 
-- ¹ FAT에서 단편화된 뒤 삭제된 파일 3개는 복구되지 않습니다. ([한계](#알려진-한계))
-- ² 원본 파일시스템에 기록이 남지 않아 판별할 수 없는 경우입니다.
+- ¹ FAT에서 단편화된 뒤 삭제된 파일 3개는 복구되지 않아요. ([한계](#알려진-한계))
+- ² 원본 파일시스템에 기록이 남지 않아 판별할 수 없는 경우예요.
 
 ### 다른 도구·운영체제와 대조
 
@@ -100,9 +100,9 @@ The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKy
 | E01 전체 해시 (4.87GB, 21.5GB) | 기록된 MD5 | 2개 | 일치 |
 | YARA 규칙 14개 | 공식 YARA-X 1.25.0 | 696개 파일 | 일치 3,855건, 위치 43만여 곳 모두 같음 |
 
-- ³ The Sleuth Kit과 코드를 공유하지 않는 독립적인 도구입니다.
-- ⁴ NTFS 압축 파일이며, 7-Zip으로 추출한 내용은 모두 ICE와 같습니다.
-- ⁵ The Sleuth Kit과 디스크 원본 바이트로 검증한 엔진입니다.
+- ³ The Sleuth Kit과 코드를 공유하지 않는 독립적인 도구예요.
+- ⁴ NTFS 압축 파일이고, 7-Zip으로 추출한 내용은 모두 ICE와 같아요.
+- ⁵ The Sleuth Kit과 디스크 원본 바이트로 검증한 엔진이에요.
 
 ### 포맷된 디스크의 복구
 
@@ -124,7 +124,7 @@ The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKy
 
 ## 알려진 한계
 
-결과에 없다는 것이 **존재하지 않는다는 증거는 아닙니다**.
+결과에 없다는 것이 **존재하지 않는다는 증거는 아니에요**.
 
 | 구분 | 한계 |
 | --- | --- |
@@ -151,4 +151,4 @@ The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKy
 
 ## 직접 검증하기
 
-검증 코드와 자료의 출처는 [tests/accuracy](https://github.com/ParkJeongKyun/ICE/tree/main/tests/accuracy)에 공개되어 있습니다. 잘못된 결과를 발견하면 [Issues](https://github.com/ParkJeongKyun/ICE/issues)에 알려 주세요.
+검증 코드와 자료의 출처는 [tests/accuracy](https://github.com/ParkJeongKyun/ICE/tree/main/tests/accuracy)에 공개되어 있어요. 잘못된 결과를 발견하면 [Issues](https://github.com/ParkJeongKyun/ICE/issues)에 알려 주세요.

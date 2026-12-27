@@ -4,7 +4,7 @@ description: "ICE 실행 파일(PE) 분석: EXE·DLL·SYS의 헤더, 섹션과 �
 
 # 실행 파일 (PE)
 
-Windows 실행 파일(EXE, DLL, SYS)의 구조를 분석합니다. 파일을 **실행하지 않고** 바이트만 읽습니다.
+Windows 실행 파일(EXE, DLL, SYS)의 구조를 분석해요. 파일을 **실행하지 않고** 바이트만 읽어요.
 
 <Shot src="/images/ko/pe.webp" alt="디스크 이미지 안의 NOTEPAD.EXE 섹션 분석" />
 
@@ -25,7 +25,7 @@ Windows 실행 파일(EXE, DLL, SYS)의 구조를 분석합니다. 파일을 **�
 | **임포트·익스포트** | 사용하는 DLL과 함수, 제공하는 함수 |
 | **보안·서명** | ASLR·DEP·CFG·SEH, PDB 경로, TLS 콜백, 디지털 서명 |
 
-`>`를 누르면 해당 위치의 바이트로 이동합니다.
+`>`를 누르면 해당 위치의 바이트로 이동해요.
 
 ## 분석할 때 확인할 항목
 

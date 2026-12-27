@@ -22,4 +22,4 @@ description: "ICE 사용법 목차: 화면 구성, 헥스·텍스트 뷰어, 검
 | 엔진, 검증 결과, 한계 | [엔진과 신뢰도](./guide/accuracy) |
 | 그 밖 | [설정](./guide/settings) · [모바일](./guide/mobile) · [AI 에이전트 연결](./guide/ai) |
 
-화면 그림은 2026년 12월 기준입니다. 문제가 있으면 [자주 묻는 질문](./faq)을 확인하거나 [Issues](https://github.com/ParkJeongKyun/ICE/issues)에 알려 주세요.
+화면 그림은 2026년 12월 기준이에요. 문제가 있으면 [자주 묻는 질문](./faq)을 확인하거나 [Issues](https://github.com/ParkJeongKyun/ICE/issues)에 알려 주세요.
