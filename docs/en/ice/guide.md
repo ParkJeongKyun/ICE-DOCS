@@ -124,7 +124,7 @@ Browse partitions, folders and files as in FTK Imager, and analyze any file dire
 | --- | --- | --- |
 | Images | raw (dd, img), E01 (including split) | Ex01, AFF, virtual disks (VMDK, VHDX) |
 | Partition tables | MBR, GPT, APM, BSD, volumes without a table | LVM |
-| Encrypted volumes | BitLocker, LUKS and FileVault are identified | Decryption |
+| Encrypted volumes | [BitLocker](#bitlocker) unlocking; LUKS and FileVault are identified | LUKS and FileVault decryption |
 
 | Filesystem | Browse | Deleted files | Folders from before a format |
 | --- | :-: | :-: | :-: |
@@ -136,6 +136,21 @@ Browse partitions, folders and files as in FTK Imager, and analyze any file dire
 | ISO 9660 (Joliet, Rock Ridge) | ✓ | – | – |
 
 XFS, Btrfs and UDF cannot be browsed. Yellow notes point out problems that affect the results, such as a damaged partition table, a truncated image or sectors that could not be read during acquisition.
+
+### BitLocker
+
+Click **Unlock** on the BitLocker partition in the explorer and enter the password or the 48-digit recovery key. The key is never saved, and the report records only how the volume was unlocked.
+
+| Volume | Unlock |
+| --- | :-: |
+| Password, 48-digit recovery key | ✓ |
+| BitLocker To Go | ✓ |
+| Protection suspended | ✓ (no key needed) |
+| **Used space only** encryption | – |
+| Acquired while being encrypted or decrypted | – |
+| Protected only by an external key (.BEK) or a TPM | – |
+
+With used space only encryption, the rest of the volume is not encrypted. Decrypting all of it would show wrong values where deleted files were, so ICE does not open it. The hex view of the image tab and the integrity check use the image as stored, still encrypted.
 
 ### Integrity check
 
@@ -163,7 +178,7 @@ The export button saves the selected items, or the whole folder or result list, 
 | `SHA256SUMS` | Check with `sha256sum -c SHA256SUMS` |
 | `export-info.txt` | ICE version, export time, image and case details |
 
-Files inside an E01 and compressed files are limited to 1 GB each. Browsers other than Chrome and Edge can export up to 2 GB at a time from an E01.
+Files inside an E01 or a BitLocker volume and compressed files are limited to 1 GB each. Browsers other than Chrome and Edge can export up to 2 GB at a time from an E01.
 
 ### Timestamps
 
@@ -360,6 +375,7 @@ Established open-source engines interpret the data. ICE presents the results and
     ['libewf', 'E01'],
     ['The Sleuth Kit', 'partitions, filesystems, deleted files'],
     ['wimlib', 'CompactOS'],
+    ['Mbed TLS', 'BitLocker'],
     ['YARA-X', 'rules'],
     ['go-exif, saferwall/pe', 'EXIF, PE'],
   ] },
@@ -371,6 +387,7 @@ Established open-source engines interpret the data. ICE presents the results and
 | Partitions, filesystems, deleted files | [The Sleuth Kit](https://www.sleuthkit.org/) (the engine behind Autopsy) | 4.15.0 |
 | E01 | [libewf](https://github.com/libyal/libewf-legacy) | 20140817 |
 | CompactOS | [wimlib](https://wimlib.net/) | 1.14.5 |
+| BitLocker | The Sleuth Kit, [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) (AES, SHA-256) | 4.15.0, 3.6.5 |
 | YARA | [YARA-X](https://virustotal.github.io/yara-x/) | 1.25.0 |
 | EXIF, PE | [go-exif](https://github.com/dsoprea/go-exif), [saferwall/pe](https://github.com/saferwall/pe) | 3.0.1, 1.6.5 |
 | Hashes | [hash-wasm](https://github.com/Daninet/hash-wasm) | 4.12.0 |
@@ -406,6 +423,7 @@ The disk engine is built from sources pinned by version and SHA-256, and the [bu
 | FreeBSD 15.1 (UFS2) | dissect | 28,000 items | Same |
 | Alpine and FreeBSD CDs | Linux kernel | 26,000 files | Same |
 | 16 ext, HFS+ and APFS test images | Linux, macOS | 11,000 items | Same |
+| BitLocker: whole volume (SHA-256) | [cryptsetup](https://gitlab.com/cryptsetup/cryptsetup) test images | 14 volumes | Same |
 | Two E01 images: whole-disk hash | Recorded MD5 | 4.87 GB, 21.5 GB | Same |
 | 14 YARA rules | Official YARA-X 1.25.0 | 696 files | All 3,855 matches and 430,000 positions same |
 
@@ -419,6 +437,7 @@ The disk engine is built from sources pinned by version and SHA-256, and the [bu
 - Real Mac disks, large APFS volumes and APFS snapshots
 - exFAT formatted by Windows or a camera
 - A full Windows 11 image with the current engine, and Windows 11 24H2 or later
+- BitLocker on a real Windows system disk (checked with public test images, a BitLocker To Go image and volumes made for testing)
 - A real image containing CompactOS files, 4K-sector disks, NTFS clusters over 64 KB
 
 ### Known limits
@@ -426,7 +445,7 @@ The disk engine is built from sources pinned by version and SHA-256, and the [bu
 | Area | Limit |
 | --- | --- |
 | Windows artifacts | Registry, shortcuts and Prefetch are not interpreted. Export them to a dedicated tool |
-| Not supported | XFS, Btrfs, LVM, decryption |
+| Not supported | XFS, Btrfs, LVM, LUKS and FileVault decryption, [some BitLocker volumes](#bitlocker) |
 | APFS, HFS+ | Snapshots and deleted files are not shown |
 | Partitions | Deleted partitions are not searched |
 | NTFS | Files from before a format are not searched |

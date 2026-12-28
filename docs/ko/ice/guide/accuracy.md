@@ -20,6 +20,7 @@ ICE는 공인 인증을 받은 도구가 아니에요. 아래 검증은 개발�
     ['libewf', 'E01 압축 해제'],
     ['The Sleuth Kit', '파티션, 파일시스템, 삭제된 파일'],
     ['wimlib', 'CompactOS 압축 해제'],
+    ['Mbed TLS', 'BitLocker 복호화'],
     ['YARA-X', '규칙 검사'],
     ['go-exif, saferwall/pe', 'EXIF, PE'],
   ] },
@@ -33,6 +34,7 @@ ICE는 공인 인증을 받은 도구가 아니에요. 아래 검증은 개발�
 | 파티션, 파일시스템, 삭제된 파일 | [The Sleuth Kit](https://www.sleuthkit.org/) (Autopsy의 기반 엔진) | 4.15.0 |
 | E01 | [libewf](https://github.com/libyal/libewf-legacy) | 20140817 |
 | CompactOS 압축 | [wimlib](https://wimlib.net/) | 1.14.5 |
+| BitLocker | The Sleuth Kit, [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) (AES, SHA-256) | 4.15.0, 3.6.5 |
 | YARA | [YARA-X](https://virustotal.github.io/yara-x/) (VirusTotal 공식) | 1.25.0 |
 | EXIF | [go-exif](https://github.com/dsoprea/go-exif) | 3.0.1 |
 | PE | [saferwall/pe](https://github.com/saferwall/pe) | 1.6.5 |
@@ -97,6 +99,7 @@ The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKy
 | ext, HFS+, APFS 시험 이미지 16종 | 리눅스, macOS | 1만 1천여 개 | 일치 |
 | CompactOS 압축 4방식 | 원본 SHA-1 | 52개 | 일치 |
 | ZIP으로 내보낸 파일 | dissect | 6,654개 | 삭제된 임시 파일 3개 외 일치 |
+| BitLocker 볼륨 전체 (SHA-256) | [cryptsetup](https://gitlab.com/cryptsetup/cryptsetup)의 시험 이미지 | 14개 | 일치 |
 | E01 전체 해시 (4.87GB, 21.5GB) | 기록된 MD5 | 2개 | 일치 |
 | YARA 규칙 14개 | 공식 YARA-X 1.25.0 | 696개 파일 | 일치 3,855건, 위치 43만여 곳 모두 같음 |
 
@@ -120,6 +123,7 @@ The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKy
 | Windows나 카메라로 포맷한 exFAT | 같은 조건을 재현한 이미지로만 확인 |
 | Windows 11 전체 | 현재 엔진으로는 일부 폴더만 확인. 24H2 이후 미확인 |
 | CompactOS 파일이 있는 실제 이미지 | 압축 해제만 별도로 확인 |
+| 실제 Windows 설치 디스크의 BitLocker | 공개된 시험 이미지, BitLocker To Go 이미지, 직접 만든 볼륨으로만 확인 |
 | 4K 섹터, 64KB보다 큰 NTFS 클러스터 | 실제 이미지로 확인하지 못함 |
 
 ## 알려진 한계
@@ -129,7 +133,7 @@ The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKy
 | 구분 | 한계 |
 | --- | --- |
 | Windows 아티팩트 | 레지스트리, 바로가기, Prefetch 등은 해석하지 않음. 파일을 내보내 전용 도구로 분석 |
-| 미지원 | XFS, Btrfs, LVM, 암호화 볼륨의 복호화 |
+| 미지원 | XFS, Btrfs, LVM, LUKS·FileVault 복호화, [일부 BitLocker 볼륨](./disk#bitlocker) |
 | APFS, HFS+ | 스냅샷과 삭제된 파일을 표시하지 않음 |
 | 파티션 | 삭제된 파티션을 찾지 않음 |
 | NTFS | 포맷 이전 파일을 찾지 않음. MFT 레코드가 손상된 삭제된 항목은 표시되지 않음 |
