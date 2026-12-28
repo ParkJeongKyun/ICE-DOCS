@@ -139,7 +139,14 @@ XFS, Btrfs and UDF cannot be browsed. Yellow notes point out problems that affec
 
 ### BitLocker
 
-Click **Unlock** on the BitLocker partition in the explorer and enter the password or the 48-digit recovery key. The key is never saved, and the report records only how the volume was unlocked.
+1. Click **Unlock** on the BitLocker partition.
+2. Enter the password or the 48-digit recovery key. The key is never saved.
+
+<Shot src="/images/en/bitlocker.webp" alt="Unlock button of a BitLocker partition and the key dialog with the recovery key ID" :pins="[[28.5, 22], [49.5, 69]]" />
+
+Browsing, searching and exporting then work as usual, and the report records how the volume was unlocked.
+
+<Shot src="/images/en/bitlocker-open.webp" alt="Folders and files of the unlocked volume" />
 
 | Volume | Unlock |
 | --- | :-: |
@@ -150,7 +157,13 @@ Click **Unlock** on the BitLocker partition in the explorer and enter the passwo
 | Acquired while the whole volume was being encrypted or decrypted | – |
 | Protected only by an external key (.BEK) or a TPM | – |
 
-With used space only encryption, the rest of the volume is not encrypted. Live files are correct, but deleted files from that space can show wrong values and content search can miss them. The hex view of the image tab and the integrity check use the image as stored, still encrypted.
+<Strip label="Used space only encryption" :parts="[
+  { name: 'Live files', note: 'encrypted → correct', size: 4 },
+  { name: 'Free space', note: 'not encrypted → deleted files can be wrong or missed by search', size: 4, kind: 'free' },
+  { name: 'Live files', note: 'encrypted → correct', size: 2 },
+]" />
+
+The hex view of the image tab and the integrity check use the image as stored, still encrypted.
 
 ### Integrity check
 
@@ -243,6 +256,8 @@ Records and content stay on the disk until they are overwritten. Deleted items a
 | **content uncertain** | Shares space with another deleted file, or the content could not be confirmed to match the name, or the file is on a [partly encrypted BitLocker volume](#bitlocker) |
 | **overwritten** | Another file now uses the space |
 | **no content** | Only the name and times remain |
+
+<Shot src="/images/en/doubt.webp" alt="File info of a deleted file with the content status content uncertain" />
 
 | | Name | Content location |
 | --- | --- | --- |
@@ -482,6 +497,8 @@ AI agents such as Claude Code can analyze the files you opened in ICE through [W
 | `ice_disk_verify`, `ice_disk_find_lost` | E01 integrity check, folders from before a format (FAT, exFAT) |
 | `ice_bookmark_add`, `ice_bookmark_list` | Bookmarks for the report. Notes written by the AI start with `[AI]` |
 | `ice_disk_add`, `ice_disk_open`, `ice_show_offset` | Change only the screen: add an image, open a file inside it, move the hex viewer |
+
+<Shot src="/images/en/ai.webp" alt="An IP address searched and bookmarked through the AI agent tools. The notes start with [AI]" />
 
 No tool changes your files. Only the results the agent asks for are sent to it and its AI service ([Privacy Policy](https://www.ice-forensic.com/en/privacy)).
 
