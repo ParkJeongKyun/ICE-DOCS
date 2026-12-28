@@ -146,11 +146,11 @@ Click **Unlock** on the BitLocker partition in the explorer and enter the passwo
 | Password, 48-digit recovery key | ✓ |
 | BitLocker To Go | ✓ |
 | Protection suspended | ✓ (no key needed) |
-| **Used space only** encryption | – |
-| Acquired while being encrypted or decrypted | – |
+| Used space only encryption | ✓ (deleted files are marked **content uncertain**) |
+| Acquired while the whole volume was being encrypted or decrypted | – |
 | Protected only by an external key (.BEK) or a TPM | – |
 
-With used space only encryption, the rest of the volume is not encrypted. Decrypting all of it would show wrong values where deleted files were, so ICE does not open it. The hex view of the image tab and the integrity check use the image as stored, still encrypted.
+With used space only encryption, the rest of the volume is not encrypted. Live files are correct, but deleted files from that space can show wrong values and content search can miss them. The hex view of the image tab and the integrity check use the image as stored, still encrypted.
 
 ### Integrity check
 
@@ -240,7 +240,7 @@ Records and content stay on the disk until they are overwritten. Deleted items a
 | --- | --- |
 | none | No problem found. FAT and exFAT have an [exception](#known-limits) |
 | **position assumed** | Fragment information is lost, so the file is read as one contiguous run |
-| **content uncertain** | Shares space with another deleted file, or the content could not be confirmed to match the name |
+| **content uncertain** | Shares space with another deleted file, or the content could not be confirmed to match the name, or the file is on a [partly encrypted BitLocker volume](#bitlocker) |
 | **overwritten** | Another file now uses the space |
 | **no content** | Only the name and times remain |
 
@@ -424,6 +424,7 @@ The disk engine is built from sources pinned by version and SHA-256, and the [bu
 | Alpine and FreeBSD CDs | Linux kernel | 26,000 files | Same |
 | 16 ext, HFS+ and APFS test images | Linux, macOS | 11,000 items | Same |
 | BitLocker: whole volume (SHA-256) | [cryptsetup](https://gitlab.com/cryptsetup/cryptsetup) test images | 14 volumes | Same |
+| BitLocker with used space only encryption | [libbde](https://github.com/libyal/libbde) 20261227 | 1 volume made for testing | Same except sectors that were never used |
 | Two E01 images: whole-disk hash | Recorded MD5 | 4.87 GB, 21.5 GB | Same |
 | 14 YARA rules | Official YARA-X 1.25.0 | 696 files | All 3,855 matches and 430,000 positions same |
 
@@ -438,6 +439,7 @@ The disk engine is built from sources pinned by version and SHA-256, and the [bu
 - exFAT formatted by Windows or a camera
 - A full Windows 11 image with the current engine, and Windows 11 24H2 or later
 - BitLocker on a real Windows system disk (checked with public test images, a BitLocker To Go image and volumes made for testing)
+- File contents of a volume that Windows encrypted with used space only (only its record of encrypted areas was checked, because no key was available)
 - A real image containing CompactOS files, 4K-sector disks, NTFS clusters over 64 KB
 
 ### Known limits
@@ -476,6 +478,9 @@ AI agents such as Claude Code can analyze the files you opened in ICE through [W
 | `ice_list_files`, `ice_get_metadata`, `ice_get_pe` | Open files, EXIF, PNG text, PE, E01 details |
 | `ice_read_hex`, `ice_search`, `ice_strings`, `ice_hash` | Bytes, search, strings, hashes |
 | `ice_disk_list`, `ice_disk_search` | Folders, deleted files, whole-image search, timeline |
+| `ice_disk_content`, `ice_yara` | Text or hex anywhere on the disk, YARA rules on files |
+| `ice_disk_verify`, `ice_disk_find_lost` | E01 integrity check, folders from before a format (FAT, exFAT) |
+| `ice_bookmark_add`, `ice_bookmark_list` | Bookmarks for the report. Notes written by the AI start with `[AI]` |
 | `ice_disk_add`, `ice_disk_open`, `ice_show_offset` | Change only the screen: add an image, open a file inside it, move the hex viewer |
 
 No tool changes your files. Only the results the agent asks for are sent to it and its AI service ([Privacy Policy](https://www.ice-forensic.com/en/privacy)).

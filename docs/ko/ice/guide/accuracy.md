@@ -100,6 +100,7 @@ The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKy
 | CompactOS 압축 4방식 | 원본 SHA-1 | 52개 | 일치 |
 | ZIP으로 내보낸 파일 | dissect | 6,654개 | 삭제된 임시 파일 3개 외 일치 |
 | BitLocker 볼륨 전체 (SHA-256) | [cryptsetup](https://gitlab.com/cryptsetup/cryptsetup)의 시험 이미지 | 14개 | 일치 |
+| 사용 중인 공간만 암호화한 BitLocker 볼륨 | [libbde](https://github.com/libyal/libbde) 20261227 | 직접 만든 볼륨 1개 | 사용하지 않은 빈 섹터 외 일치 |
 | E01 전체 해시 (4.87GB, 21.5GB) | 기록된 MD5 | 2개 | 일치 |
 | YARA 규칙 14개 | 공식 YARA-X 1.25.0 | 696개 파일 | 일치 3,855건, 위치 43만여 곳 모두 같음 |
 
@@ -124,6 +125,7 @@ The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKy
 | Windows 11 전체 | 현재 엔진으로는 일부 폴더만 확인. 24H2 이후 미확인 |
 | CompactOS 파일이 있는 실제 이미지 | 압축 해제만 별도로 확인 |
 | 실제 Windows 설치 디스크의 BitLocker | 공개된 시험 이미지, BitLocker To Go 이미지, 직접 만든 볼륨으로만 확인 |
+| Windows에서 사용 중인 공간만 암호화한 BitLocker | Windows 11 이미지로 암호화 영역 기록까지만 확인. 키가 없어 파일 내용은 미확인 |
 | 4K 섹터, 64KB보다 큰 NTFS 클러스터 | 실제 이미지로 확인하지 못함 |
 
 ## 알려진 한계
