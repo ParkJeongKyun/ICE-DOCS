@@ -144,7 +144,7 @@ Click **Unlock** on the BitLocker partition in the explorer and enter the passwo
 | Volume | Unlock |
 | --- | :-: |
 | Password, 48-digit recovery key | ✓ |
-| BitLocker To Go | ✓ |
+| BitLocker To Go | ✓ (not with used space only encryption) |
 | Protection suspended | ✓ (no key needed) |
 | Used space only encryption | ✓ (deleted files are marked **content uncertain**) |
 | Acquired while the whole volume was being encrypted or decrypted | – |
