@@ -36,8 +36,8 @@ ICE는 공인 인증을 받은 도구가 아니에요. 아래 검증은 개발�
 | CompactOS 압축 | [wimlib](https://wimlib.net/) | 1.14.5 |
 | BitLocker | The Sleuth Kit, [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) (AES, SHA-256) | 4.15.0, 3.6.5 |
 | YARA | [YARA-X](https://virustotal.github.io/yara-x/) (VirusTotal 공식) | 1.25.0 |
-| EXIF | [go-exif](https://github.com/dsoprea/go-exif) | 3.0.1 |
-| PE | [saferwall/pe](https://github.com/saferwall/pe) | 1.6.5 |
+| EXIF | [go-exif](https://github.com/dsoprea/go-exif) (HEIC 안의 위치는 ICE가 직접 읽음) | 3.0.1 |
+| PE | [saferwall/pe](https://github.com/saferwall/pe) (임포트·익스포트·ImpHash는 ICE가 직접 읽고 pefile과 비교) | 1.6.5 |
 | 파일 형식 판별 | [h2non/filetype](https://github.com/h2non/filetype) | 1.1.3 |
 | 해시 | [hash-wasm](https://github.com/Daninet/hash-wasm) | 4.12.0 |
 
@@ -142,7 +142,7 @@ The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKy
 | FAT | 삭제하면 단편화 정보가 사라짐. 연속된 것으로 간주해 읽고 **위치 추정** 표시 |
 | FAT, exFAT | 단편화된 파일을 삭제하면 뒤쪽 조각의 기록이 사라짐. 그 조각이 다른 삭제된 파일을 덮어쓴 경우 **표시 없이** 다른 내용이 나올 수 있음 |
 | NTFS 크기 | 크기가 0으로 기록된 삭제된 파일도 할당 정보가 남아 있으면 그 크기로 표시 (The Sleuth Kit의 방식) |
-| 손상된 E01 | 손상된 영역의 파일은 열거나 내보내지 않고 오류로 표시 |
+| 손상된 E01 | 손상된 영역의 파일은 열거나 내보내지 않고 오류 또는 **내용 없음**으로 표시 |
 | CD | 심볼릭 링크의 대상을 표시하지 않음. 시각은 수정 시각만 있음 |
 | 시각 | 해당 컴퓨터의 시계가 정확했다고 가정. 1970-01-01 00:00:00 UTC는 빈칸으로 표시 |
 

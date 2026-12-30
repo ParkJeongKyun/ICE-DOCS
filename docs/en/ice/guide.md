@@ -289,7 +289,7 @@ EXIF is read from JPEG, HEIC, TIFF, PNG, WebP and AVIF.
 
 | View | Contents |
 | --- | --- |
-| **Exif Tags** | Every tag. `>` and `»` jump to where the tag or its value is stored |
+| **Exif Tags** | Every tag. `>` and `»` jump to where the tag or its value is stored. `DateTime` is when the image was last changed; the capture time is `DateTimeOriginal` |
 | **Map** | Click **Show Map** to see the place and address. Only then are the coordinates sent to OpenStreetMap |
 | **Exif Structure** | Byte order, EXIF start and end, IFDs |
 
@@ -305,8 +305,8 @@ Reads the structure of EXE, DLL and SYS files without running them.
 
 | View | Contents |
 | --- | --- |
-| **Summary** | Machine, compiler, entropy, timestamp, entry point, ImpHash, Authentihash, version info, anomalies |
-| **Headers**, **Sections**, **Directories** | PE structure. Entropy over 7 suggests packing or encryption |
+| **Summary** | Machine, compiler, highest section entropy, timestamp, entry point, ImpHash, Authentihash, version info, anomalies |
+| **Headers**, **Sections**, **Directories** | PE structure. Entropy over 7 suggests packing or encryption; `.rsrc` can be high in normal programs because of icons and images |
 | **Imports** | Imported and exported functions |
 | **Security** | ASLR, DEP, CFG, SEH, PDB path, TLS callbacks, digital signatures |
 
