@@ -22,7 +22,7 @@ ICE is a digital forensics tool that runs in your browser. Nothing to install, a
 | Browse, verify and export disk images | [Disk Images](#disk-images) |
 | Search a whole image, build a timeline | [Search a Whole Image](#search-a-whole-image) |
 | Recover deleted files | [Deleted Files](#deleted-files) |
-| Read EXIF, GPS or AI prompts | [Photos and PNG](#photos-and-png) |
+| View photos, EXIF, GPS or AI prompts | [Photos and PNG](#photos-and-png) |
 | Inspect EXE and DLL files | [Executables (PE)](#executables-pe) |
 | Scan with rules | [YARA Rules](#yara-rules) |
 | Hash or convert data | [Hashes and Converter](#hashes-and-converter) |
@@ -195,7 +195,7 @@ Files inside an E01 or a BitLocker volume and compressed files are limited to 1 
 
 ### ZIP files
 
-Open a ZIP to browse its folders without extracting. Search, timeline, YARA, export and bookmarks work as they do for disk images. For docx, xlsx, apk and jar files, and for a ZIP inside another ZIP or image, click **Browse Files Inside** above the tab.
+Open a ZIP to browse its folders without extracting. Search, timeline, YARA, export and bookmarks work as they do for disk images. For docx, xlsx, apk and jar files, click **Browse Files Inside** above the tab.
 
 <Shot src="/images/en/zip.webp" alt="Folders in a ZIP, a notice about files missing from its list, and a file whose CRC does not match" />
 
@@ -205,6 +205,10 @@ Open a ZIP to browse its folders without extracting. Search, timeline, YARA, exp
 | Traces of files that are not in the list | They may have been hidden or removed only from the list. Look at them in the hex tab |
 | Other data before or after the ZIP | For example, a ZIP appended to a program |
 | Encoding assumed | The encoding of the names is not recorded; CP949, Shift_JIS or CP437 was chosen |
+
+A ZIP inside another ZIP or image unfolds in place: click the arrow in front of it in the explorer.
+
+<Shot src="/images/en/nested.webp" alt="A ZIP inside a ZIP unfolded in the explorer. The path above the list starts from the outer ZIP" />
 
 Not supported: password-protected files, BZip2 and LZMA, compressed files over 1 GB, and ZIPs cut off at the end.
 
@@ -244,7 +248,7 @@ Select a result to see the bytes around it below the list; double-click to open 
 <Shot src="/images/en/timeline.webp" alt="Timeline limited to a period" />
 
 ::: warning No result does not mean it is not there
-Encrypted content and content compressed by a file inside the image (ZIP, Office) are not found. Open a [ZIP](#zip-files) separately to search it. If something could not be read, a yellow note appears and the CSV name ends in `-incomplete`.
+Encrypted content and content compressed by a file inside the image (ZIP, Office) are not found. Unfold the [ZIP](#zip-files) to search it. If something could not be read, a yellow note appears and the CSV name ends in `-incomplete`.
 :::
 
 ## Deleted Files
@@ -298,12 +302,19 @@ Only files whose content matches their name are shown without a mark. The rest a
 
 ## Photos and PNG
 
+To look through the photos in an image or ZIP, choose **Pictures** in the file search. Double-click one to open its preview.
+
+<Shot src="/images/en/gallery.webp" alt="Photos shown as thumbnails with a preview of the selected one. A photo that is only partly there is marked end missing" />
+
+Thumbnails are made from the actual picture, not from the one stored in EXIF. Pictures are found by extension; look for renamed ones with **Extension mismatch**. Incomplete photos are shown as far as they go and marked **end missing** or **may be damaged**; not all damage can be detected. No thumbnails are made for photos over 200 MB or 100 million pixels.
+
 EXIF is read from JPEG, HEIC, TIFF, PNG, WebP and AVIF.
 
 <Shot src="/images/en/photo.webp" alt="Exif tags of a photo" />
 
 | View | Contents |
 | --- | --- |
+| **Preview** | The actual picture. Zoom with `+` `-` or Ctrl/⌘ + wheel, `0` fits, `1` is 100%. The EXIF thumbnail on the left may show the photo before it was edited |
 | **Exif Tags** | Every tag. `>` and `»` jump to where the tag or its value is stored. `DateTime` is when the image was last changed; the capture time is `DateTimeOriginal` |
 | **Map** | Click **Show Map** to see the place and address. Only then are the coordinates sent to OpenStreetMap |
 | **Exif Structure** | Byte order, EXIF start and end, IFDs |

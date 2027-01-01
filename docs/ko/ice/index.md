@@ -21,7 +21,7 @@ description: "ICE 개요: 설치 없이 브라우저에서 사용하는 헥스 �
 | --- | --- | --- |
 | 모든 파일 | 헥스·텍스트 보기, 검색, 데이터 검사, 해시, YARA | [헥스·텍스트](./guide/hex) |
 | 디스크 이미지 (dd, E01) | 파일시스템 탐색, 삭제된 파일, 전체 검색, 타임라인, 내보내기 | [디스크 이미지](./guide/disk) |
-| 사진 (JPEG, HEIC, TIFF, WebP, AVIF) | EXIF, GPS, 썸네일 | [이미지 분석](./guide/image) |
+| 사진 (JPEG, HEIC, TIFF, WebP, AVIF) | 미리 보기, EXIF, GPS | [이미지 분석](./guide/image) |
 | PNG | IHDR, 텍스트 청크(AI 프롬프트 포함) | [PNG 텍스트 청크](./guide/png) |
 | Windows 실행 파일 (EXE, DLL, SYS) | 헤더, 섹션, 임포트·익스포트, 서명 | [실행 파일](./guide/pe) |
 

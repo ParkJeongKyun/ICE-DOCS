@@ -12,9 +12,9 @@ description: "ICE 사용법 목차: 화면 구성, 헥스·텍스트 뷰어, 검
 | 바이트를 정수·시각 등으로 해석 | [데이터 검사](./guide/inspector) |
 | dd·E01 이미지 탐색, 내보내기, 무결성 검증 | [디스크 이미지](./guide/disk) |
 | ZIP, 오피스 문서, APK 안의 파일 | [ZIP](./guide/zip) |
-| 이미지 전체 검색, 타임라인 | [이미지 전체 검색](./guide/disk-search) |
+| 이미지 전체 검색, 사진 갤러리, 타임라인 | [이미지 전체 검색](./guide/disk-search) |
 | 삭제된 파일, 포맷된 USB | [삭제된 파일](./guide/deleted) |
-| 사진의 EXIF·GPS | [이미지 분석](./guide/image) |
+| 사진 미리 보기, EXIF·GPS | [이미지 분석](./guide/image) |
 | PNG에 남은 AI 프롬프트 | [PNG 텍스트 청크](./guide/png) |
 | EXE·DLL 구조 | [실행 파일 (PE)](./guide/pe) |
 | 규칙으로 파일 검사 | [YARA 규칙](./guide/yara) |
