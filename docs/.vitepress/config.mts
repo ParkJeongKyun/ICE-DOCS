@@ -53,6 +53,7 @@ const koSidebar = () => [
           { text: '검색', link: '/ko/ice/guide/search' },
           { text: '데이터 검사', link: '/ko/ice/guide/inspector' },
           { text: '디스크 이미지', link: '/ko/ice/guide/disk' },
+          { text: 'ZIP', link: '/ko/ice/guide/zip' },
           { text: '이미지 전체 검색', link: '/ko/ice/guide/disk-search' },
           { text: '삭제된 파일', link: '/ko/ice/guide/deleted' },
           { text: '이미지 분석', link: '/ko/ice/guide/image' },

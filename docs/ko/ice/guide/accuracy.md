@@ -36,6 +36,7 @@ ICE는 공인 인증을 받은 도구가 아니에요. 아래 검증은 개발�
 | CompactOS 압축 | [wimlib](https://wimlib.net/) | 1.14.5 |
 | BitLocker | The Sleuth Kit, [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) (AES, SHA-256) | 4.15.0, 3.6.5 |
 | YARA | [YARA-X](https://virustotal.github.io/yara-x/) (VirusTotal 공식) | 1.25.0 |
+| ZIP | [zip.js](https://github.com/gildas-lormeau/zip.js) (목록에 없는 파일의 흔적, 이름의 인코딩은 ICE가 직접 확인) | 2.31.1 |
 | EXIF | [go-exif](https://github.com/dsoprea/go-exif) (HEIC 안의 위치는 ICE가 직접 읽음) | 3.0.1 |
 | PE | [saferwall/pe](https://github.com/saferwall/pe) (임포트·익스포트·ImpHash는 ICE가 직접 읽고 pefile과 비교) | 1.6.5 |
 | 파일 형식 판별 | [h2non/filetype](https://github.com/h2non/filetype) | 1.1.3 |
@@ -101,6 +102,7 @@ The Sleuth Kit에서 발견한 결함을 [수정](https://github.com/ParkJeongKy
 | ZIP으로 내보낸 파일 | dissect | 6,654개 | 삭제된 임시 파일 3개 외 일치 |
 | BitLocker 볼륨 전체 (SHA-256) | [cryptsetup](https://gitlab.com/cryptsetup/cryptsetup)의 시험 이미지 | 14개 | 일치 |
 | 사용 중인 공간만 암호화한 BitLocker 볼륨 | [libbde](https://github.com/libyal/libbde) 20261227 | 직접 만든 볼륨 1개 | 사용하지 않은 빈 섹터 외 일치 |
+| ZIP 안의 파일 이름, 크기, 내용 (MD5) | Python `zipfile` | 5,120개, 안의 파일 174만여 개 | 이름 표시 방식이 다른 8개 외 일치 |
 | E01 전체 해시 (4.87GB, 21.5GB) | 기록된 MD5 | 2개 | 일치 |
 | YARA 규칙 14개 | 공식 YARA-X 1.25.0 | 696개 파일 | 일치 3,855건, 위치 43만여 곳 모두 같음 |
 

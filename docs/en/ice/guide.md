@@ -29,7 +29,7 @@ ICE is a digital forensics tool that runs in your browser. Nothing to install, a
 | Write a report | [Notes, Bookmarks and Reports](#notes-bookmarks-and-reports) |
 | Judge how reliable the results are | [Accuracy and Limits](#accuracy-and-limits) |
 
-Screenshots are from December 2026.
+Screenshots are from December 2026 and January 2027.
 
 ## Screen
 
@@ -193,6 +193,21 @@ The export button saves the selected items, or the whole folder or result list, 
 
 Files inside an E01 or a BitLocker volume and compressed files are limited to 1 GB each. Browsers other than Chrome and Edge can export up to 2 GB at a time from an E01.
 
+### ZIP files
+
+Open a ZIP to browse its folders without extracting. Search, timeline, YARA, export and bookmarks work as they do for disk images. For docx, xlsx, apk and jar files, and for a ZIP inside another ZIP or image, click **Browse Files Inside** above the tab.
+
+<Shot src="/images/en/zip.webp" alt="Folders in a ZIP, a notice about files missing from its list, and a file whose CRC does not match" />
+
+| Notice | Meaning |
+| --- | --- |
+| **Check failed** | The CRC, or the name or size in front of the file, differs from the list of the ZIP |
+| Traces of files that are not in the list | They may have been hidden or removed only from the list. Look at them in the hex tab |
+| Other data before or after the ZIP | For example, a ZIP appended to a program |
+| Encoding assumed | The encoding of the names is not recorded; CP949, Shift_JIS or CP437 was chosen |
+
+Not supported: password-protected files, BZip2 and LZMA, compressed files over 1 GB, and ZIPs cut off at the end.
+
 ### Timestamps
 
 | NTFS attribute | Characteristics |
@@ -229,7 +244,7 @@ Select a result to see the bytes around it below the list; double-click to open 
 <Shot src="/images/en/timeline.webp" alt="Timeline limited to a period" />
 
 ::: warning No result does not mean it is not there
-Encrypted content and content compressed by the file itself (ZIP, Office) are not found. If something could not be read, a yellow note appears and the CSV name ends in `-incomplete`.
+Encrypted content and content compressed by a file inside the image (ZIP, Office) are not found. Open a [ZIP](#zip-files) separately to search it. If something could not be read, a yellow note appears and the CSV name ends in `-incomplete`.
 :::
 
 ## Deleted Files
@@ -350,7 +365,7 @@ For an E01 this is the hash of the **file itself**. Use the [integrity check](#i
 | **Table (CSV)** | The bookmark list |
 | **Save (JSON)** | Continue later with **Load** |
 
-Notes and bookmarks are kept only in this browser. Clearing browser data removes them, so save anything you want to keep as JSON. On shared computers, turn this off in [Settings](#settings).
+Notes and bookmarks are kept only in this browser. Clearing browser data removes them, so save anything you want to keep as JSON. They survive a browser crash. On shared computers, turn this off in [Settings](#settings).
 
 ## Settings
 
@@ -361,8 +376,8 @@ Notes and bookmarks are kept only in this browser. Clearing browser data removes
 | Language, theme | language of the address, Dark |
 | Notifications (errors are always shown) | on |
 | Show maps automatically | off |
-| Browse disk images as soon as they are opened | on |
-| Keep notes and bookmarks in this browser | on |
+| Show file lists automatically (disk images, ZIP) | on |
+| Save notes automatically (turning this off deletes them) | on |
 | Bytes per line, number base, encoding | 16, hexadecimal, ANSI |
 | Date format, time zone | ISO, local |
 
@@ -404,6 +419,7 @@ Established open-source engines interpret the data. ICE presents the results and
 | CompactOS | [wimlib](https://wimlib.net/) | 1.14.5 |
 | BitLocker | The Sleuth Kit, [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) (AES, SHA-256) | 4.15.0, 3.6.5 |
 | YARA | [YARA-X](https://virustotal.github.io/yara-x/) | 1.25.0 |
+| ZIP | [zip.js](https://github.com/gildas-lormeau/zip.js) | 2.31.1 |
 | EXIF, PE | [go-exif](https://github.com/dsoprea/go-exif), [saferwall/pe](https://github.com/saferwall/pe) | 3.0.1, 1.6.5 |
 | Hashes | [hash-wasm](https://github.com/Daninet/hash-wasm) | 4.12.0 |
 
@@ -441,6 +457,7 @@ The disk engine is built from sources pinned by version and SHA-256, and the [bu
 | BitLocker: whole volume (SHA-256) | [cryptsetup](https://gitlab.com/cryptsetup/cryptsetup) test images | 14 volumes | Same |
 | BitLocker with used space only encryption | [libbde](https://github.com/libyal/libbde) 20261227 | 1 volume made for testing | Same except sectors that were never used |
 | Two E01 images: whole-disk hash | Recorded MD5 | 4.87 GB, 21.5 GB | Same |
+| Names, sizes and content (MD5) inside ZIPs | Python `zipfile` | 1.74 million files in 5,120 ZIPs | Same except 8 whose names are shown differently |
 | 14 YARA rules | Official YARA-X 1.25.0 | 696 files | All 3,855 matches and 430,000 positions same |
 
 | Formatted disks | Result |
